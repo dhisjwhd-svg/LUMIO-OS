@@ -121,16 +121,18 @@ Music availability and playback depend on the app's loaded content and browser p
   <img src="https://cdn.simpleicons.org/steam/FFFFFF" alt="Steam logo" width="100">
 </p>
 
-Steam opens the project's game-catalogue interface.
+Steam opens the project's game-catalogue interface in a dedicated LUMIO app frame.
 
 - Browse the **Featured** area and available game entries.
 - Use **Play Now** / **Play** on supported entries.
 - Mark entries as favorites.
 - Load more catalogue items when that control is available.
 - Use the history controls to clear browsing/play history.
+- Launches open a separate game tab from the Play-button action; the Steam frame has explicit popup permissions so browser sandboxing is less likely to block it.
+- Closing and reopening Steam keeps its app document mounted during the desktop session.
 - Return from a game view with the Back control, or retry/refresh when available.
 
-A game's success depends on its source files, asset paths, browser compatibility, and whether it can run in an embedded browser context. Steam branding in this project does not mean the official Steam client is included.
+A game's success still depends on its source files, asset paths, browser compatibility, CORS behavior, and third-party hosting restrictions. Steam branding in this project does not mean the official Steam client is included.
 
 ### Directory
 
