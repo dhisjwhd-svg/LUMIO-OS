@@ -1063,7 +1063,8 @@
   <!-- Fullscreen app -->
   <div class="app-layer" id="appLayer">
 
-    <iframe id="appFrame" data-player="general" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allowfullscreen></iframe>
+    <iframe id="appFrame" data-player="general" title="LUMIO app" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe>
+    <iframe id="steamFrame" data-player="steam" title="Steam game catalogue" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
     <iframe id="spotifyFrame" data-player="spotify" title="Spotify app" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" allowfullscreen hidden></iframe>
     <iframe id="netflixFrame" data-player="netflix" title="Netflix app" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads" allowfullscreen hidden></iframe>
   </div>
@@ -1109,7 +1110,10 @@
   const frame = document.getElementById('appFrame');
   const spotifyFrame = document.getElementById('spotifyFrame');
   const netflixFrame = document.getElementById('netflixFrame');
-  const persistentFrames = { spotify: spotifyFrame, netflix: netflixFrame };
+  const steamFrame = document.getElementById('steamFrame');
+  // Steam gets its own popup-capable browsing context so game launches do not
+  // inherit another app's frame state or lose the user-activated popup permission.
+  const persistentFrames = { spotify: spotifyFrame, netflix: netflixFrame, steam: steamFrame };
   let activeAppKey = '';
   const clockEl = document.getElementById('clock');
   const startBtn = document.getElementById('startBtn');
@@ -1251,7 +1255,7 @@
     const requestId = ++appRequestId;
     activeAppKey = key;
     const targetFrame = persistentFrames[key] || frame;
-    [frame, spotifyFrame, netflixFrame].forEach(function (item) {
+    [frame, spotifyFrame, netflixFrame, steamFrame].forEach(function (item) {
       if (item) item.hidden = item !== targetFrame;
     });
     if (closeTimer !== null) {
@@ -1272,6 +1276,15 @@
       targetFrame.style.display = 'block';
       targetFrame.src = 'about:blank';
       targetFrame.removeAttribute('srcdoc');
+    }
+
+    if (key === 'steam' && targetFrame) {
+      targetFrame.style.display = 'block';
+      targetFrame.hidden = false;
+      targetFrame.setAttribute('title', 'Steam game catalogue');
+      targetFrame.setAttribute('allow', 'fullscreen; autoplay; clipboard-read; clipboard-write');
+      targetFrame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads');
+      targetFrame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     }
 
     if (key === 'milkbox') {
@@ -1367,7 +1380,7 @@
     if (!data || data.type !== 'lumio-retry-app' || typeof data.app !== 'string') return;
     // Accept retry requests only from one of the desktop's known app frames.
     if (data.app !== activeAppKey || !sources[data.app]) return;
-    if (event.source !== frame.contentWindow && event.source !== spotifyFrame.contentWindow && event.source !== netflixFrame.contentWindow) return;
+    if (event.source !== frame.contentWindow && event.source !== spotifyFrame.contentWindow && event.source !== netflixFrame.contentWindow && event.source !== steamFrame.contentWindow) return;
     openApp(data.app);
   });
 
@@ -1383,7 +1396,7 @@
     }
     // Keep Spotify and Netflix documents mounted after closing their windows.
     // This preserves the active audio/video session and the app's own playback state.
-    if (closingKey === 'spotify' || closingKey === 'netflix') {
+    if (closingKey === 'spotify' || closingKey === 'netflix' || closingKey === 'steam') {
       closeTimer = null;
       return;
     }
