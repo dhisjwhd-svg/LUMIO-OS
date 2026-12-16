@@ -5,7 +5,7 @@
 <h1 align="center">LUMIO-OS</h1>
 
 <p align="center">
-  A browser-based desktop for entertainment, games, music, and everyday shortcuts.
+  A browser-based desktop environment with a polished Orbit shell, app launcher, quick-access dock, search, and personal shortcuts.
   <br>
   <a href="https://dhisjwhd-svg.github.io/LUMIO-OS/"><strong>Launch LUMIO-OS</strong></a>
   ·
@@ -35,12 +35,17 @@ LUMIO-OS is a desktop-style environment built with HTML, CSS, and JavaScript. It
 The current interface includes:
 
 - **Login screen** — a profile-style entry screen with a password field and sign-in feedback.
-- **Desktop app grid** — launch the available apps from their desktop icons.
-- **Bottom dock** — quick access to app shortcuts, with hover and active states.
-- **Live clock** — displays the current time in the desktop header.
+- **Orbit sidebar** — persistent workspace navigation with Home, Games, Media, Tools, and Settings.
+- **Dashboard welcome panel** — a clear home screen with a direct jump to the app launcher.
+- **App cards** — richer launch cards with descriptions, categories, hover states, and responsive sizing.
+- **Quick-access dock** — persistent shortcuts for frequently used apps, hidden while an app is open or the login screen is active.
+- **Live clock and date** — a compact system status area in the desktop header.
+- **Search** — filter apps and web shortcuts instantly; press `/` or `Ctrl/⌘ + K` to focus search.
+- **Category filters** — browse All apps, Games, Media, or Tools & links.
 - **Start menu** — opens a compact menu with a Moon profile shortcut, Settings, and Sign out.
 - **Settings panel** — includes wallpaper choices, display-related controls, and an About section.
-- **Wallpaper and visual effects** — dark gradient wallpaper, subtle texture, glass-like panels, and animated transitions.
+- **Wallpaper and visual effects** — layered midnight gradients, restrained violet/cyan accents, translucent panels, and subtle transitions.
+- **Quick access links** — YouTube, GitHub, Google Drive, Google Classroom, Wikipedia, and Khan Academy open in separate tabs.
 - **Full-screen app layer** — opens apps over the desktop and provides a close control to return.
 - **Responsive layout** — the desktop spacing and app icons adapt for smaller screens.
 - **Keyboard focus support** — desktop app shortcuts expose focus styling and keyboard activation.
@@ -51,7 +56,7 @@ The desktop's apps and some visual assets are hosted separately in the [lumio-as
 
 ## App gallery
 
-These are the five apps currently wired into the desktop launcher. Images are loaded from the project's shared assets where available; Steam uses its recognizable service icon.
+These are the five apps currently wired into the desktop launcher. The Quick access section also provides external web shortcuts. Images are loaded from the project's shared assets where available; Steam uses its recognizable service icon.
 
 <table>
   <tr>
