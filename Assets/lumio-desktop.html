@@ -1847,7 +1847,6 @@ apply();
     input.classList.remove('error');
     screen.setAttribute('aria-hidden', 'true');
     screen.classList.add('hide');
-    screen.style.pointerEvents = 'none';
     window.setTimeout(function () {
       if (document.body.classList.contains('unlocked')) screen.style.display = 'none';
     }, 550);
@@ -1869,6 +1868,14 @@ apply();
     input.focus();
     window.setTimeout(function () { input.classList.remove('error'); }, 450);
   }, true);
+
+  var signOut = document.getElementById('btnSignOut');
+  if (signOut) signOut.addEventListener('click', function () {
+    busy = false;
+    input.value = '';
+    error.classList.remove('show');
+    input.classList.remove('error');
+  });
 
   // Keep password entry usable on mobile keyboards and prevent accidental
   // form navigation if a host webview mishandles the submit event.
