@@ -1816,5 +1816,71 @@ document.addEventListener('keydown',function(e){var input=document.getElementByI
 apply();
 })();
 </script>
+
+<!-- Login recovery guard: capture submit before older handlers so a blocked
+     storage API or an earlier script error cannot leave the form refreshing. -->
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('loginForm');
+  var input = document.getElementById('loginPass');
+  var screen = document.getElementById('loginScreen');
+  var error = document.getElementById('loginError');
+  if (!form || !input || !screen || form.dataset.lumioRecoveryBound === '1') return;
+  form.dataset.lumioRecoveryBound = '1';
+  var expectedPassword = 'tffmj';
+  var busy = false;
+
+  function persist(value) {
+    try {
+      if (value) sessionStorage.setItem('lumio_desktop_unlocked', 'true');
+      else sessionStorage.removeItem('lumio_desktop_unlocked');
+    } catch (_) {}
+    try { localStorage.removeItem('lumio_desktop_unlocked'); } catch (_) {}
+  }
+
+  function unlock() {
+    busy = true;
+    document.body.classList.add('unlocked');
+    persist(true);
+    error.classList.remove('show');
+    input.classList.remove('error');
+    screen.setAttribute('aria-hidden', 'true');
+    screen.classList.add('hide');
+    screen.style.pointerEvents = 'none';
+    window.setTimeout(function () {
+      if (document.body.classList.contains('unlocked')) screen.style.display = 'none';
+    }, 550);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (busy || document.body.classList.contains('unlocked')) return;
+    var entered = String(input.value || '').trim();
+    if (entered === expectedPassword) {
+      unlock();
+      return;
+    }
+    error.textContent = 'Password not recognised. Try again.';
+    error.classList.add('show');
+    input.classList.add('error');
+    input.value = '';
+    input.focus();
+    window.setTimeout(function () { input.classList.remove('error'); }, 450);
+  }, true);
+
+  // Keep password entry usable on mobile keyboards and prevent accidental
+  // form navigation if a host webview mishandles the submit event.
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
