@@ -34,4 +34,38 @@
  document.querySelectorAll('#lumioOrbitShell img').forEach(img=>{
    img.addEventListener('error',()=>{img.style.opacity='0';},{once:true});
  });
+
+ // Refined desktop details: real-time date, accessible search, and safe focus states.
+ const topbar=document.querySelector('.top-bar');
+ const clock=document.getElementById('clock');
+ if(topbar&&clock&&!document.getElementById('lmDate')){
+   const date=document.createElement('span');
+   date.id='lmDate';date.className='lm-date';
+   date.textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(new Date()).toUpperCase();
+   clock.insertAdjacentElement('afterend',date);
+ }
+ const search=document.getElementById('lmSearch');
+ if(search){
+   search.setAttribute('aria-label','Search apps and shortcuts');
+   search.setAttribute('autocomplete','off');
+   search.setAttribute('spellcheck','false');
+   if(!search.placeholder)search.placeholder='Search apps and shortcuts · /';
+ }
+ // Give the dock a clear active state when an app is selected.
+ document.querySelectorAll('.lm-dock button').forEach(button=>{
+   button.addEventListener('click',()=> {
+     document.querySelectorAll('.lm-dock button').forEach(item=>item.removeAttribute('aria-current'));
+     button.setAttribute('aria-current','page');
+   });
+ });
+ // Keep the section count in sync with the currently visible items.
+ const count=document.getElementById('lmAppCount');
+ if(count&&grid){
+   const observer=new MutationObserver(()=>{
+     const visible=grid.querySelectorAll('.app:not([hidden])').length;
+     const links=document.querySelectorAll('#lmShortcuts a:not([hidden])').length;
+     count.textContent=(visible+links)+' ITEMS';
+   });
+   observer.observe(grid,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ }
 })();
