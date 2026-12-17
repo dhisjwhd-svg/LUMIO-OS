@@ -210,7 +210,7 @@ body[data-theme="dark"] .activity-note{background:#25283d;border-color:#383c59;c
 .doc-archive-link{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 18px;border:1px solid #e6e7f0;border-radius:17px;background:rgba(255,255,255,.86);color:#252735;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
 .doc-archive-link:hover{transform:translateY(-3px);border-color:#c8c8f4;box-shadow:0 14px 30px rgba(45,47,88,.09)}
 .doc-archive-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#7778ed,#9998ff);color:white;box-shadow:0 7px 16px rgba(119,120,237,.22)}
-.doc-archive-icon svg{width:25px;height:25px;display:block}
+.doc-archive-icon img{width:100%;height:100%;display:block;object-fit:cover;border-radius:14px}
 .doc-archive-copy{min-width:0;flex:1}
 .doc-archive-title{display:block;font-size:14px;font-weight:780;letter-spacing:-.025em}
 .doc-archive-description{display:block;margin-top:5px;color:#9295a2;font-size:10px;line-height:1.5}
@@ -300,9 +300,9 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   <div class="empty" id="empty">No apps found.</div>
   <section class="doc-archive" aria-labelledby="docArchiveTitle">
     <div class="doc-archive-head"><h2 id="docArchiveTitle">Doc Archive</h2><span>Saved reference</span></div>
-    <a class="doc-archive-link" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open document archive in Google Docs">
-      <span class="doc-archive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.8h7l4 4v12.4a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14 3.8v4.5h4M8.5 13h7M8.5 16.5h7"/></svg></span>
-      <span class="doc-archive-copy"><span class="doc-archive-title">Open Doc Archive</span><span class="doc-archive-description">Your document collection, opened securely in Google Docs.</span></span>
+    <a class="doc-archive-link" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
+      <span class="doc-archive-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest app icon" loading="lazy"></span>
+      <span class="doc-archive-copy"><span class="doc-archive-title">Nest</span><span class="doc-archive-description">Your saved documents and reference archive.</span></span>
       <span class="doc-archive-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
     </a>
   </section>
