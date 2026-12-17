@@ -237,6 +237,22 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 .nest-bottom-rule{margin:23px 0 0}
 @media(max-width:850px){.nest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.nest-section>.heading{margin-bottom:18px}.nest-section>.heading h1{font-size:35px}.nest-grid{grid-template-columns:1fr;gap:12px}.nest-app{min-height:112px;padding:16px 17px}.nest-icon{width:57px;height:57px}}
+
+/* Hidden Our niche entry. */
+.niche-gate{position:fixed;inset:0;z-index:220;display:none;align-items:center;justify-content:center;padding:20px;background:#11111145;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.niche-gate.open{display:flex}
+.niche-bubble{width:min(390px,100%);padding:29px;border:1px solid #ffffffb8;border-radius:25px;background:#fff;box-shadow:0 28px 90px #1112;animation:nichePop .2s ease-out}
+.niche-bubble h2{margin:0 0 7px;color:#151515;font-size:22px;font-weight:850;letter-spacing:-.055em}
+.niche-bubble p{margin:0 0 20px;color:#777;font-size:12px;line-height:1.55}
+.niche-password{width:100%;height:47px;padding:0 14px;border:1px solid #e5e5e2;border-radius:12px;outline:0;background:#fafaf9;color:#171717;font-size:14px;letter-spacing:.08em;transition:border-color .18s,box-shadow .18s}
+.niche-password:focus{border-color:#999;box-shadow:0 0 0 4px #11110b0b}
+.niche-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+.niche-actions button{height:39px;padding:0 16px;border:1px solid #e5e5e2;border-radius:11px;background:#fff;color:#333;font-size:12px;font-weight:750}
+.niche-actions .niche-enter{border-color:#111;background:#111;color:#fff}
+.niche-error{min-height:16px;margin:10px 0 0!important;color:#b42318!important;font-size:11px!important}
+@keyframes nichePop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.niche-bubble{animation:none}}
+
 </style>
 </head>
 <body>
@@ -246,6 +262,17 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
     <button class="top-link" id="tffButton" type="button" data-module="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/assets/apps/TFF.html" data-title="The Forged Flowers">The Forged Flowers</button>
   </div>
 </div></header>
+
+<section class="niche-gate" id="nicheGate" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nicheGateTitle">
+  <form class="niche-bubble" id="nicheGateForm">
+    <h2 id="nicheGateTitle">Our niche</h2>
+    <p>A little corner of Lumio. Enter the password to continue.</p>
+    <input class="niche-password" id="nichePassword" type="password" placeholder="Password" autocomplete="off" aria-label="Password" required>
+    <p class="niche-error" id="nicheError" role="status" aria-live="polite"></p>
+    <div class="niche-actions"><button type="button" id="nicheCancel">Cancel</button><button class="niche-enter" type="submit">Enter</button></div>
+  </form>
+</section>
+
 <main class="shell">
 <section class="home-hero" aria-label="Welcome to Lumio">
   <div class="hero-copy">
