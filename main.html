@@ -566,10 +566,24 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
    status.textContent='Loading app…';frame.onload=()=>{status.textContent='Connected to Lumio assets';};frame.src=moduleUrl(activeModule);
  }
- /* Shared iframe entry point for password-gated internal pages. */
+ /* Open internal pages in Lumio's existing app viewer without navigating the parent page. */
  window.openLumioModule=(url,name)=>{
    if(typeof url!=='string'||!/^https:\/\//i.test(url))return;
-   launch({dataset:{module:url,title:name,name:name},querySelector:()=>null});
+   activeModule=url;
+   activeTitle=name||'App';
+   startAppSession(activeTitle,activeModule,false);
+   saveRecentApp(activeTitle,activeModule,false);
+   title.textContent=activeTitle;
+   update.hidden=true;
+   viewer.classList.remove('tff-mode','spotify-mode');
+   document.getElementById('viewerHome').hidden=false;
+   document.body.classList.add('app-open');
+   viewer.hidden=false;
+   document.body.style.overflow='hidden';
+   status.textContent='Loading app…';
+   frame.onload=()=>{status.textContent='Connected to Lumio assets';};
+   frame.onerror=()=>{status.textContent='This app could not be loaded';};
+   frame.src=moduleUrl(url);
  };
  function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
