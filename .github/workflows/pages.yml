@@ -28,7 +28,10 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
+          name: lumio-pages-${{ github.run_id }}
           path: .
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: lumio-pages-${{ github.run_id }}
