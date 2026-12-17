@@ -605,5 +605,27 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  else cleanDashboardTools();
 })();
 </script>
+<script>
+(()=>{
+ const title=document.querySelector('.brand-name');
+ const gate=document.getElementById('nicheGate');
+ const form=document.getElementById('nicheGateForm');
+ const field=document.getElementById('nichePassword');
+ const error=document.getElementById('nicheError');
+ const cancel=document.getElementById('nicheCancel');
+ if(!title||!gate||!form||!field)return;
+ let taps=0,reset;
+ const open=()=>{gate.classList.add('open');gate.setAttribute('aria-hidden','false');error.textContent='';field.value='';window.clearTimeout(reset);window.setTimeout(()=>field.focus(),30);};
+ const close=()=>{gate.classList.remove('open');gate.setAttribute('aria-hidden','true');field.value='';error.textContent='';};
+ const tap=()=>{taps++;window.clearTimeout(reset);if(taps>=5){taps=0;open();return;}reset=window.setTimeout(()=>{taps=0;},2600);};
+ title.setAttribute('role','button');title.setAttribute('tabindex','0');title.setAttribute('aria-label','Lumio home. Activate five times to open Our niche');
+ title.addEventListener('click',tap);
+ title.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap();}});
+ cancel.addEventListener('click',close);
+ gate.addEventListener('click',e=>{if(e.target===gate)close();});
+ form.addEventListener('submit',e=>{e.preventDefault();if(field.value.trim().toLowerCase()==='tffmj'){window.location.href='https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/Niche.html';}else{error.textContent='That password is not correct. Try again.';field.select();}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gate.classList.contains('open'))close();});
+})();
+</script>
 </body>
 </html>
