@@ -405,6 +405,7 @@ body[data-theme="dark"] .search input{color:#fff}
  let activeSession=null;
   function startAppSession(name,url,custom){if(activeSession)endAppSession();activeSession={name,url,custom,startedAt:Date.now()};recordActivity('app_opened',name,{url,custom:!!custom});}
   function endAppSession(){if(!activeSession)return;const durationMs=Math.max(0,Date.now()-activeSession.startedAt);recordActivity('app_closed',activeSession.name,{url:activeSession.url,custom:!!activeSession.custom,durationMs});activeSession=null;}
+  window.addEventListener('pagehide',endAppSession);
   function saveRecentApp(name,url,custom){
    try{localStorage.setItem('lumio-recent-app',JSON.stringify({name,url,custom:!!custom}));}catch(e){}
    renderRecentApp();
