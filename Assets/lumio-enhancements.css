@@ -411,7 +411,7 @@ body.app-open .lm-dock{opacity:0!important;pointer-events:none!important}
  background:linear-gradient(135deg,#ffffff09,transparent 42%,#a997ff08);
 }
 .apps .app:after{
- content:"";position:absolute;right:-24px;top:-28px;width:94px;height:94px;border-radius:50%;
+ display:block!important;content:"";position:absolute;right:-24px;top:-28px;width:94px;height:94px;border-radius:50%;
  border:1px solid rgba(220,211,255,.07);box-shadow:0 0 0 13px rgba(220,211,255,.018),0 0 0 27px rgba(220,211,255,.012);
  pointer-events:none;
 }
