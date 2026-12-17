@@ -51,6 +51,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin
 .viewer{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
 .viewer.tff-mode .viewer-bar{display:none}
+body.tff-open .top{display:none!important}
 .viewer-bar{height:62px;flex:none;border-bottom:1px solid #eceef1;display:flex;align-items:center;gap:12px;padding:0 20px}
 .viewer-title{font-size:14px;font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .viewer-action{border:1px solid #e7e9ed;background:#fff;border-radius:10px;padding:9px 12px;color:#424752;font-size:12px;font-weight:650}
@@ -154,11 +155,11 @@ ton>
    activeModule=card.dataset.module;activeTitle=card.dataset.title||card.querySelector('.name').textContent;
    title.textContent=activeTitle;update.hidden=true;
    frame.src=moduleUrl(activeModule);
-   viewer.classList.toggle('tff-mode',activeModule.includes('/TFF.html'));viewer.hidden=false;document.body.style.overflow='hidden';
+   const isTff=activeModule.includes('/TFF.html');viewer.classList.toggle('tff-mode',isTff);document.body.classList.toggle('tff-open',isTff);viewer.hidden=false;document.body.style.overflow='hidden';
    status.textContent='Loading app…';
    frame.onload=()=>{status.textContent='Connected to Lumio assets';};
  }
- function closeApp(){viewer.classList.remove('tff-mode');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
+ function closeApp(){viewer.classList.remove('tff-mode');document.body.classList.remove('tff-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
  document.getElementById('tffButton').addEventListener('click',event=>launch(event.currentTarget));
