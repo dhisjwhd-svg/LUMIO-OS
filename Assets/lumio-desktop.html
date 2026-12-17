@@ -1,24 +1,121 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>LUMIO</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      width: 100%;
-      min-width: 100%;
-      height: 100%;
-      min-height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: #fff;
-    }
-    body { background-color: #fff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>LUMIO — Apps</title>
+<link rel="icon" href="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/branding/kon-favicon.jpg">
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17191f;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff}
+body{min-height:100vh}
+button,input{font:inherit}
+.shell{width:min(1120px,calc(100% - 64px));margin:0 auto;padding:34px 0 64px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:2px 0 28px;border-bottom:1px solid #eceef1}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:850;letter-spacing:.18em}
+.brand-mark{width:31px;height:31px;border-radius:10px;background:#17191f;color:#fff;display:grid;place-items:center;font-size:16px;letter-spacing:0}
+.top-right{display:flex;align-items:center;gap:18px;color:#777d87;font-size:12px}
+.status{display:flex;align-items:center;gap:7px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#36b77a}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:58px 0 34px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#8b9099;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:760}
+.sub{font-size:14px;color:#858b95;margin:13px 0 0;line-height:1.6}
+.search{width:min(290px,100%);height:44px;border:1px solid #e7e9ed;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#fff;box-shadow:0 2px 8px #15192305}
+.search svg{width:17px;height:17px;stroke:#9096a0;flex:none}
+.search input{width:100%;border:0;outline:0;background:transparent;color:#242832;font-size:13px}
+.search:focus-within{border-color:#aeb4bf;box-shadow:0 0 0 3px #17191f0b}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:13px 0 17px}
+.section-head h2{font-size:14px;margin:0;font-weight:750;letter-spacing:-.01em}
+.count{font-size:11px;color:#9298a2}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.app{min-height:116px;border:1px solid #eceef1;border-radius:16px;padding:18px;display:flex;align-items:center;gap:15px;text-decoration:none;color:inherit;background:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.app:hover{transform:translateY(-3px);border-color:#d9dde3;box-shadow:0 12px 28px #1519230a}
+.app:focus-visible{outline:3px solid #aab5ff;outline-offset:3px}
+.icon{width:54px;height:54px;border-radius:14px;overflow:hidden;display:grid;place-items:center;flex:none;background:#f5f6f8;border:1px solid #00000008}
+.icon img{width:100%;height:100%;object-fit:cover;display:block}
+.icon.round{border-radius:50%}
+.icon svg{width:29px;height:29px}
+.meta{min-width:0;flex:1}
+.name{font-size:14px;font-weight:750;margin:0 0 5px;letter-spacing:-.02em}
+.desc{font-size:11px;color:#8a9099;margin:0;line-height:1.45}
+.launch{width:27px;height:27px;border-radius:9px;background:#f6f7f8;color:#858b95;display:grid;place-items:center;flex:none}
+.launch svg{width:14px;height:14px;stroke:currentColor}
+.empty{display:none;padding:38px 12px;text-align:center;color:#8a9099;font-size:13px;border:1px dashed #e3e6eb;border-radius:14px}
+.footer{margin-top:48px;padding-top:18px;border-top:1px solid #eff0f2;color:#a0a5ad;font-size:11px;display:flex;justify-content:space-between}
+@media(max-width:760px){.shell{width:calc(100% - 36px);padding-top:22px}.hero{padding:42px 0 27px;align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:14px;gap:11px;min-height:100px}.icon{width:46px;height:46px}.top-right .status{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.app{min-height:88px}.footer{gap:10px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body></body>
+<body>
+<main class="shell">
+<header class="top">
+  <div class="brand"><span class="brand-mark">L</span><span>LUMIO</span></div>
+  <div class="top-right"><span class="status">All systems ready</span><span id="date"></span></div>
+</header>
+<section class="hero">
+  <div><p class="eyebrow">Your personal space</p><h1>Everything in<br>its right place.</h1><p class="sub">Your apps, games and tools — together in one simple place.</p></div>
+  <label class="search" aria-label="Search apps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+    <input id="search" type="search" placeholder="Search your apps…" autocomplete="off">
+  </label>
+</section>
+<section>
+  <div class="section-head"><h2>Your apps</h2><span class="count" id="count">6 APPS</span></div>
+  <div class="grid" id="apps">
+    <a class="app" href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer" data-name="netflix" aria-label="Open Netflix">
+      <span class="icon"><img src="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/apps/netflix-cover.jpg" alt="Netflix" loading="lazy"></span>
+      <span class="meta"><p class="name">Netflix</p><p class="desc">Movies and series</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+    <a class="app" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" data-name="spotify" aria-label="Open Spotify">
+      <span class="icon"><img src="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/apps/spotify-icon.jpg" alt="Spotify" loading="lazy"></span>
+      <span class="meta"><p class="name">Spotify</p><p class="desc">Music and podcasts</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+    <a class="app" href="https://store.steampowered.com/" target="_blank" rel="noopener noreferrer" data-name="steam" aria-label="Open Steam">
+      <span class="icon round"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#17191f"/><circle cx="31.5" cy="16.5" r="8" stroke="#fff" stroke-width="3"/><circle cx="31.5" cy="16.5" r="3" fill="#fff"/><circle cx="14.5" cy="31.5" r="7" stroke="#fff" stroke-width="3"/><path d="m19.5 27 8-7" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></span>
+      <span class="meta"><p class="name">Steam</p><p class="desc">Games and community</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+    <a class="app" href="https://milkbox.b-cdn.net/" target="_blank" rel="noopener noreferrer" data-name="milkbox" aria-label="Open MilkBox">
+      <span class="icon"><img src="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/apps/milkbox-icon.png" alt="MilkBox" loading="lazy"></span>
+      <span class="meta"><p class="name">MilkBox</p><p class="desc">Games and web apps</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+    <a class="app" href="https://github.com/dhisjwhd-svg/lumio-assets" target="_blank" rel="noopener noreferrer" data-name="directory" aria-label="Open Directory">
+      <span class="icon"><img src="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/apps/directory-icon.jpeg" alt="Directory" loading="lazy"></span>
+      <span class="meta"><p class="name">Directory</p><p class="desc">Lumio assets and resources</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+    <a class="app" href="https://www.tiktok.com/@moon.d.flower" target="_blank" rel="noopener noreferrer" data-name="moon profile" aria-label="Open Moon profile">
+      <span class="icon"><img src="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/images/profiles/kirby-dvd.jpg" alt="Moon profile" loading="lazy"></span>
+      <span class="meta"><p class="name">Moon profile</p><p class="desc">Creator profile</p></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+  </div>
+  <div class="empty" id="empty">No apps match that search.</div>
+</section>
+<footer class="footer"><span>LUMIO · Personal desktop</span><span>Simple by design.</span></footer>
+</main>
+<script>
+(()=> {
+ const input=document.getElementById('search');
+ const cards=[...document.querySelectorAll('.app')];
+ const count=document.getElementById('count');
+ const empty=document.getElementById('empty');
+ function filter(){
+  const q=input.value.trim().toLowerCase();let shown=0;
+  cards.forEach(card=>{const match=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
+  count.textContent=shown+' '+(shown===1?'APP':'APPS');
+  empty.style.display=shown?'none':'block';
+ }
+ input.addEventListener('input',filter);
+ document.getElementById('date').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(new Date());
+})();
+</script>
+</body>
 </html>
