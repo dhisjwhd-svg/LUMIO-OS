@@ -224,6 +224,18 @@ body[data-theme="dark"] .doc-archive-description{color:#a5a9bb}
 body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 @media(max-width:600px){.doc-archive{margin-top:27px;padding:17px;border-radius:18px}.doc-archive-link{gap:12px;padding:14px}.doc-archive-icon{width:43px;height:43px}.doc-archive-description{font-size:9px}}
 
+
+/* Doc Archive matches the Library heading and app-card proportions. */
+.nest-section{margin-top:34px}
+.nest-section>.heading{margin-bottom:23px}
+.nest-section>.heading h1{font-size:clamp(32px,4vw,45px);font-weight:790;letter-spacing:-.06em;line-height:1}
+.nest-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.nest-app{width:100%;min-height:142px;padding:21px 20px;gap:19px}
+.nest-icon{flex:none;display:grid;place-items:center;padding:5px;background:#fff}
+.nest-image{width:100%;height:100%;object-fit:contain!important;object-position:center;padding:2px;background:#fff}
+.nest-bottom-rule{margin:23px 0 0}
+@media(max-width:850px){.nest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nest-section>.heading{margin-bottom:18px}.nest-section>.heading h1{font-size:35px}.nest-grid{grid-template-columns:1fr;gap:12px}.nest-app{min-height:112px;padding:16px 17px}.nest-icon{width:57px;height:57px}}
 </style>
 </head>
 <body>
@@ -300,13 +312,15 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   </div>
   <div class="empty" id="empty">No apps found.</div>
   <section class="nest-section" aria-labelledby="docArchiveTitle">
-    <div class="section-head"><h2 id="docArchiveTitle">Doc Archive</h2></div>
+    <div class="heading"><h1 id="docArchiveTitle">Doc Archive</h1><span class="heading-mark" aria-hidden="true"></span></div>
     <div class="library-rule" aria-hidden="true"></div>
-    <a class="app nest-app" data-name="nest" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
-      <span class="icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest" loading="lazy"></span>
-      <span class="meta"><span class="name">Nest</span><span class="app-foot">Documents</span></span>
-      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-    </a>
+    <div class="grid nest-grid">
+      <a class="app nest-app" data-name="nest" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
+        <span class="icon nest-icon"><img class="nest-image" src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest" loading="lazy"></span>
+        <span class="meta"><span class="name">Nest</span><span class="app-foot">Documents</span></span>
+        <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+      </a>
+    </div>
     <div class="library-rule nest-bottom-rule" aria-hidden="true"></div>
   </section>
   <section class="social-block" aria-label="Social profiles">
