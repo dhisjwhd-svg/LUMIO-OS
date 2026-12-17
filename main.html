@@ -566,6 +566,11 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
    status.textContent='Loading app…';frame.onload=()=>{status.textContent='Connected to Lumio assets';};frame.src=moduleUrl(activeModule);
  }
+ /* Shared iframe entry point for password-gated internal pages. */
+ window.openLumioModule=(url,name)=>{
+   if(typeof url!=='string'||!/^https:\/\//i.test(url))return;
+   launch({dataset:{module:url,title:name,name:name},querySelector:()=>null});
+ };
  function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
@@ -662,7 +667,12 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  form.addEventListener('submit',event=>{
    event.preventDefault();
    if(field.value.trim().toLowerCase()==='tffmj'){
-     window.location.assign('https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/Niche.html');
+     close();
+     if(typeof window.openLumioModule==='function'){
+       window.openLumioModule('https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/Niche.html','Niches');
+     }else{
+       error.textContent='Lumio is still loading. Please try again.';
+     }
    }else{
      error.textContent='That password is not correct. Try again.';
      field.select();
