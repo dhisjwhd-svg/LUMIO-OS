@@ -239,9 +239,12 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 @media(max-width:600px){.nest-section>.heading{margin-bottom:18px}.nest-section>.heading h1{font-size:35px}.nest-grid{grid-template-columns:1fr;gap:12px}.nest-app{min-height:112px;padding:16px 17px}.nest-icon{width:57px;height:57px}}
 
 /* Hidden Our niche entry. */
-.niche-gate{position:fixed;inset:0;z-index:220;display:none;align-items:center;justify-content:center;padding:20px;background:#11111145;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
-.niche-gate.open{display:flex}
-.niche-bubble{width:min(390px,100%);padding:29px;border:1px solid #ffffffb8;border-radius:25px;background:#fff;box-shadow:0 28px 90px #1112;animation:nichePop .2s ease-out}
+.niche-gate{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:20px;background:#11111145;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+.niche-gate.open{opacity:1;visibility:visible;pointer-events:auto}
+.niche-bubble{width:min(390px,100%);padding:29px;border:1px solid #ffffffb8;border-radius:25px;background:#fff;box-shadow:0 28px 90px #1112;opacity:0;transform:translateY(14px) scale(.975);transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1)}
+.niche-gate.open .niche-bubble{opacity:1;transform:translateY(0) scale(1)}
+.viewer.viewer-reveal{animation:lumioViewerReveal .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lumioViewerReveal{from{opacity:0;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
 .niche-bubble h2{margin:0 0 7px;color:#151515;font-size:22px;font-weight:850;letter-spacing:-.055em}
 .niche-bubble p{margin:0 0 20px;color:#777;font-size:12px;line-height:1.55}
 .niche-password{width:100%;height:47px;padding:0 14px;border:1px solid #e5e5e2;border-radius:12px;outline:0;background:#fafaf9;color:#171717;font-size:14px;letter-spacing:.08em;transition:border-color .18s,box-shadow .18s}
@@ -250,8 +253,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 .niche-actions button{height:39px;padding:0 16px;border:1px solid #e5e5e2;border-radius:11px;background:#fff;color:#333;font-size:12px;font-weight:750}
 .niche-actions .niche-enter{border-color:#111;background:#111;color:#fff}
 .niche-error{min-height:16px;margin:10px 0 0!important;color:#b42318!important;font-size:11px!important}
-@keyframes nichePop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.niche-bubble{animation:none}}
+@media(prefers-reduced-motion:reduce){.niche-gate,.niche-bubble,.viewer.viewer-reveal{transition:none!important;animation:none!important}}
 
 </style>
 </head>
@@ -579,6 +581,9 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    document.getElementById('viewerHome').hidden=false;
    document.body.classList.add('app-open');
    viewer.hidden=false;
+   viewer.classList.remove('viewer-reveal');
+   void viewer.offsetWidth;
+   viewer.classList.add('viewer-reveal');
    document.body.style.overflow='hidden';
    status.textContent='Loading app…';
    frame.onload=()=>{status.textContent='Connected to Lumio assets';};
@@ -681,9 +686,10 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  form.addEventListener('submit',event=>{
    event.preventDefault();
    if(field.value.trim().toLowerCase()==='tffmj'){
-     close();
      if(typeof window.openLumioModule==='function'){
-       window.openLumioModule('https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/Niche.html','Niches');
+       const nicheUrl='https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/Niche.html';
+       close();
+       window.setTimeout(()=>window.openLumioModule(nicheUrl,'Niches'),260);
      }else{
        error.textContent='Lumio is still loading. Please try again.';
      }
