@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate Lumio before publishing
+        run: node scripts/validate-site.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
