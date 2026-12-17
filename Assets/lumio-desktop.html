@@ -536,7 +536,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  document.documentElement.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');
  document.body.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');document.body.classList.toggle('compact-ui',localStorage.getItem('lumio-density')==='compact');const clockOnLoad=document.querySelector('.feature-time')?.closest('.feature-card');if(clockOnLoad)clockOnLoad.hidden=localStorage.getItem('lumio-clock')==='off';const accentOnLoad=localStorage.getItem('lumio-accent');if(accentOnLoad)document.documentElement.style.setProperty('--lumio-accent',accentOnLoad);
 
- let latestAssetsRevision='main',activeModule='',activeTitle='';
+ let latestAssetsRevision='2746e4ae342ba44897d778cf8f2dded99e6a5257',activeModule='',activeTitle='';
  const moduleBase='https://raw.githack.com/dhisjwhd-svg/lumio-assets/';
  function moduleUrl(path,revision=latestAssetsRevision){
    const prefix='https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/';
