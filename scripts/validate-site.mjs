@@ -18,7 +18,9 @@ const required = [
   'id="search"', 'id="apps"', 'id="viewer"', 'id="viewerHome"',
   'id="closeApp"', 'id="toolOverlay"', 'id="toolTitle"',
   'id="toolContent"', 'id="openActivity"', 'id="docArchiveTitle"',
-  'class="grid nest-grid"', 'NEST.icon.jpeg'
+  'class="grid nest-grid"', 'NEST.icon.jpeg',
+  'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
+  'assets/apps/Synthetiq-Player.html'
 ];
 for (const token of required) {
   if (!html.includes(token)) fail('Missing required home-screen element: ' + token);
@@ -50,6 +52,10 @@ if (!nestSection || !/<div class="grid nest-grid">[\s\S]*?<a class="app nest-app
 
 if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
   fail('Nest artwork must use contain sizing so the full icon remains visible');
+}
+
+if (!/data-module="https:\/\/raw\.githack\.com\/dhisjwhd-svg\/lumio-assets\/[a-f0-9]{40}\/assets\/apps\/Synthetiq-Player\.html"/.test(html)) {
+  fail('Synthetiq Player must use a pinned, immutable guide URL');
 }
 
 if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
