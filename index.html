@@ -201,7 +201,29 @@ body[data-theme="dark"] .activity-note{background:#25283d;border-color:#383c59;c
 .hero-app-tile:nth-child(3) .hero-app-icon{border-radius:50%}
 @keyframes heroAppFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media(max-width:760px){.home-hero{padding:28px 24px;gap:18px}.hero-apps{width:46%;min-width:320px;height:190px}.hero-app-tile{width:86px;height:96px;font-size:9px}.hero-app-icon{width:52px;height:52px}}
-@media(max-width:560px){.home-hero{flex-direction:column;align-items:flex-start;padding:27px 22px;gap:12px}.hero-copy{max-width:none}.hero-apps{width:100%;min-width:0;height:178px;align-self:stretch;margin-top:4px}.hero-app-tile{width:76px;height:86px;padding:6px 3px;font-size:8px;border-radius:15px}.hero-app-icon{width:46px;height:46px;border-radius:11px}.hero-app-tile:nth-child(1){left:1%;top:7%}.hero-app-tile:nth-child(2){left:28%;top:0}.hero-app-tile:nth-child(3){right:1%;top:7%}.hero-app-tile:nth-child(4){left:14%;bottom:0}.hero-app-tile:nth-child(5){right:14%;bottom:0}}</style>
+@media(max-width:560px){.home-hero{flex-direction:column;align-items:flex-start;padding:27px 22px;gap:12px}.hero-copy{max-width:none}.hero-apps{width:100%;min-width:0;height:178px;align-self:stretch;margin-top:4px}.hero-app-tile{width:76px;height:86px;padding:6px 3px;font-size:8px;border-radius:15px}.hero-app-icon{width:46px;height:46px;border-radius:11px}.hero-app-tile:nth-child(1){left:1%;top:7%}.hero-app-tile:nth-child(2){left:28%;top:0}.hero-app-tile:nth-child(3){right:1%;top:7%}.hero-app-tile:nth-child(4){left:14%;bottom:0}.hero-app-tile:nth-child(5){right:14%;bottom:0}}
+/* Doc Archive */
+.doc-archive{margin:34px 0 0;padding:24px;border:1px solid rgba(225,227,236,.95);border-radius:22px;background:linear-gradient(125deg,rgba(255,255,255,.94),rgba(246,246,255,.88));box-shadow:0 10px 28px rgba(34,37,61,.045)}
+.doc-archive-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.doc-archive-head h2{margin:0;color:#777b8b;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.doc-archive-head span{color:#9a9dab;font-size:10px}
+.doc-archive-link{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 18px;border:1px solid #e6e7f0;border-radius:17px;background:rgba(255,255,255,.86);color:#252735;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.doc-archive-link:hover{transform:translateY(-3px);border-color:#c8c8f4;box-shadow:0 14px 30px rgba(45,47,88,.09)}
+.doc-archive-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#7778ed,#9998ff);color:white;box-shadow:0 7px 16px rgba(119,120,237,.22)}
+.doc-archive-icon svg{width:25px;height:25px;display:block}
+.doc-archive-copy{min-width:0;flex:1}
+.doc-archive-title{display:block;font-size:14px;font-weight:780;letter-spacing:-.025em}
+.doc-archive-description{display:block;margin-top:5px;color:#9295a2;font-size:10px;line-height:1.5}
+.doc-archive-open{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#f0f0ff;color:#7778ed}
+.doc-archive-open svg{width:17px;height:17px;display:block}
+.doc-archive-link:focus-visible{outline:3px solid #9babe9;outline-offset:3px}
+body[data-theme="dark"] .doc-archive{background:linear-gradient(125deg,#1b1e2a,#202238);border-color:#303447}
+body[data-theme="dark"] .doc-archive-link{background:#202433;border-color:#34384b;color:#f0f1f8}
+body[data-theme="dark"] .doc-archive-description{color:#a5a9bb}
+body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
+@media(max-width:600px){.doc-archive{margin-top:27px;padding:17px;border-radius:18px}.doc-archive-link{gap:12px;padding:14px}.doc-archive-icon{width:43px;height:43px}.doc-archive-description{font-size:9px}}
+
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
@@ -276,6 +298,14 @@ body[data-theme="dark"] .activity-note{background:#25283d;border-color:#383c59;c
     </button>
   </div>
   <div class="empty" id="empty">No apps found.</div>
+  <section class="doc-archive" aria-labelledby="docArchiveTitle">
+    <div class="doc-archive-head"><h2 id="docArchiveTitle">Doc Archive</h2><span>Saved reference</span></div>
+    <a class="doc-archive-link" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open document archive in Google Docs">
+      <span class="doc-archive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.8h7l4 4v12.4a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"/><path d="M14 3.8v4.5h4M8.5 13h7M8.5 16.5h7"/></svg></span>
+      <span class="doc-archive-copy"><span class="doc-archive-title">Open Doc Archive</span><span class="doc-archive-description">Your document collection, opened securely in Google Docs.</span></span>
+      <span class="doc-archive-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+  </section>
   <section class="social-block" aria-label="Social profiles">
     <div class="social-heading"><h2>Find me online</h2><span>Follow the updates</span></div>
     <div class="social-links" id="socialLinks">
