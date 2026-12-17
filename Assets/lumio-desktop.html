@@ -376,7 +376,7 @@ body[data-theme="dark"] .search input{color:#fff}
   const row=document.getElementById('dashboardTools');
   if(!row)return;
   row.querySelectorAll('button,a,[role="button"]').forEach(el=>{
-   const label=(el.innerText||el.textContent||'').trim().replace(/\\s+/g,' ');
+   const label=(el.innerText||el.textContent||'').trim().replace(/\s+/g,' ');
    if(['Control Center','App Store','Widgets'].includes(label)||['control','store','widgets'].includes(el.getAttribute('data-tool')))el.remove();
   });
  };
