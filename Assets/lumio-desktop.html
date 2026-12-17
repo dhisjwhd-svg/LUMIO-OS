@@ -286,8 +286,8 @@ body[data-theme="dark"] .search input{color:#fff}
    toolTitle.textContent='Lumio App Store';
    const installed=JSON.parse(localStorage.getItem(storeKey)||'[]');
    toolContent.innerHTML='<p class="panel-note">Add web apps or Lumio modules to your personal library. Only install links from sources you trust.</p><div class="panel-field"><label for="newAppName">App name</label><input id="newAppName" maxlength="32" placeholder="e.g. My app"></div><div class="panel-field"><label for="newAppUrl">App URL (https://)</label><input id="newAppUrl" type="url" placeholder="https://example.com"></div><button class="feature-btn primary" id="installApp">Add to my library</button><div class="installed-list" id="installedList"></div>';
-   const render=()=>{const list=document.getElementById('installedList');const items=JSON.parse(localStorage.getItem(storeKey)||'[]');list.innerHTML=items.length?items.map((a,i)=>'<div class="installed-item"><span>'+escapeHtml(a.name)+'</span><button class="feature-btn" data-remove="'+i+'">Remove</button></div>').join(''):'<p class="panel-note">No custom apps installed yet.</p>';list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.splice(+b.dataset.remove,1);localStorage.setItem(storeKey,JSON.stringify(a));render()})};
-   document.getElementById('installApp').onclick=()=>{const name=document.getElementById('newAppName').value.trim(),url=document.getElementById('newAppUrl').value.trim();try{const u=new URL(url);if(!name||u.protocol!=='https:')throw Error();const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.push({name,url:u.href});localStorage.setItem(storeKey,JSON.stringify(a));render();document.getElementById('newAppName').value='';document.getElementById('newAppUrl').value='';}catch(e){alert('Enter an app name and a valid HTTPS URL.')}};
+   const render=()=>{const list=document.getElementById('installedList');const items=JSON.parse(localStorage.getItem(storeKey)||'[]');list.innerHTML=items.length?items.map((a,i)=>'<div class="installed-item"><span>'+escapeHtml(a.name)+'</span><button class="feature-btn" data-remove="'+i+'">Remove</button></div>').join(''):'<p class="panel-note">No custom apps installed yet.</p>';list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.splice(+b.dataset.remove,1);localStorage.setItem(storeKey,JSON.stringify(a));render();renderInstalledApps()})};
+   document.getElementById('installApp').onclick=()=>{const name=document.getElementById('newAppName').value.trim(),url=document.getElementById('newAppUrl').value.trim();try{const u=new URL(url);if(!name||u.protocol!=='https:')throw Error();const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.push({name,url:u.href});localStorage.setItem(storeKey,JSON.stringify(a));render();renderInstalledApps();document.getElementById('newAppName').value='';document.getElementById('newAppUrl').value='';}catch(e){alert('Enter an app name and a valid HTTPS URL.')}};
    render();
   }else{
    toolTitle.textContent='Widgets';
@@ -297,6 +297,15 @@ body[data-theme="dark"] .search input{color:#fff}
   }
  }
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+ function renderInstalledApps(){
+  const grid=document.getElementById('apps');
+  grid.querySelectorAll('[data-custom-app]').forEach(el=>el.remove());
+  JSON.parse(localStorage.getItem(storeKey)||'[]').forEach((app,index)=>{
+   const card=document.createElement('button');card.type='button';card.className='app';card.dataset.customApp='true';card.dataset.name=app.name.toLowerCase();card.setAttribute('aria-label','Open '+app.name);
+   card.innerHTML='<span class="icon" style="background:#ececff;color:#696be1"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="meta"><p class="name">'+escapeHtml(app.name)+'</p><span class="app-foot">Custom app</span></span><span class="launch" aria-hidden="true">↗</span>';
+   card.addEventListener('click',()=>launchCustomApp(app));grid.appendChild(card);
+  });
+ }
  function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;title.textContent=app.name;update.hidden=true;frame.src=app.url;viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';}
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
  document.getElementById('toolClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
@@ -306,6 +315,7 @@ body[data-theme="dark"] .search input{color:#fff}
  document.getElementById('openSpotify').onclick=()=>{const card=cards.find(x=>x.dataset.name==='spotify');if(card)launch(card)};
  function tick(){const n=new Date();document.getElementById('lumioClock').textContent=n.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});document.getElementById('lumioDate').textContent=n.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}
  tick();setInterval(tick,1000);
+ renderInstalledApps();
  document.body.dataset.theme=localStorage.getItem('lumio-theme')||'light';
  const accent=localStorage.getItem('lumio-accent');if(accent)document.documentElement.style.setProperty('--lumio-violet',accent);
  document.documentElement.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');
