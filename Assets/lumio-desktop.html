@@ -122,7 +122,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(126,130,255,.12),transpar
 .feature-date{font-size:10px!important;margin-top:3px}
 .tool-overlay{position:fixed;inset:0;z-index:100;background:rgba(18,19,29,.38);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
 .tool-overlay.open{display:flex}
-.tool-panel{width:min(520px,100%);max-height:min(720px,90vh);overflow:auto;border:1px solid #ffffff80;border-radius:24px;background:#fbfbfe;box-shadow:0 28px 90px #10132335;padding:23px}
+.tool-panel{width:min(720px,100%);max-height:min(780px,92vh);overflow:auto;border:1px solid #ffffff80;border-radius:25px;background:#fbfbfe;box-shadow:0 28px 90px #10132335;padding:25px}
 .tool-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .tool-panel-head h2{margin:0;font-size:21px;letter-spacing:-.05em}
 .tool-close{width:34px;height:34px;border:0;border-radius:11px;background:#eeeef4;color:#4d5060;font-size:20px;cursor:pointer}
@@ -180,7 +180,50 @@ body[data-theme="dark"] .search input{color:#fff}
 @media(max-width:850px){.feature-strip{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.feature-strip{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:28px}.feature-card{padding:13px;min-height:105px}.feature-time{font-size:23px}.tool-panel{padding:18px}}
 
-/* Settings Studio refresh */:root{--lumio-accent:var(--lumio-violet,#7778ed)}.settings-studio{display:grid;grid-template-columns:155px minmax(0,1fr);gap:18px;min-height:390px}.settings-nav{gap:7px;padding:5px 12px 5px 0}.settings-nav-btn{min-height:42px;padding:10px;border:1px solid transparent;border-radius:12px;font-size:11px;transition:.18s}.settings-nav-btn svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.settings-nav-btn:hover{background:#f2f2fb}.settings-nav-btn.active{background:color-mix(in srgb,var(--lumio-accent) 12%,white);border-color:color-mix(in srgb,var(--lumio-accent) 20%,white);color:var(--lumio-accent)}.settings-page{min-width:0;max-height:min(590px,66vh);overflow:auto;padding:3px 5px 12px 0;scrollbar-width:thin}.settings-page h3{font-size:22px;letter-spacing:-.055em}.settings-intro{margin:5px 0 0;color:#898d9b;font-size:11px;line-height:1.6}.settings-group{margin-top:23px}.settings-group h4{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#85899a}.settings-choice{padding:13px;border-radius:15px;transition:transform .18s}.settings-choice:hover{transform:translateY(-2px)}.settings-choice.selected{border-color:var(--lumio-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lumio-accent) 13%,transparent)}.mode-preview{height:72px;position:relative;overflow:hidden}.mode-preview:after{content:"";position:absolute;left:12%;right:12%;top:17px;height:7px;border-radius:8px;background:#b7b9c8;box-shadow:0 15px 0 #d4d5df,0 30px 0 #e5e6ec}.dark-preview:after{background:#777d98;box-shadow:0 15px 0 #41465c,0 30px 0 #303448}.theme-swatch{width:38px;height:38px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #dfe0e8;position:relative}.theme-swatch.chosen{outline:3px solid var(--lumio-accent);outline-offset:3px}.theme-swatch.chosen:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:15px;font-weight:900;text-shadow:0 1px 4px #0008}.settings-row{padding:15px 0}.settings-row b{font-size:12px}.settings-row small{font-size:10px;line-height:1.5;max-width:310px}.settings-switch{position:relative;flex:none}.settings-switch input{position:absolute;opacity:0;width:1px;height:1px}.settings-switch span{width:42px;height:24px;background:#d5d7e0;border-radius:30px;transition:background .2s}.settings-switch span:after{width:18px;height:18px;left:3px;top:3px}.settings-switch input:checked+span{background:var(--lumio-accent)}.settings-switch input:checked+span:after{transform:translateX(18px)}.settings-switch input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--lumio-accent) 32%,transparent);outline-offset:3px}.settings-stat-grid>div{border-radius:15px;padding:16px}.settings-stat-grid strong{font-size:22px}.settings-action{border-radius:12px;padding:13px 14px;font-size:11px;transition:.18s}.settings-action:hover{border-color:var(--lumio-accent);background:#f8f8ff}.settings-feedback{min-height:18px;margin:9px 0 0;font-size:10px;color:var(--lumio-accent)}.settings-about-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--lumio-accent),#aaa5ff)}.settings-about-mark svg{width:26px;height:26px;stroke:white;fill:none;stroke-width:1.8}body.compact-ui .app{min-height:112px;padding:15px 16px}body.compact-ui .icon{width:52px;height:52px;border-radius:15px}body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}body[data-theme="dark"] .tool-panel{background:#171a25;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .tool-panel-head h2,body[data-theme="dark"] .settings-page h3{color:#f0f1f8}body[data-theme="dark"] .settings-intro,body[data-theme="dark"] .settings-group h4{color:#a5a9bb}body[data-theme="dark"] .settings-choice{background:#1d2130;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .settings-stat-grid>div,body[data-theme="dark"] .settings-action{background:#1d2130;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .settings-row{border-color:#34384b}@media(max-width:560px){.settings-studio{grid-template-columns:1fr;gap:12px}.settings-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;border:0;padding:0}.settings-nav-btn{justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;font-size:9px}.settings-page{max-height:55vh;padding-right:2px}}</style>
+/* Settings Studio refresh */:root{--lumio-accent:var(--lumio-violet,#7778ed)}.settings-studio{display:grid;grid-template-columns:155px minmax(0,1fr);gap:18px;min-height:390px}.settings-nav{gap:7px;padding:5px 12px 5px 0}.settings-nav-btn{min-height:42px;padding:10px;border:1px solid transparent;border-radius:12px;font-size:11px;transition:.18s}.settings-nav-btn svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.settings-nav-btn:hover{background:#f2f2fb}.settings-nav-btn.active{background:color-mix(in srgb,var(--lumio-accent) 12%,white);border-color:color-mix(in srgb,var(--lumio-accent) 20%,white);color:var(--lumio-accent)}.settings-page{min-width:0;max-height:min(590px,66vh);overflow:auto;padding:3px 5px 12px 0;scrollbar-width:thin}.settings-page h3{font-size:22px;letter-spacing:-.055em}.settings-intro{margin:5px 0 0;color:#898d9b;font-size:11px;line-height:1.6}.settings-group{margin-top:23px}.settings-group h4{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#85899a}.settings-choice{padding:13px;border-radius:15px;transition:transform .18s}.settings-choice:hover{transform:translateY(-2px)}.settings-choice.selected{border-color:var(--lumio-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lumio-accent) 13%,transparent)}.mode-preview{height:72px;position:relative;overflow:hidden}.mode-preview:after{content:"";position:absolute;left:12%;right:12%;top:17px;height:7px;border-radius:8px;background:#b7b9c8;box-shadow:0 15px 0 #d4d5df,0 30px 0 #e5e6ec}.dark-preview:after{background:#777d98;box-shadow:0 15px 0 #41465c,0 30px 0 #303448}.theme-swatch{width:38px;height:38px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #dfe0e8;position:relative}.theme-swatch.chosen{outline:3px solid var(--lumio-accent);outline-offset:3px}.theme-swatch.chosen:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:15px;font-weight:900;text-shadow:0 1px 4px #0008}.settings-row{padding:15px 0}.settings-row b{font-size:12px}.settings-row small{font-size:10px;line-height:1.5;max-width:310px}.settings-switch{position:relative;flex:none}.settings-switch input{position:absolute;opacity:0;width:1px;height:1px}.settings-switch span{width:42px;height:24px;background:#d5d7e0;border-radius:30px;transition:background .2s}.settings-switch span:after{width:18px;height:18px;left:3px;top:3px}.settings-switch input:checked+span{background:var(--lumio-accent)}.settings-switch input:checked+span:after{transform:translateX(18px)}.settings-switch input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--lumio-accent) 32%,transparent);outline-offset:3px}.settings-stat-grid>div{border-radius:15px;padding:16px}.settings-stat-grid strong{font-size:22px}.settings-action{border-radius:12px;padding:13px 14px;font-size:11px;transition:.18s}.settings-action:hover{border-color:var(--lumio-accent);background:#f8f8ff}.settings-feedback{min-height:18px;margin:9px 0 0;font-size:10px;color:var(--lumio-accent)}.settings-about-mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--lumio-accent),#aaa5ff)}.settings-about-mark svg{width:26px;height:26px;stroke:white;fill:none;stroke-width:1.8}body.compact-ui .app{min-height:112px;padding:15px 16px}body.compact-ui .icon{width:52px;height:52px;border-radius:15px}body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}body[data-theme="dark"] .tool-panel{background:#171a25;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .tool-panel-head h2,body[data-theme="dark"] .settings-page h3{color:#f0f1f8}body[data-theme="dark"] .settings-intro,body[data-theme="dark"] .settings-group h4{color:#a5a9bb}body[data-theme="dark"] .settings-choice{background:#1d2130;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .settings-stat-grid>div,body[data-theme="dark"] .settings-action{background:#1d2130;border-color:#34384b;color:#f0f1f8}body[data-theme="dark"] .settings-row{border-color:#34384b}@media(max-width:560px){.settings-studio{grid-template-columns:1fr;gap:12px}.settings-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;border:0;padding:0}.settings-nav-btn{justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;font-size:9px}.settings-page{max-height:55vh;padding-right:2px}}.activity-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}.activity-stat{padding:13px;border:1px solid #e7e8ef;border-radius:13px;background:#fff}.activity-stat strong{display:block;font-size:21px;color:#292b39}.activity-stat small{display:block;margin-top:3px;color:#9295a2;font-size:9px}.activity-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.activity-list{display:grid;gap:8px;max-height:310px;overflow:auto}.activity-entry{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid #e8e9ef;border-radius:12px;background:#fff}.activity-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#7778ed}.activity-entry-copy{min-width:0;flex:1}.activity-entry-copy b{display:block;font-size:11px}.activity-entry-copy small{display:block;margin-top:3px;color:#9295a2;font-size:9px;overflow-wrap:anywhere}.activity-entry time{flex:none;color:#9295a2;font-size:9px}.activity-empty{padding:22px;border:1px dashed #dfe1e9;border-radius:13px;color:#9295a2;text-align:center;font-size:11px}.activity-note{padding:12px;border-radius:12px;background:#f0f0ff;color:#67698d;font-size:10px;line-height:1.6}.activity-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ececf1}.activity-toggle b{font-size:11px}.activity-toggle small{display:block;color:#9295a2;font-size:9px;margin-top:3px}@media(max-width:560px){.activity-summary{grid-template-columns:1fr 1fr}.activity-entry time{display:none}}body[data-theme="dark"] .activity-stat,body[data-theme="dark"] .activity-entry{background:#202433;border-color:#34384b}body[data-theme="dark"] .activity-stat strong,body[data-theme="dark"] .activity-entry-copy b,body[data-theme="dark"] .activity-toggle b{color:#e8eaf4}body[data-theme="dark"] .activity-note{background:#2b2d49;color:#c7c8ed}
+
+/* Activity + Settings polish */
+.settings-studio{grid-template-columns:160px minmax(0,1fr);gap:22px;min-height:420px}.settings-nav-btn{font-size:11px}.settings-page{padding:5px 8px 16px 0}.settings-page .settings-group{padding-top:3px}.settings-page .settings-group h4{margin-bottom:13px}.settings-action:focus-visible,.feature-btn:focus-visible,.settings-nav-btn:focus-visible,.settings-choice:focus-visible,.theme-swatch:focus-visible{outline:3px solid color-mix(in srgb,var(--lumio-accent) 40%,transparent);outline-offset:2px}.activity-summary{gap:11px;margin:18px 0 15px}.activity-stat{min-height:83px;display:flex;flex-direction:column;justify-content:center;padding:15px 16px;border-radius:15px;box-shadow:0 4px 14px rgba(20,24,48,.035)}.activity-stat strong{font-size:25px;letter-spacing:-.05em}.activity-stat small{font-size:10px}.activity-toggle{padding:15px 2px}.activity-toggle b{font-size:12px}.activity-toggle small{font-size:10px;line-height:1.5}.activity-toolbar{gap:7px;margin:14px 0}.activity-toolbar .feature-btn{padding:9px 12px;font-size:10px}.activity-toolbar .feature-btn.danger{color:#bd5668}.activity-note{padding:14px 15px;border:1px solid #e4e4fb;background:linear-gradient(135deg,#f5f5ff,#f9f9ff);border-radius:14px;font-size:10px}.activity-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.activity-heading h4{margin:0!important}.activity-heading span{font-size:9px;color:#999dac}.activity-list{gap:8px;max-height:340px;margin-top:13px;padding-right:3px}.activity-entry{min-height:61px;padding:12px 13px;border-radius:13px;transition:border-color .16s,background .16s}.activity-entry:hover{border-color:#cfd0f4;background:#fcfcff}.activity-entry-copy b{font-size:11px;color:#333646}.activity-entry-copy small{font-size:10px;line-height:1.45}.activity-entry time{font-size:9px;white-space:nowrap}.activity-empty{display:grid;justify-items:center;gap:6px;padding:30px 16px}.activity-empty b{font-size:12px;color:#56596b}.activity-empty span:last-child{font-size:10px}.activity-empty-icon{font-size:25px;color:var(--lumio-accent)}
+body[data-theme="dark"] .activity-note{background:#25283d;border-color:#383c59;color:#c8caed}body[data-theme="dark"] .activity-entry:hover{background:#272b3d;border-color:#555a80}body[data-theme="dark"] .activity-entry-copy b,body[data-theme="dark"] .activity-empty b{color:#eef0fa}body[data-theme="dark"] .activity-empty{border-color:#454a61}body[data-theme="dark"] .activity-heading span{color:#a5a9bb}body[data-theme="dark"] .settings-nav-btn:hover{background:#292d40}
+@media(max-width:560px){.tool-panel{padding:17px;border-radius:19px}.settings-studio{grid-template-columns:1fr;gap:14px}.settings-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.settings-nav-btn{font-size:8px;min-width:0}.settings-nav-btn svg{width:16px;height:16px}.settings-page{max-height:58vh}.activity-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.activity-stat{min-height:73px;padding:10px 8px}.activity-stat strong{font-size:19px}.activity-stat small{font-size:8px}.activity-entry{align-items:flex-start}.activity-entry time{font-size:8px}.activity-toolbar .feature-btn{flex:1 1 calc(50% - 8px)}}
+.hero-apps{width:min(48%,460px);min-width:350px;height:210px;flex:none;position:relative;z-index:3;align-self:center}
+.hero-app-tile{position:absolute;width:94px;height:104px;padding:9px 7px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.22);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07));color:rgba(255,255,255,.96);font-size:10px;font-weight:700;letter-spacing:.01em;box-shadow:0 13px 28px rgba(7,9,25,.24),inset 0 1px 0 rgba(255,255,255,.2);animation:heroAppFloat 5.8s ease-in-out infinite;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;will-change:translate}
+.hero-app-tile:nth-child(1){left:1%;top:5%;transform:rotate(-7deg);animation-delay:-1.2s}
+.hero-app-tile:nth-child(2){left:34%;top:0;transform:rotate(4deg);animation-delay:-3.4s}
+.hero-app-tile:nth-child(3){right:0;top:9%;transform:rotate(7deg);animation-delay:-2.1s}
+.hero-app-tile:nth-child(4){left:17%;bottom:0;transform:rotate(5deg);animation-delay:-4.2s}
+.hero-app-tile:nth-child(5){right:16%;bottom:0;transform:rotate(-6deg);animation-delay:-.5s}
+.hero-app-tile:hover{z-index:5;transform:scale(1.045) rotate(0deg);border-color:rgba(255,255,255,.5);background:linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.12));box-shadow:0 17px 34px rgba(7,9,25,.32),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero-app-icon{width:58px;height:58px;display:grid;place-items:center;overflow:hidden;border-radius:15px;background:#171923;box-shadow:0 6px 15px rgba(0,0,0,.22);flex:none}
+.hero-app-icon img{display:block;width:100%;height:100%;object-fit:cover;filter:none;image-rendering:auto;backface-visibility:hidden}
+.hero-app-icon.hero-discord{background:#5865f2;color:#fff}
+.hero-discord svg{width:43px;height:43px;display:block}
+.hero-app-tile:nth-child(3) .hero-app-icon{border-radius:50%}
+@keyframes heroAppFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:760px){.home-hero{padding:28px 24px;gap:18px}.hero-apps{width:46%;min-width:320px;height:190px}.hero-app-tile{width:86px;height:96px;font-size:9px}.hero-app-icon{width:52px;height:52px}}
+@media(max-width:560px){.home-hero{flex-direction:column;align-items:flex-start;padding:27px 22px;gap:12px}.hero-copy{max-width:none}.hero-apps{width:100%;min-width:0;height:178px;align-self:stretch;margin-top:4px}.hero-app-tile{width:76px;height:86px;padding:6px 3px;font-size:8px;border-radius:15px}.hero-app-icon{width:46px;height:46px;border-radius:11px}.hero-app-tile:nth-child(1){left:1%;top:7%}.hero-app-tile:nth-child(2){left:28%;top:0}.hero-app-tile:nth-child(3){right:1%;top:7%}.hero-app-tile:nth-child(4){left:14%;bottom:0}.hero-app-tile:nth-child(5){right:14%;bottom:0}}
+/* Doc Archive */
+.doc-archive{margin:34px 0 0;padding:24px;border:1px solid rgba(225,227,236,.95);border-radius:22px;background:linear-gradient(125deg,rgba(255,255,255,.94),rgba(246,246,255,.88));box-shadow:0 10px 28px rgba(34,37,61,.045)}
+.doc-archive-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.doc-archive-head h2{margin:0;color:#777b8b;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.doc-archive-head span{color:#9a9dab;font-size:10px}
+.doc-archive-link{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 18px;border:1px solid #e6e7f0;border-radius:17px;background:rgba(255,255,255,.86);color:#252735;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.doc-archive-link:hover{transform:translateY(-3px);border-color:#c8c8f4;box-shadow:0 14px 30px rgba(45,47,88,.09)}
+.doc-archive-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#7778ed,#9998ff);color:white;box-shadow:0 7px 16px rgba(119,120,237,.22)}
+.doc-archive-icon img{width:100%;height:100%;display:block;object-fit:cover;border-radius:14px}
+.doc-archive-copy{min-width:0;flex:1}
+.doc-archive-title{display:block;font-size:14px;font-weight:780;letter-spacing:-.025em}
+.doc-archive-description{display:block;margin-top:5px;color:#9295a2;font-size:10px;line-height:1.5}
+.doc-archive-open{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#f0f0ff;color:#7778ed}
+.doc-archive-open svg{width:17px;height:17px;display:block}
+.doc-archive-link:focus-visible{outline:3px solid #9babe9;outline-offset:3px}
+body[data-theme="dark"] .doc-archive{background:linear-gradient(125deg,#1b1e2a,#202238);border-color:#303447}
+body[data-theme="dark"] .doc-archive-link{background:#202433;border-color:#34384b;color:#f0f1f8}
+body[data-theme="dark"] .doc-archive-description{color:#a5a9bb}
+body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
+@media(max-width:600px){.doc-archive{margin-top:27px;padding:17px;border-radius:18px}.doc-archive-link{gap:12px;padding:14px}.doc-archive-icon{width:43px;height:43px}.doc-archive-description{font-size:9px}}
+
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner">
@@ -196,19 +239,13 @@ body[data-theme="dark"] .search input{color:#fff}
     <h2 class="hero-title">Everything<br>in <span>one place.</span></h2>
     <p class="hero-subtitle">A home for the things you play, watch, listen to, and create.</p>
   </div>
-  <svg class="hero-art" viewBox="0 0 330 190" fill="none" role="img" aria-label="Abstract layered Lumio app tiles">
-    <defs>
-      <linearGradient id="tileA" x1="70" y1="20" x2="220" y2="165" gradientUnits="userSpaceOnUse"><stop stop-color="#A8A9FF"/><stop offset="1" stop-color="#696BDF"/></linearGradient>
-      <linearGradient id="tileB" x1="160" y1="18" x2="285" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F0FF"/><stop offset="1" stop-color="#B8A8F4"/></linearGradient>
-      <linearGradient id="tileC" x1="20" y1="75" x2="150" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#C9D5FF"/><stop offset="1" stop-color="#858FE8"/></linearGradient>
-      <filter id="tileShadow" x="0" y="0" width="340" height="205" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>
-    </defs>
-    <ellipse cx="173" cy="157" rx="116" ry="18" fill="#08091D" opacity=".3" filter="url(#tileShadow)"/>
-    <g transform="translate(30 24) rotate(-13 75 70)"><rect width="142" height="132" rx="25" fill="url(#tileC)"/><rect x="13" y="13" width="116" height="106" rx="18" fill="#fff" fill-opacity=".13"/><path d="M71 40 96 91H81L71 70 61 91H46L71 40Z" fill="#fff" fill-opacity=".9"/></g>
-    <g transform="translate(145 9) rotate(11 75 65)"><rect width="142" height="132" rx="25" fill="url(#tileB)"/><rect x="13" y="13" width="116" height="106" rx="18" fill="#fff" fill-opacity=".32"/><circle cx="71" cy="66" r="28" stroke="#fff" stroke-width="7" stroke-opacity=".9"/><path d="m62 50 25 16-25 16V50Z" fill="#fff"/></g>
-    <g transform="translate(102 69) rotate(-2 70 60)"><rect width="142" height="112" rx="24" fill="url(#tileA)"/><rect x="13" y="13" width="116" height="86" rx="16" fill="#fff" fill-opacity=".12"/><path d="M49 44c16-8 31-8 47 0M49 58c16-8 31-8 47 0M49 72c16-8 31-8 47 0" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
-    <circle cx="295" cy="42" r="7" fill="#C6C4FF"/><circle cx="24" cy="131" r="5" fill="#A5B8FF"/><path d="m286 111 5 10 10 5-10 5-5 10-5-10-10-5 10-5 5-10Z" fill="#E4DFFF" opacity=".9"/>
-  </svg>
+  <div class="hero-apps" aria-label="Featured apps">
+    <div class="hero-app-tile"><span class="hero-app-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/netflix-cover.jpg" alt="Netflix"></span><span>Netflix</span></div>
+    <div class="hero-app-tile"><span class="hero-app-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/spotify-icon.jpg" alt="Spotify"></span><span>Spotify</span></div>
+    <div class="hero-app-tile"><span class="hero-app-icon"><img src="https://raw.githubusercontent.com/dhisjwhd-svg/lumio-assets/main/images/misc/fd0048fa0231ae5e790e8671faea2157.jpg" alt="Steam"></span><span>Steam</span></div>
+    <div class="hero-app-tile"><span class="hero-app-icon hero-discord"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35.7 12.8a29 29 0 0 0-7.1-2.2l-.9 1.8a26 26 0 0 0-7.4 0l-.9-1.8a29 29 0 0 0-7.1 2.2C7.8 19.4 6.6 25.8 7.2 32.1a29 29 0 0 0 8.7 4.4l1.9-3.1-2.9-1.4.7-.5c5.6 2.6 11.7 2.6 17.2 0l.8.5-2.9 1.4 1.9 3.1a29 29 0 0 0 8.7-4.4c.7-7.3-1.2-13.7-5.6-19.3ZM18.7 28.5c-1.7 0-3-1.5-3-3.3s1.3-3.3 3-3.3 3 1.5 3 3.3-1.3 3.3-3 3.3Zm10.6 0c-1.7 0-3-1.5-3-3.3s1.3-3.3 3-3.3 3 1.5 3 3.3-1.3 3.3-3 3.3Z" fill="currentColor"/></svg></span><span>Discord</span></div>
+    <div class="hero-app-tile"><span class="hero-app-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/directory-icon.jpeg" alt="Directory"></span><span>Directory</span></div>
+  </div>
 </section>
 <section class="feature-strip" aria-label="Lumio dashboard tools">
   <article class="feature-card recent-card">
@@ -220,7 +257,7 @@ body[data-theme="dark"] .search input{color:#fff}
   <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 9l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Music & media</h3><p>Open your listening and streaming apps.</p><div class="feature-actions"><button class="feature-btn" id="openSpotify">Open Spotify</button></div></article>
 </section>
 <div class="feature-actions" id="dashboardTools" style="margin:-15px 0 30px">
- <button class="feature-btn" data-tool="settings">Settings</button>
+ <button class="feature-btn" data-tool="settings" type="button">Settings</button><button class="feature-btn" data-tool="store" type="button">Install app</button><button class="feature-btn" id="openActivity" type="button">Activity & data</button>
 </div>
 <section class="tool-overlay" id="toolOverlay" aria-hidden="true">
  <div class="tool-panel" role="dialog" aria-modal="true" aria-labelledby="toolTitle">
@@ -261,6 +298,14 @@ body[data-theme="dark"] .search input{color:#fff}
     </button>
   </div>
   <div class="empty" id="empty">No apps found.</div>
+  <section class="doc-archive" aria-labelledby="docArchiveTitle">
+    <div class="doc-archive-head"><h2 id="docArchiveTitle">Nest</h2><span>Saved reference</span></div>
+    <a class="doc-archive-link" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
+      <span class="doc-archive-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest app icon" loading="lazy"></span>
+      <span class="doc-archive-copy"><span class="doc-archive-title">Nest</span><span class="doc-archive-description">Your saved documents and reference archive.</span></span>
+      <span class="doc-archive-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+    </a>
+  </section>
   <section class="social-block" aria-label="Social profiles">
     <div class="social-heading"><h2>Find me online</h2><span>Follow the updates</span></div>
     <div class="social-links" id="socialLinks">
@@ -302,7 +347,6 @@ body[data-theme="dark"] .search input{color:#fff}
  const status=document.getElementById('versionStatus');
  const update=document.getElementById('updateApp');
  const overlay=document.getElementById('toolOverlay'),toolTitle=document.getElementById('toolTitle'),toolContent=document.getElementById('toolContent');
- const builtIn=[...cards];
  const storeKey='lumio-installed-apps';
  const themes={violet:'#7778ed',ocean:'#3689c9',rose:'#d36b9b',emerald:'#299b83'};
  function openTool(which){
@@ -315,8 +359,8 @@ body[data-theme="dark"] .search input{color:#fff}
    document.getElementById('motionToggle').onchange=e=>{localStorage.setItem('lumio-motion',e.target.value);document.documentElement.classList.toggle('reduce-motion',e.target.value==='off')};
   }else if(which==='settings'||which==='themes'){
    toolTitle.textContent='Settings';
-   const icons={appearance:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z"/></svg>',interface:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4"/></svg>',storage:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v7c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3V5M3.5 12v7c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3v-7"/></svg>',about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>'};
-   toolContent.innerHTML='<div class="settings-studio"><nav class="settings-nav" aria-label="Settings sections"><button class="settings-nav-btn active" type="button" data-settings-tab="appearance">'+icons.appearance+'<span>Appearance</span></button><button class="settings-nav-btn" type="button" data-settings-tab="interface">'+icons.interface+'<span>Interface</span></button><button class="settings-nav-btn" type="button" data-settings-tab="storage">'+icons.storage+'<span>Storage</span></button><button class="settings-nav-btn" type="button" data-settings-tab="about">'+icons.about+'<span>About</span></button></nav><div class="settings-page" id="settingsPage" tabindex="0"></div></div>';
+   const icons={appearance:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z"/></svg>',interface:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8m-4-4v4"/></svg>',storage:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v7c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3V5M3.5 12v7c0 1.7 3.8 3 8.5 3s8.5-1.3 8.5-3v-7"/></svg>',about:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>',activity:'<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>'};
+   toolContent.innerHTML='<div class="settings-studio"><nav class="settings-nav" aria-label="Settings sections"><button class="settings-nav-btn active" type="button" data-settings-tab="appearance">'+icons.appearance+'<span>Appearance</span></button><button class="settings-nav-btn" type="button" data-settings-tab="interface">'+icons.interface+'<span>Interface</span></button><button class="settings-nav-btn" type="button" data-settings-tab="storage">'+icons.storage+'<span>Storage</span></button><button class="settings-nav-btn" type="button" data-settings-tab="about">'+icons.about+'<span>About</span></button><button class="settings-nav-btn" type="button" data-settings-tab="activity">'+icons.activity+'<span>Activity</span></button></nav><div class="settings-page" id="settingsPage" tabindex="0"></div></div>';
    const page=document.getElementById('settingsPage'),colors={violet:'#7778ed',ocean:'#3689c9',rose:'#d36b9b',emerald:'#299b83',amber:'#c18b36',slate:'#64748b'};
    const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
    const apply=()=>{const accent=get('lumio-accent',colors.violet),motion=get('lumio-motion','on')==='off';document.body.dataset.theme=get('lumio-theme','light');document.documentElement.style.setProperty('--lumio-violet',accent);document.documentElement.style.setProperty('--lumio-accent',accent);document.documentElement.classList.toggle('reduce-motion',motion);document.body.classList.toggle('reduce-motion',motion);document.body.classList.toggle('compact-ui',get('lumio-density','comfortable')==='compact');const clock=document.querySelector('.feature-time')?.closest('.feature-card');if(clock)clock.hidden=get('lumio-clock','on')!=='on'};
@@ -325,16 +369,16 @@ body[data-theme="dark"] .search input{color:#fff}
     if(tab==='appearance'){const mode=get('lumio-theme','light'),accent=get('lumio-accent',colors.violet);page.innerHTML='<h3>Appearance</h3><p class="settings-intro">Make Lumio feel like yours. Changes preview immediately and save in this browser.</p><div class="settings-group"><h4>Color mode</h4><div class="settings-choice-row"><button type="button" class="settings-choice '+(mode==='light'?'selected':'')+'" data-mode="light" aria-pressed="'+(mode==='light')+'"><span class="mode-preview light-preview"></span><b>Light</b><small>Bright and clean</small></button><button type="button" class="settings-choice '+(mode==='dark'?'selected':'')+'" data-mode="dark" aria-pressed="'+(mode==='dark')+'"><span class="mode-preview dark-preview"></span><b>Dark</b><small>Deep, low-glare surfaces</small></button></div></div><div class="settings-group"><h4>Accent color</h4><p class="settings-intro">Highlights, selected tabs and active controls.</p><div class="theme-swatches">'+Object.entries(colors).map(([k,v])=>'<button type="button" class="theme-swatch '+(accent===v?'chosen':'')+'" data-accent="'+k+'" style="background:'+v+'" aria-label="'+k+' accent" aria-pressed="'+(accent===v)+'" title="'+k+'"></button>').join('')+'</div></div><p class="settings-feedback" data-feedback aria-live="polite"></p>';page.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{put('lumio-theme',b.dataset.mode);apply();show('appearance');say(b.dataset.mode+' mode enabled.')});page.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{put('lumio-accent',colors[b.dataset.accent]);apply();show('appearance');say(b.dataset.accent+' accent applied.')});
     }else if(tab==='interface'){page.innerHTML='<h3>Interface</h3><p class="settings-intro">Quality-of-life controls for your desktop.</p><div class="settings-group"><div class="settings-row"><div><b>Reduce motion</b><small>Turn off decorative movement and transitions.</small></div><label class="settings-switch"><input id="setMotion" type="checkbox" '+(get('lumio-motion','on')==='off'?'checked':'')+'><span></span></label></div><div class="settings-row"><div><b>Show dashboard clock</b><small>Show or hide the live time and date card.</small></div><label class="settings-switch"><input id="setClock" type="checkbox" '+(get('lumio-clock','on')==='on'?'checked':'')+'><span></span></label></div><div class="settings-row"><div><b>Compact app cards</b><small>Fit more apps on screen with smaller cards.</small></div><label class="settings-switch"><input id="setDensity" type="checkbox" '+(get('lumio-density','comfortable')==='compact'?'checked':'')+'><span></span></label></div><div class="settings-row"><div><b>Confirm before reset</b><small>Ask before clearing preferences.</small></div><label class="settings-switch"><input id="setConfirm" type="checkbox" '+(get('lumio-confirm-reset','on')==='on'?'checked':'')+'><span></span></label></div></div><p class="settings-feedback" data-feedback aria-live="polite">Changes apply immediately.</p>';
      document.getElementById('setMotion').onchange=e=>{put('lumio-motion',e.target.checked?'off':'on');apply();say('Motion preference updated.')};document.getElementById('setClock').onchange=e=>{put('lumio-clock',e.target.checked?'on':'off');apply();say('Clock preference updated.')};document.getElementById('setDensity').onchange=e=>{put('lumio-density',e.target.checked?'compact':'comfortable');apply();say('App card size updated.')};document.getElementById('setConfirm').onchange=e=>{put('lumio-confirm-reset',e.target.checked?'on':'off');say('Reset confirmation preference saved.')};
-    }else if(tab==='storage'){let apps=[];try{apps=JSON.parse(localStorage.getItem(storeKey)||'[]');if(!Array.isArray(apps))apps=[]}catch(e){}let bytes=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';bytes+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}page.innerHTML='<h3>Storage & data</h3><p class="settings-intro">Manage saved items stored by Lumio in this browser.</p><div class="settings-stat-grid"><div><strong>'+apps.length+'</strong><small>Custom apps installed</small></div><div><strong>'+Math.max(1,Math.round(bytes/1024))+' KB</strong><small>Approximate local data</small></div></div><div class="settings-group"><h4>Manage data</h4><button type="button" class="settings-action" id="clearRecent">Clear recently opened app</button><button type="button" class="settings-action danger" id="clearApps">Remove all custom apps</button><button type="button" class="settings-action danger" id="resetPrefs">Reset appearance & interface</button><p class="settings-feedback" data-feedback aria-live="polite"></p></div>';document.getElementById('clearRecent').onclick=()=>{try{localStorage.removeItem('lumio-recent-app')}catch(e){}const n=document.getElementById('recentAppName'),b=document.getElementById('reopenRecent');if(n)n.textContent='Your last opened app will appear here.';if(b)b.disabled=true;say('Recently opened app cleared.')};document.getElementById('clearApps').onclick=()=>{if(!confirm('Remove all custom apps? Built-in apps will stay.'))return;try{localStorage.removeItem(storeKey)}catch(e){}renderInstalledApps();show('storage');say('Custom apps removed. Built-in apps are safe.')};document.getElementById('resetPrefs').onclick=()=>{if(get('lumio-confirm-reset','on')==='on'&&!confirm('Reset appearance and interface preferences? Your custom apps will be kept.'))return;['lumio-theme','lumio-accent','lumio-motion','lumio-clock','lumio-density','lumio-recent-app'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});apply();renderRecentApp();show('storage');say('Preferences reset. Your custom apps are safe.')};
+    }else if(tab==='activity'){renderActivitySettings(page,get,put,say);
+    }else if(tab==='storage'){const apps=readInstalledApps();let bytes=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';bytes+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}page.innerHTML='<h3>Storage & data</h3><p class="settings-intro">Manage saved items stored by Lumio in this browser.</p><div class="settings-stat-grid"><div><strong>'+apps.length+'</strong><small>Custom apps installed</small></div><div><strong>'+Math.max(1,Math.round(bytes/1024))+' KB</strong><small>Approximate local data</small></div></div><div class="settings-group"><h4>Manage data</h4><button type="button" class="settings-action" id="manageApps">Add or manage custom apps</button><button type="button" class="settings-action" id="clearRecent">Clear recently opened app</button><button type="button" class="settings-action danger" id="clearApps">Remove all custom apps</button><button type="button" class="settings-action danger" id="resetPrefs">Reset appearance & interface</button><p class="settings-feedback" data-feedback aria-live="polite"></p></div>';document.getElementById('manageApps').onclick=()=>openTool('store');document.getElementById('clearRecent').onclick=()=>{try{localStorage.removeItem('lumio-recent-app')}catch(e){}const n=document.getElementById('recentAppName'),b=document.getElementById('reopenRecent');if(n)n.textContent='Your last opened app will appear here.';if(b)b.disabled=true;say('Recently opened app cleared.')};document.getElementById('clearApps').onclick=()=>{if(!confirm('Remove all custom apps? Built-in apps will stay.'))return;const removed=readInstalledApps();try{localStorage.removeItem(storeKey)}catch(e){}removed.forEach(a=>recordActivity('custom_app_removed',a.name));renderInstalledApps();show('storage');say('Custom apps removed. Built-in apps are safe.')};document.getElementById('resetPrefs').onclick=()=>{if(get('lumio-confirm-reset','on')==='on'&&!confirm('Reset appearance and interface preferences? Your custom apps will be kept.'))return;['lumio-theme','lumio-accent','lumio-motion','lumio-clock','lumio-density','lumio-recent-app'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});apply();renderRecentApp();show('storage');say('Preferences reset. Your custom apps are safe.')};
     }else{page.innerHTML='<h3>About Lumio</h3><p class="settings-intro">A browser-based desktop experience built around your app library.</p><div class="about-brand"><div class="settings-about-mark"><svg viewBox="0 0 24 24"><path d="M5 18V6l7 8 7-8v12"/></svg></div><div><b>Lumio OS</b><small>Web desktop · Preview build</small></div></div><div class="settings-group"><div class="settings-row"><div><b>Platform</b><small>Runs in your browser</small></div><strong>Web</strong></div><div class="settings-row"><div><b>Preferences</b><small>Saved locally in this browser</small></div><strong>Local</strong></div></div><p class="settings-intro">Some apps and features rely on external websites and browser support.</p><a class="settings-action" href="https://github.com/dhisjwhd-svg/LUMIO-OS" target="_blank" rel="noopener">View Lumio source on GitHub ↗</a>'}
    };
    toolContent.querySelectorAll('[data-settings-tab]').forEach(b=>b.onclick=()=>show(b.dataset.settingsTab));apply();show('appearance');
   }else if(which==='store'){
    toolTitle.textContent='Lumio App Store';
-   const installed=JSON.parse(localStorage.getItem(storeKey)||'[]');
    toolContent.innerHTML='<p class="panel-note">Add web apps or Lumio modules to your personal library. Only install links from sources you trust.</p><div class="panel-field"><label for="newAppName">App name</label><input id="newAppName" maxlength="32" placeholder="e.g. My app"></div><div class="panel-field"><label for="newAppUrl">App URL (https://)</label><input id="newAppUrl" type="url" placeholder="https://example.com"></div><button class="feature-btn primary" id="installApp">Add to my library</button><div class="installed-list" id="installedList"></div>';
-   const render=()=>{const list=document.getElementById('installedList');const items=JSON.parse(localStorage.getItem(storeKey)||'[]');list.innerHTML=items.length?items.map((a,i)=>'<div class="installed-item"><span>'+escapeHtml(a.name)+'</span><button class="feature-btn" data-remove="'+i+'">Remove</button></div>').join(''):'<p class="panel-note">No custom apps installed yet.</p>';list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.splice(+b.dataset.remove,1);localStorage.setItem(storeKey,JSON.stringify(a));render();renderInstalledApps()})};
-   document.getElementById('installApp').onclick=()=>{const name=document.getElementById('newAppName').value.trim(),url=document.getElementById('newAppUrl').value.trim();try{const u=new URL(url);if(!name||u.protocol!=='https:')throw Error();const a=JSON.parse(localStorage.getItem(storeKey)||'[]');a.push({name,url:u.href});localStorage.setItem(storeKey,JSON.stringify(a));render();renderInstalledApps();document.getElementById('newAppName').value='';document.getElementById('newAppUrl').value='';}catch(e){alert('Enter an app name and a valid HTTPS URL.')}};
+   const render=()=>{const list=document.getElementById('installedList');const items=readInstalledApps();list.innerHTML=items.length?items.map((a,i)=>'<div class="installed-item"><span>'+escapeHtml(a.name)+'</span><button class="feature-btn" data-remove="'+i+'" type="button">Remove</button></div>').join(''):'<p class="panel-note">No custom apps installed yet.</p>';list.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const a=readInstalledApps();const removed=a.splice(+b.dataset.remove,1)[0];writeInstalledApps(a);if(removed)recordActivity('custom_app_removed',removed.name);render();renderInstalledApps()})};
+   document.getElementById('installApp').onclick=()=>{const name=document.getElementById('newAppName').value.trim(),url=document.getElementById('newAppUrl').value.trim();try{const u=new URL(url),a=readInstalledApps();if(!name||name.length>32||u.protocol!=='https:'||u.username||u.password||u.href.length>2048)throw Error();if(a.length>=30)throw Error('limit');if(a.some(x=>x.url===u.href||x.name.toLowerCase()===name.toLowerCase()))throw Error('duplicate');a.push({name,url:u.href});if(!writeInstalledApps(a))throw Error('storage');recordActivity('custom_app_added',name,{url:u.href});render();renderInstalledApps();document.getElementById('newAppName').value='';document.getElementById('newAppUrl').value='';}catch(e){alert(e.message==='limit'?'Lumio can store up to 30 custom apps.':e.message==='duplicate'?'That app name or URL is already installed.':e.message==='storage'?'Browser storage is full. Remove an app and try again.':'Enter a name and a valid HTTPS URL.')}};
    render();
   }else{
    toolTitle.textContent='Widgets';
@@ -343,17 +387,80 @@ body[data-theme="dark"] .search input{color:#fff}
    document.getElementById('showClock').onclick=()=>{document.getElementById('lumioClock').scrollIntoView({behavior:'smooth',block:'center'});};
   }
  }
- function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+ function renderActivitySettings(page,get,put,say){
+   const enabled=get('lumio-tracking','on')==='on';
+   const formatDuration=ms=>{const mins=Math.floor(Math.max(0,ms)/60000),hrs=Math.floor(mins/60),rem=mins%60;return hrs?hrs+'h '+rem+'m':mins+'m'};
+   page.innerHTML='<h3>Activity & data</h3><p class="settings-intro">A private timeline of actions Lumio records in this browser. Your history stays on this device.</p>'+
+    '<div class="activity-summary"><div class="activity-stat"><strong id="activityCount">0</strong><small>Saved events</small></div><div class="activity-stat"><strong id="activityLaunches">0</strong><small>App launches</small></div><div class="activity-stat"><strong id="activityTime">0m</strong><small>Tracked app time</small></div></div>'+
+    '<div class="activity-toggle"><div><b>Activity tracking</b><small>Record app launches, session time, installs and Lumio actions.</small></div><label class="settings-switch"><input id="activityTracking" type="checkbox" '+(enabled?'checked':'')+' aria-label="Activity tracking"><span></span></label></div>'+
+    '<div class="activity-toolbar"><button class="feature-btn primary" id="exportActivity" type="button">Export backup</button><button class="feature-btn" id="importActivity" type="button">Import backup</button><button class="feature-btn" id="refreshActivity" type="button">Refresh</button><button class="feature-btn danger" id="clearActivity" type="button">Clear history</button><input id="activityFile" type="file" accept="application/json,.json" hidden></div>'+
+    '<div class="activity-note"><b>Your privacy</b><br>Lumio records its own actions and the time an app is open in Lumio. It cannot see what you do inside third-party apps. Passwords, typed content and private messages are not collected.</div>'+
+    '<div class="settings-group"><div class="activity-heading"><h4>Recent activity</h4><span id="activityShowing">Latest 80</span></div><div class="activity-list" id="activityList" aria-live="polite"></div></div><p class="settings-feedback" data-feedback aria-live="polite"></p>';
+   const draw=()=>{
+    const all=readActivity(),list=page.querySelector('#activityList');
+    const total=all.filter(x=>x.type==='app_closed').reduce((n,x)=>n+Math.max(0,Number(x.durationMs)||0),0);
+    page.querySelector('#activityCount').textContent=all.length.toLocaleString();
+    page.querySelector('#activityLaunches').textContent=all.filter(x=>x.type==='app_opened').length.toLocaleString();
+    page.querySelector('#activityTime').textContent=formatDuration(total);
+    const items=all.slice().sort((a,b)=>Date.parse(b.time)-Date.parse(a.time)).slice(0,80);
+    page.querySelector('#activityShowing').textContent=items.length+' of '+all.length;
+    list.innerHTML=items.length?items.map(x=>{
+     const date=new Date(x.time),when=Number.isNaN(date.getTime())?'Unknown date':date.toLocaleString([], {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+     const duration=x.type==='app_closed'?' · '+formatDuration(Number(x.durationMs)||0):'';
+     return '<article class="activity-entry"><span class="activity-dot" aria-hidden="true"></span><span class="activity-entry-copy"><b>'+escapeHtml(activityLabel(x))+'</b><small>'+escapeHtml(x.detail||'Lumio activity')+escapeHtml(duration)+'</small></span><time datetime="'+escapeHtml(x.time)+'">'+escapeHtml(when)+'</time></article>';
+    }).join(''):'<div class="activity-empty"><span class="activity-empty-icon">⌁</span><b>No activity yet</b><span>Launch an app or change a setting and it will show up here.</span></div>';
+   };
+   page.querySelector('#activityTracking').onchange=e=>{
+    const on=e.target.checked;put('lumio-tracking',on?'on':'off');
+    recordActivity(on?'tracking_enabled':'tracking_disabled',on?'Activity tracking enabled':'Activity tracking paused');
+    draw();say(on?'Activity tracking is on.':'Activity tracking is paused.');
+   };
+   page.querySelector('#exportActivity').onclick=()=>{
+    const payload={format:'lumio-activity-backup',version:1,exportedAt:new Date().toISOString(),events:readActivity()};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='lumio-activity-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);say('Your activity backup is ready.');
+   };
+   page.querySelector('#importActivity').onclick=()=>page.querySelector('#activityFile').click();
+   page.querySelector('#activityFile').onchange=async e=>{
+    const file=e.target.files&&e.target.files[0];if(!file)return;
+    try{
+     if(file.size>2*1024*1024)throw new Error('Backup is too large.');
+     const data=JSON.parse(await file.text());
+     if(data.format!=='lumio-activity-backup'||!Array.isArray(data.events))throw new Error('Invalid backup.');
+     const valid=data.events.filter(x=>x&&typeof x==='object'&&typeof x.type==='string'&&x.type.length<64&&typeof x.time==='string'&&!Number.isNaN(Date.parse(x.time))).map(x=>({id:String(x.id||Date.now()+'-'+Math.random()).slice(0,100),time:new Date(x.time).toISOString(),type:x.type,detail:String(x.detail||'').slice(0,500),...(Number.isFinite(Number(x.durationMs))?{durationMs:Math.max(0,Number(x.durationMs))}:{})}));
+     const byId=new Map();[...readActivity(),...valid].forEach(x=>byId.set(x.id,x));
+     writeActivity([...byId.values()].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)));
+     draw();say('Imported '+valid.length+' valid events. Existing history was kept.');
+    }catch(err){say('Could not import that file. Choose a valid Lumio activity backup.');}
+    e.target.value='';
+   };
+   page.querySelector('#refreshActivity').onclick=()=>{draw();say('Activity refreshed.')};
+   page.querySelector('#clearActivity').onclick=()=>{
+    if(!confirm('Clear all saved Lumio activity from this browser? This cannot be undone.'))return;
+    writeActivity([]);draw();say('Activity history cleared.');
+   };
+   draw();
+  }
+  const activityKey='lumio-activity-v1';
+  function readActivity(){try{const a=JSON.parse(localStorage.getItem(activityKey)||'[]');if(!Array.isArray(a))return[];return a.filter(x=>x&&typeof x==='object'&&typeof x.type==='string'&&typeof x.time==='string'&&!Number.isNaN(Date.parse(x.time))).slice(-500).map((x,i)=>({id:String(x.id||('legacy-'+Date.parse(x.time)+'-'+i)).slice(0,100),time:new Date(x.time).toISOString(),type:x.type.slice(0,64),detail:String(x.detail||'').slice(0,500),...(x.durationMs!==undefined&&Number.isFinite(Number(x.durationMs))?{durationMs:Math.min(2592000000,Math.max(0,Number(x.durationMs)))}:{})}))}catch(e){return[]}}
+  function writeActivity(a){try{if(!Array.isArray(a))return;localStorage.setItem(activityKey,JSON.stringify(a.slice(-500)))}catch(e){}}
+  function recordActivity(type,detail,extra={}){try{if(localStorage.getItem('lumio-tracking')==='off'&&type!=='tracking_disabled')return;const item={...extra,id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2)),time:new Date().toISOString(),type:String(type).slice(0,64),detail:String(detail||'').slice(0,500)};const a=readActivity();a.push(item);writeActivity(a)}catch(e){}}
+  function activityLabel(x){return ({app_opened:'App opened',app_closed:'App session ended',custom_app_added:'Custom app installed',custom_app_removed:'Custom app removed',assets_updated:'App assets updated',tracking_enabled:'Tracking enabled',tracking_disabled:'Tracking paused',lumio_started:'Lumio started'})[x.type]||'Lumio activity'}
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+ function readInstalledApps(){try{const apps=JSON.parse(localStorage.getItem(storeKey)||'[]');return Array.isArray(apps)?apps.filter(a=>a&&typeof a.name==='string'&&typeof a.url==='string'&&/^https:\/\//i.test(a.url)):[]}catch(e){return[]}}
+ function writeInstalledApps(apps){try{localStorage.setItem(storeKey,JSON.stringify(apps.slice(0,30)));return true}catch(e){return false}}
  function renderInstalledApps(){
   const grid=document.getElementById('apps');
+  if(!grid)return;
   grid.querySelectorAll('[data-custom-app]').forEach(el=>el.remove());
-  JSON.parse(localStorage.getItem(storeKey)||'[]').forEach((app,index)=>{
+  readInstalledApps().forEach(app=>{
    const card=document.createElement('button');card.type='button';card.className='app';card.dataset.customApp='true';card.dataset.name=app.name.toLowerCase();card.setAttribute('aria-label','Open '+app.name);
    card.innerHTML='<span class="icon" style="background:#ececff;color:#696be1"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></span><span class="meta"><p class="name">'+escapeHtml(app.name)+'</p><span class="app-foot">Custom app</span></span><span class="launch" aria-hidden="true">↗</span>';
    card.addEventListener('click',()=>launchCustomApp(app));grid.appendChild(card);
   });
+  filter();
  }
- function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;frame.src=app.url;viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';}
+ function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
  document.getElementById('toolClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
@@ -361,7 +468,7 @@ body[data-theme="dark"] .search input{color:#fff}
  renderRecentApp();
  document.getElementById('openSpotify').onclick=()=>{const card=cards.find(x=>x.dataset.name==='spotify');if(card)launch(card)};
  function tick(){const n=new Date();document.getElementById('lumioClock').textContent=n.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});document.getElementById('lumioDate').textContent=n.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'})}
- tick();setInterval(tick,1000);
+ tick();setInterval(tick,30000);
  renderInstalledApps();
  document.body.dataset.theme=localStorage.getItem('lumio-theme')||'light';
  const accent=localStorage.getItem('lumio-accent');if(accent)document.documentElement.style.setProperty('--lumio-violet',accent);
@@ -386,7 +493,11 @@ body[data-theme="dark"] .search input{color:#fff}
      }else if(!activeModule){status.textContent='Assets up to date';}
    }catch(error){if(!activeModule)status.textContent='Live assets';}
  }
- function saveRecentApp(name,url,custom){
+ let activeSession=null;
+  function startAppSession(name,url,custom){if(activeSession)endAppSession();activeSession={name,url,custom,startedAt:Date.now()};recordActivity('app_opened',name,{url,custom:!!custom});}
+  function endAppSession(){if(!activeSession)return;const durationMs=Math.max(0,Date.now()-activeSession.startedAt);recordActivity('app_closed',activeSession.name,{url:activeSession.url,custom:!!activeSession.custom,durationMs});activeSession=null;}
+  window.addEventListener('pagehide',endAppSession);
+  function saveRecentApp(name,url,custom){
    try{localStorage.setItem('lumio-recent-app',JSON.stringify({name,url,custom:!!custom}));}catch(e){}
    renderRecentApp();
  }
@@ -399,23 +510,20 @@ body[data-theme="dark"] .search input{color:#fff}
  }
  function reopenRecentApp(){
    let recent=null;try{recent=JSON.parse(localStorage.getItem('lumio-recent-app')||'null')}catch(e){}
-   if(!recent||!recent.url)return;
-   if(recent.custom){launchCustomApp({name:recent.name,url:recent.url});return;}
+   if(!recent||typeof recent.url!=='string'||!/^https:\/\//i.test(recent.url))return;
+   if(recent.custom){if(typeof recent.name!=='string')return;launchCustomApp({name:recent.name,url:recent.url});return;}
    launch({dataset:{module:recent.url,title:recent.name,name:recent.name},querySelector:()=>null});
  }
  function launch(card){
-   activeModule=card.dataset.module;activeTitle=card.dataset.title||card.dataset.name||card.querySelector('.name')?.textContent||'App';
-   saveRecentApp(activeTitle,activeModule,false);
+   activeModule=card.dataset.module;if(!activeModule)return;activeTitle=card.dataset.title||card.dataset.name||card.querySelector('.name')?.textContent||'App';
+   startAppSession(activeTitle,activeModule,false);saveRecentApp(activeTitle,activeModule,false);
    title.textContent=activeTitle;update.hidden=true;
-   frame.src=moduleUrl(activeModule);
-   const isTff=activeModule.includes('/TFF.html');const isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
-   status.textContent='Loading app…';
-   frame.onload=()=>{status.textContent='Connected to Lumio assets';};
+   const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
+   status.textContent='Loading app…';frame.onload=()=>{status.textContent='Connected to Lumio assets';};frame.src=moduleUrl(activeModule);
  }
- function closeApp(){viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
+ function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
 
  document.getElementById('tffButton').addEventListener('click',event=>launch(event.currentTarget));
  document.getElementById('closeApp').addEventListener('click',closeApp);
@@ -425,13 +533,15 @@ body[data-theme="dark"] .search input{color:#fff}
  document.getElementById('reloadApp').addEventListener('click',refreshApp);
  update.addEventListener('click',()=>{refreshApp();update.hidden=true;});
  document.getElementById('fullApp').addEventListener('click',()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!viewer.hidden)closeApp();});
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');return;}if(!viewer.hidden)closeApp();});
  function filter(){
   const q=input.value.trim().toLowerCase();let shown=0;
-  cards.forEach(card=>{const match=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
+  document.querySelectorAll('#apps .app').forEach(card=>{const match=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
   empty.style.display=shown?'none':'block';
  }
  input.addEventListener('input',filter);
+  document.getElementById('openActivity').addEventListener('click',()=>{openTool('settings');const tab=document.querySelector('[data-settings-tab="activity"]');if(tab)tab.click()});
+  recordActivity('lumio_started','Lumio home loaded');
  checkAssets();setInterval(checkAssets,60000);
 })();
 </script>
