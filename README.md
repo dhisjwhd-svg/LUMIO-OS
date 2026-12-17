@@ -34,3 +34,8 @@ App modules and artwork are hosted separately in the [lumio-assets repository](h
 ## Updating Lumio
 
 Edit `index.html` for home-screen changes. When updating the launcher, keep `main.html` and `Assets/lumio-desktop.html` synchronized so direct links do not serve an older interface. App modules and image assets belong in the [lumio-assets repository](https://github.com/dhisjwhd-svg/lumio-assets).
+
+
+## Source-of-truth note
+
+The deployed home page is self-contained in `index.html`; `main.html` and `Assets/lumio-desktop.html` are synchronized copies. The older `Assets/lumio-enhancements.css`, `Assets/lumio-enhancements.js`, and `Assets/lumio-pc.css` files are legacy experiments and are intentionally not loaded by the current page because their selectors target a different desktop layout. Do not add them as stylesheets or scripts unless they are first ported and tested against the current markup.
