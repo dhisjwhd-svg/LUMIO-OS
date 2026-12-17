@@ -996,6 +996,97 @@ body.app-open .lm-dock,body.app-open .lm-quick,body:not(.unlocked) .lm-dock,body
 @media(prefers-reduced-motion:reduce){.lm-sidebar,.lm-welcome,.lm-dock,.apps .app,.lm-shortcut,.lm-primary{transition:none!important;animation:none!important}}
 
 </style>
+<style id="lumio-pc-edition">
+
+/* ===== LUMIO PC EDITION: actual desktop shell ===== */
+:root{--pc-bg:#071426;--pc-panel:#102642;--pc-edge:rgba(172,211,255,.18);--pc-blue:#65b5ff;--pc-text:#f2f7ff;--pc-muted:#92a9c5}
+html,body{background:#071426!important;color:var(--pc-text)!important;font-family:"Segoe UI",Inter,system-ui,sans-serif!important}
+body{background:radial-gradient(ellipse 65% 65% at 78% 8%,#1a4d7d 0%,transparent 62%),radial-gradient(ellipse 48% 55% at 12% 86%,#12375d 0%,transparent 72%),linear-gradient(135deg,#08182c,#0a1d35 55%,#061326)!important}
+.wallpaper{background:radial-gradient(ellipse 60% 60% at 78% 5%,#347bb64a,transparent 70%),radial-gradient(ellipse 45% 50% at 12% 85%,#1c5b9140,transparent 70%),linear-gradient(135deg,#08172a,#0c2340 58%,#071426)!important}
+.wallpaper:before{content:"";position:absolute;width:min(65vw,850px);height:min(65vw,850px);right:-18vw;top:-34vw;border:1px solid #a6d8ff22;border-radius:50%;box-shadow:0 0 0 48px #a6d8ff08,0 0 0 105px #a6d8ff05,0 0 120px #288bd533;pointer-events:none}
+.wallpaper:after{opacity:.12!important}
+.desktop{height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:25px 34px 100px!important;gap:0!important;transition:filter .2s!important}
+body.app-open .desktop{opacity:1!important;transform:none!important;pointer-events:auto!important;filter:brightness(.68) saturate(.82)!important}
+#lumioOrbitShell,.lm-sidebar{display:none!important}
+.top-bar{height:58px!important;min-height:58px!important;margin:0 0 24px!important;padding:0 18px!important;border:1px solid var(--pc-edge)!important;border-radius:15px!important;background:linear-gradient(110deg,#102b49e8,#0c2039e8)!important;box-shadow:0 12px 35px #0004,inset 0 1px #ffffff10!important;backdrop-filter:blur(24px)!important}
+.brand{font-size:16px!important;letter-spacing:.2em!important;color:#f4f8ff!important;text-shadow:0 0 24px #62b5ff40!important}
+.brand-dot{background:#7bcaff!important;box-shadow:0 0 12px #62baff,0 0 26px #278de888!important}
+.clock{font-size:13px!important;padding:8px 12px!important;border:1px solid #a9d7ff22!important;border-radius:9px!important;background:#06172a88!important;color:#eef7ff!important}
+.lm-welcome{width:100%!important;max-width:none!important;min-height:175px!important;margin:0 0 25px!important;padding:27px 32px!important;border:1px solid #9bcfff2c!important;border-radius:17px!important;background:radial-gradient(ellipse 45% 140% at 82% 0%,#3989d43b,transparent 72%),linear-gradient(110deg,#12395feF,#102c4be8 60%,#0b2038ed)!important;box-shadow:0 20px 55px #0004,inset 0 1px #ffffff12!important}
+.lm-welcome:before{width:330px!important;height:330px!important;right:8%!important;top:-220px!important;border-color:#b8e0ff2a!important;box-shadow:0 0 0 34px #a9d8ff08,0 0 0 72px #a9d8ff05!important}
+.lm-welcome:after{content:"L"!important;right:13%!important;bottom:-110px!important;width:190px!important;height:190px!important;display:grid!important;place-items:center!important;border:1px solid #b4dcff1c!important;border-radius:42px!important;transform:rotate(24deg)!important;background:#83c8ff09!important;color:#c6e6ff0d!important;font-size:170px!important;font-weight:900!important;filter:none!important}
+.lm-eyebrow{color:#91ceff!important;letter-spacing:.17em!important}
+.lm-welcome h1{font-size:clamp(28px,3vw,41px)!important;color:#f4f9ff!important;letter-spacing:-.05em!important}
+.lm-welcome p{max-width:540px!important;color:#afc4dc!important;font-size:12px!important;line-height:1.65!important}
+.lm-primary{background:linear-gradient(110deg,#b9e4ff,#72bdf6)!important;color:#09213a!important;border:1px solid #d5efff88!important;box-shadow:0 8px 24px #278de844!important}
+.lm-quiet{background:#ffffff0d!important;border:1px solid #b2d9ff30!important;color:#e9f4ff!important}
+.lm-section-head{width:100%!important;max-width:none!important;margin:0 0 14px!important}
+.lm-section-head h2{color:#f1f7ff!important;font-size:18px!important}
+.lm-section-head p{display:block!important;color:#8ea8c5!important}
+.lm-app-count{color:#a9c3df!important;border:1px solid #b4d8ff1e!important;background:#ffffff08!important;border-radius:7px!important;padding:6px 9px!important}
+.lm-filter-row{display:flex!important;gap:8px!important;margin:0 0 16px!important}
+.lm-filter{border:1px solid #b4d8ff20!important;background:#ffffff08!important;color:#a9bfd8!important;border-radius:8px!important;padding:7px 12px!important}
+.lm-filter.active{background:#398edb35!important;border-color:#79c1ff66!important;color:#f0f8ff!important}
+.apps{width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:13px!important;align-content:start!important}
+.apps .app{position:relative!important;width:auto!important;min-height:153px!important;padding:16px!important;align-items:flex-start!important;justify-content:flex-start!important;gap:0!important;border:1px solid #a9d2ff20!important;border-radius:14px!important;background:linear-gradient(145deg,#173657e8,#0b2039ed)!important;box-shadow:0 10px 28px #0004,inset 0 1px #ffffff0b!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s!important}
+.apps .app:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff09,transparent 48%,#62b6ff08)!important}
+.apps .app:after{display:block!important;content:"";position:absolute;right:-24px;top:-29px;width:96px;height:96px;border-radius:50%;border:1px solid #c2e4ff14;box-shadow:0 0 0 14px #c2e4ff05,0 0 0 28px #c2e4ff03;pointer-events:none}
+.apps .app:hover{transform:translateY(-4px)!important;border-color:#85c8ff70!important;background:linear-gradient(145deg,#1b4975,#0d2948)!important;box-shadow:0 18px 38px #0006,0 0 24px #3b9df01c!important}
+.apps .app-icon{position:relative!important;z-index:1!important;width:49px!important;height:49px!important;margin:0 0 13px!important;border-radius:12px!important;border:1px solid #c3e3ff28!important;box-shadow:0 7px 20px #0007!important}
+.apps .app-label,.apps .app-desc,.apps .app-type{position:relative!important;z-index:1!important}
+.apps .app-label{font-size:12px!important;color:#f1f7ff!important;text-align:left!important;text-shadow:none!important}
+.apps .app-desc{font-size:9px!important;color:#95afcb!important;margin-top:5px!important}
+.apps .app-type{top:12px!important;right:12px!important;border:1px solid #b8dcff20!important;border-radius:5px!important;background:#06182bc9!important;color:#a9c9e8!important;font-size:7px!important}
+.lm-shortcut-grid{width:100%!important;max-width:none!important;grid-template-columns:repeat(auto-fill,minmax(185px,1fr))!important;gap:10px!important}
+.lm-shortcut{border:1px solid #a9d2ff20!important;background:linear-gradient(145deg,#153454dd,#0b2039ed)!important;border-radius:11px!important}
+.lm-shortcut:hover{border-color:#85c8ff66!important;background:#19416a!important}
+.lm-shortcut-mark{background:linear-gradient(145deg,#b8e2ff,#579cda)!important;color:#09213a!important}
+.lm-empty{color:#9cb2ca!important;border-color:#a9d2ff2a!important;background:#ffffff05!important}
+
+/* Real PC taskbar: pinned shortcuts invoke the original app launch handlers. */
+.pc-taskbar{position:fixed;left:0;right:0;bottom:0;height:66px;z-index:450;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 112px 8px 90px;border-top:1px solid #a9d4ff24;background:#071426d9;backdrop-filter:blur(28px) saturate(150%);box-shadow:0 -10px 35px #0005}
+.pc-taskbar .pc-start-host{position:absolute;left:17px;bottom:10px}
+.pc-taskbar .start-wrap{position:relative!important;left:auto!important;bottom:auto!important;z-index:2!important}
+.pc-taskbar .start-btn{width:43px!important;height:43px!important;border-radius:11px!important;border:1px solid #9bcfff40!important;background:#12385c!important;box-shadow:0 5px 18px #0005!important}
+.pc-taskbar .start-btn:hover{background:#1b4c79!important}
+.pc-taskbar .start-menu{bottom:55px!important;left:0!important;min-width:245px!important;border:1px solid #9bcfff35!important;border-radius:14px!important;background:#091d34f7!important;box-shadow:0 22px 65px #000a!important;backdrop-filter:blur(25px)!important}
+.pc-taskbar .start-menu button{color:#e4f2ff!important}
+.pc-taskbar .start-menu button:hover{background:#ffffff12!important}
+.pc-taskbar .pc-pin{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;padding:6px;border:1px solid #ffffff0d;border-radius:11px;background:#ffffff09;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.pc-taskbar .pc-pin:hover{transform:translateY(-4px);background:#2b75b74a;border-color:#8acbff55}
+.pc-taskbar .pc-pin img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+.pc-taskbar .pc-pin svg{width:21px;height:21px;stroke:#d8edff}
+.pc-taskbar .pc-separator{height:28px;width:1px;background:#b7d9ff30;margin:0 4px}
+.pc-taskbar .pc-tray{position:absolute;right:18px;display:flex;align-items:center;gap:12px;color:#c4d8ed;font-size:10px}
+.pc-taskbar .pc-tray button{border:0;background:transparent;color:inherit;padding:6px;cursor:pointer;border-radius:7px}
+.pc-taskbar .pc-tray button:hover{background:#ffffff12}
+.pc-taskbar .pc-time{font-size:11px;line-height:1.35;text-align:right;font-variant-numeric:tabular-nums;color:#f0f7ff}
+.pc-quick-panel{position:fixed;right:18px;bottom:76px;z-index:470;width:270px;padding:16px;border:1px solid #a9d8ff30;border-radius:16px;background:#091d34f5;box-shadow:0 22px 65px #000a;backdrop-filter:blur(25px);display:none}
+.pc-quick-panel.open{display:block}
+.pc-quick-panel h3{font-size:13px;margin-bottom:5px;color:#f1f7ff}
+.pc-quick-panel p{font-size:10px;color:#94adc8;margin:0 0 13px}
+.pc-quick-panel button{width:100%;text-align:left;margin-top:7px;padding:10px 11px;border:1px solid #b1d8ff20;border-radius:9px;background:#ffffff09;color:#eaf5ff;font-size:11px}
+.pc-quick-panel button:hover{background:#ffffff15}
+.pc-windowbar{position:absolute;left:0;right:0;top:0;height:42px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid #a9d4ff22;background:linear-gradient(90deg,#102d4bea,#0a1d33ee);border-radius:15px 15px 0 0;color:#dceeff;font-size:11px;letter-spacing:.04em}
+.pc-windowbar .pc-window-title{display:flex;align-items:center;gap:9px;font-weight:650}
+.pc-windowbar .pc-window-mark{width:8px;height:8px;border-radius:3px;background:#79c8ff;box-shadow:0 0 10px #62baff}
+.pc-window-controls{display:flex;align-items:center;gap:7px}
+.pc-window-controls button{width:27px;height:25px;display:grid;place-items:center;padding:0;border:1px solid #ffffff13;border-radius:6px;background:#ffffff09;color:#eaf5ff;cursor:pointer}
+.pc-window-controls button:hover{background:#ffffff1d}
+.pc-window-controls button:last-child:hover{background:#c94d5d}
+.app-layer{position:fixed!important;inset:76px 7vw 82px 7vw!important;z-index:300!important;overflow:hidden!important;border:1px solid #a9d7ff38!important;border-radius:16px!important;background:#050d18!important;box-shadow:0 28px 100px #000b,0 0 0 1px #ffffff08!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(12px) scale(.985);transition:opacity .2s,transform .2s,visibility .2s!important}
+.app-layer.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:translateY(0) scale(1)!important;backdrop-filter:none!important}
+.app-layer iframe{top:42px!important;height:calc(100% - 42px)!important;width:100%!important;inset:42px 0 0!important;background:#050d18!important}
+.app-layer iframe[hidden]{display:none!important}
+.pc-window-maximized .app-layer{inset:8px!important}
+.close-x{position:fixed!important;top:83px!important;right:calc(7vw + 10px)!important;z-index:380!important;width:27px!important;height:25px!important;border-radius:6px!important;border:1px solid #ffffff13!important;background:#ffffff09!important;opacity:0!important;pointer-events:none!important;transform:none!important}
+.app-layer.open~.close-x{opacity:0!important}
+body.app-open .pc-taskbar{opacity:1!important}
+body.app-open .desktop{filter:brightness(.62) saturate(.8)!important}
+@media(max-width:700px){.desktop{padding:14px 13px 85px!important}.lm-welcome{min-height:0!important;padding:21px!important}.apps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.apps .app{min-height:132px!important;padding:12px!important}.pc-taskbar{height:60px;padding-left:64px;padding-right:60px;justify-content:flex-start;overflow-x:auto}.pc-taskbar .pc-pin{width:37px;height:37px;flex-basis:37px}.pc-taskbar .pc-start-host{left:8px;bottom:8px}.pc-taskbar .start-btn{width:37px!important;height:37px!important}.pc-taskbar .pc-tray{right:7px;gap:4px}.pc-taskbar .pc-tray .pc-network{display:none}.app-layer{inset:8px 7px 68px!important;border-radius:12px!important}.pc-windowbar{height:38px}.app-layer iframe{top:38px!important;height:calc(100% - 38px)!important;inset:38px 0 0!important}}
+@media(prefers-reduced-motion:reduce){.wallpaper:before{animation:none!important}.apps .app,.pc-taskbar .pc-pin,.app-layer{transition:none!important}}
+
+</style>
 </head>
 <body>
 
@@ -1464,7 +1555,47 @@ body.app-open .lm-dock,body.app-open .lm-quick,body:not(.unlocked) .lm-dock,body
         targetFrame.removeAttribute('src');
         if (persistentFrames[key]) delete targetFrame.dataset.loaded;
         const safeKey = JSON.stringify(key);
-        targetFrame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App unavailable</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111116;color:#f5f2f5;font:15px system-ui,-apple-system,sans-serif;text-align:center;padding:24px}.panel{width:min(460px,100%);border:1px solid #39343e;background:#1b1920;padding:30px;border-radius:18px;box-shadow:0 18px 60px #0006}h2{margin:0 0 10px;font-size:22px}p{color:#b9b3c0;line-height:1.6;margin:0 0 22px}button{padding:11px 18px;border-radius:10px;border:1px solid #e0a4c0;background:#e0a4c0;color:#24151e;font-weight:750;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}</style></head><body><main class="panel"><h2>' + key.charAt(0).toUpperCase() + key.slice(1) + ' couldn\'t load</h2><p>Check your connection, then try loading this app again.</p><button type="button" id="retry">Retry</button></main><script>document.getElementById("retry").addEventListener("click",function(){parent.postMessage({type:"lumio-retry-app",app:" + safeKey + "}, "*");});<\/script></body></html>';
+        targetFrame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App unavailable</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111116;color:#f5f2f5;font:15px system-ui,-apple-system,sans-serif;text-align:center;padding:24px}.panel{width:min(460px,100%);border:1px solid #39343e;background:#1b1920;padding:30px;border-radius:18px;box-shadow:0 18px 60px #0006}h2{margin:0 0 10px;font-size:22px}p{color:#b9b3c0;line-height:1.6;margin:0 0 22px}button{padding:11px 18px;border-radius:10px;border:1px solid #e0a4c0;background:#e0a4c0;color:#24151e;font-weight:750;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}</style></head><body><main class="panel"><h2>' + key.charAt(0).toUpperCase() + key.slice(1) + ' couldn\'t load</h2><p>Check your connection, then try loading this app again.</p><button type="button" id="retry">Retry</button></main><script>document.getElementById("retry").addEventListener("click",function(){parent.postMessage({type:"lumio-retry-app",app:" + safeKey + "}, "*");});<\/script><script>
+
+/* LUMIO PC shell: taskbar, pinned apps, quick settings and window controls. */
+(()=>{'use strict';
+if(document.body.dataset.pcShellReady==='1')return;
+document.body.dataset.pcShellReady='1';
+const $=(s,r=document)=>r.querySelector(s);
+const $=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const layer=$('#appLayer'),close=$('#btnClose'),startWrap=$('#startWrap'),startBtn=$('#startBtn');
+if(!layer||!startWrap)return;
+const task=document.createElement('nav');task.className='pc-taskbar';task.setAttribute('aria-label','PC taskbar');
+const startHost=document.createElement('div');startHost.className='pc-start-host';startHost.appendChild(startWrap);task.appendChild(startHost);
+const addSep=()=>{const e=document.createElement('span');e.className='pc-separator';task.appendChild(e)};
+const addPin=(label,svg,click,img)=>{const b=document.createElement('button');b.className='pc-pin';b.type='button';b.title=label;b.setAttribute('aria-label',label);if(img){const i=document.createElement('img');i.src=img;i.alt='';b.appendChild(i)}else b.innerHTML=svg;b.addEventListener('click',click);task.appendChild(b);return b};
+addPin('Search','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',()=>{const q=$('#lmSearch');if(q){q.focus();q.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+addSep();
+const appTiles=$('.app[data-app]');
+['netflix','spotify','steam','directory','milkbox'].forEach(key=>{const tile=appTiles.find(t=>t.dataset.app===key);if(!tile)return;const im=$('img',tile);addPin(tile.querySelector('.app-label')?.textContent.trim()||key,'',()=>tile.click(),im?.src||'')});
+addSep();
+const tray=document.createElement('div');tray.className='pc-tray';
+const quickBtn=document.createElement('button');quickBtn.className='pc-network';quickBtn.type='button';quickBtn.title='Quick settings';quickBtn.setAttribute('aria-label','Quick settings');quickBtn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 8.8a15 15 0 0 1 20 0M5 12a10.5 10.5 0 0 1 14 0m-11 3.3a5.5 5.5 0 0 1 8 0M12 19h.01"/></svg>';
+tray.appendChild(quickBtn);
+const time=document.createElement('div');time.className='pc-time';tray.appendChild(time);task.appendChild(tray);document.body.appendChild(task);
+const quick=document.createElement('section');quick.className='pc-quick-panel';quick.innerHTML='<h3>Quick settings</h3><p>LUMIO desktop controls</p><button type="button" data-action="settings">Open Settings</button><button type="button" data-action="search">Search apps</button><button type="button" data-action="home">Show desktop</button>';document.body.appendChild(quick);
+quickBtn.addEventListener('click',()=>quick.classList.toggle('open'));
+quick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quick.classList.remove('open');if(b.dataset.action==='settings')$('#btnSettings')?.click();if(b.dataset.action==='search'){$('#lmSearch')?.focus()}if(b.dataset.action==='home')close?.click()});
+document.addEventListener('click',e=>{if(!quick.contains(e.target)&&!quickBtn.contains(e.target))quick.classList.remove('open')});
+function tick(){const d=new Date();time.innerHTML=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'<br>'+d.toLocaleDateString([], {month:'numeric',day:'numeric',year:'numeric'})}
+tick();setInterval(tick,15000);
+const bar=document.createElement('div');bar.className='pc-windowbar';bar.innerHTML='<div class="pc-window-title"><span class="pc-window-mark"></span><span id="pcWindowTitle">LUMIO application</span></div><div class="pc-window-controls"><button type="button" data-window="minimize" aria-label="Minimize" title="Minimize">—</button><button type="button" data-window="maximize" aria-label="Maximize" title="Maximize">□</button><button type="button" data-window="close" aria-label="Close" title="Close">×</button></div>';layer.insertBefore(bar,layer.firstChild);
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.window==='close'||b.dataset.window==='minimize')close?.click();if(b.dataset.window==='maximize'){document.body.classList.toggle('pc-window-maximized');b.textContent=document.body.classList.contains('pc-window-maximized')?'❐':'□'}});
+const title=$('#pcWindowTitle');
+function updateWindow(){const key=layer.dataset.active||'';const tile=appTiles.find(t=>t.dataset.app===key);if(title)title.textContent=(tile?.querySelector('.app-label')?.textContent.trim()||key||'Application')+'  ·  LUMIO';task.querySelectorAll('.pc-pin').forEach(b=>{const k=b.dataset.app;b.style.background=k===key?'#2b75b766':'';});}
+const observer=new MutationObserver(updateWindow);observer.observe(layer,{attributes:true,attributeFilter:['class','data-active']});
+task.querySelectorAll('.pc-pin').forEach(b=>{const img=b.querySelector('img');if(img){const tile=appTiles.find(t=>t.querySelector('img')?.src===img.src);if(tile)b.dataset.app=tile.dataset.app}});
+startBtn?.addEventListener('click',()=>quick.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layer.classList.contains('open'))close?.click();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='e'){e.preventDefault();$('#lmSearch')?.focus()}});
+})();
+
+</script>
+</body></html>';
         console.error('LUMIO app failed to load:', key, error);
       });
   }
