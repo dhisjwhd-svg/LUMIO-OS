@@ -57,6 +57,51 @@
 .social-arrow{width:17px;height:17px;flex:none;color:#a0a19b}
 @media(max-width:600px){.library-rule{margin:16px 0 26px}.social-links{grid-template-columns:1fr}.social-block{margin-top:32px}}
 
+
+/* Lumio home refresh */
+:root{--lumio-ink:#171923;--lumio-muted:#858997;--lumio-line:#e7e8ed;--lumio-violet:#7778f7}
+html,body{background:#f4f5f8}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(126,130,255,.12),transparent 34%),radial-gradient(ellipse at 95% 16%,rgba(199,171,255,.13),transparent 28%),#f5f6f9}
+.top{background:rgba(250,250,253,.78);border-bottom-color:rgba(222,224,234,.8);box-shadow:0 5px 24px rgba(36,39,66,.035)}
+.brand-mark{width:38px;height:38px;box-shadow:0 5px 16px rgba(102,105,225,.16)}
+.brand-name{letter-spacing:.24em}
+.shell{padding-top:42px}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:230px;margin:0 0 48px;padding:38px 42px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(255,255,255,.75);border-radius:28px;background:linear-gradient(112deg,#202331 0%,#292b43 52%,#39375c 100%);box-shadow:0 24px 60px rgba(37,39,74,.16),inset 0 1px 0 rgba(255,255,255,.12);color:#fff}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 78% 25%,rgba(151,145,255,.38),transparent 30%),radial-gradient(circle at 100% 100%,rgba(120,101,219,.28),transparent 38%)}
+.hero-copy{position:relative;z-index:2;max-width:570px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin-bottom:17px;color:#c8c9ff;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hero-kicker:before{content:"";width:22px;height:1px;background:#a7a7ff}
+.hero-title{margin:0;font-size:clamp(34px,5vw,54px);line-height:.98;letter-spacing:-.065em;font-weight:790}
+.hero-title span{color:#aaaaff}
+.hero-subtitle{max-width:420px;margin:15px 0 0;color:rgba(239,240,255,.68);font-size:13px;line-height:1.7}
+.hero-art{width:min(36%,330px);min-width:190px;height:180px;flex:none;overflow:visible;filter:drop-shadow(0 18px 24px rgba(8,9,30,.22));animation:heroFloat 7s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.heading{margin-bottom:23px}
+.heading h1{font-size:clamp(32px,4vw,45px);letter-spacing:-.06em}
+.library-rule{margin:15px 0 29px;background:linear-gradient(90deg,#7778f7 0%,#aaa0f5 32%,#e4e5ed 76%,transparent 100%)}
+.section-head{margin-bottom:17px}
+.section-head h2{color:#777b8b}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.app{min-height:142px;padding:21px 20px;border-radius:21px;border-color:rgba(225,227,236,.95);background:rgba(255,255,255,.84);box-shadow:0 7px 22px rgba(34,37,61,.035);backdrop-filter:blur(12px);transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s,background .24s}
+.app:before{background:radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 68%),linear-gradient(135deg,rgba(255,255,255,.6),transparent 58%)}
+.app:after{content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;z-index:-1;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);transition:left .65s ease;pointer-events:none}
+.app:hover{transform:translateY(-6px) scale(1.012);border-color:color-mix(in srgb,var(--accent) 26%,#dfe1e9);box-shadow:0 20px 42px rgba(37,39,68,.10);background:#fff}
+.app:hover:after{left:145%}
+.icon{width:62px;height:62px;border-radius:18px;box-shadow:0 7px 18px rgba(28,30,48,.10);transition:transform .24s,box-shadow .24s}
+.app:hover .icon{transform:scale(1.055) rotate(-2deg);box-shadow:0 10px 22px color-mix(in srgb,var(--accent) 17%,transparent)}
+.name{font-size:16px}
+.app-foot{font-size:9px;letter-spacing:.13em}
+.launch{width:36px;height:36px;background:#f1f2f8;color:#656b80}
+.app:hover .launch{background:var(--accent);color:#fff;transform:translateX(3px)}
+.social-block{margin-top:48px;padding-top:28px}
+.social-link{background:rgba(255,255,255,.78);box-shadow:0 6px 20px rgba(34,37,61,.035)}
+.social-link:hover{box-shadow:0 16px 32px rgba(34,37,61,.09)}
+.top-link{border-radius:13px}
+.search{border-radius:14px;background:rgba(255,255,255,.86)}
+@media(max-width:850px){.home-hero{padding:32px;min-height:210px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shell{padding-top:25px}.home-hero{min-height:205px;margin-bottom:35px;padding:27px 24px;border-radius:23px}.hero-title{font-size:37px}.hero-subtitle{font-size:12px;max-width:290px}.hero-art{width:115px;min-width:115px;height:125px;margin-right:-14px;opacity:.9}.hero-kicker{font-size:9px;margin-bottom:13px}.heading h1{font-size:35px}.grid{grid-template-columns:1fr;gap:12px}.app{min-height:112px;padding:16px 17px}.icon{width:57px;height:57px}.social-block{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none}.app:after{display:none}}
+
 </style>
 </head>
 <body>
@@ -67,6 +112,26 @@
   </div>
 </div></header>
 <main class="shell">
+<section class="home-hero" aria-label="Welcome to Lumio">
+  <div class="hero-copy">
+    <div class="hero-kicker">Your space · Your apps</div>
+    <h2 class="hero-title">Everything<br>in <span>one place.</span></h2>
+    <p class="hero-subtitle">A home for the things you play, watch, listen to, and create.</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 330 190" fill="none" role="img" aria-label="Abstract layered Lumio app tiles">
+    <defs>
+      <linearGradient id="tileA" x1="70" y1="20" x2="220" y2="165" gradientUnits="userSpaceOnUse"><stop stop-color="#A8A9FF"/><stop offset="1" stop-color="#696BDF"/></linearGradient>
+      <linearGradient id="tileB" x1="160" y1="18" x2="285" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#F4F0FF"/><stop offset="1" stop-color="#B8A8F4"/></linearGradient>
+      <linearGradient id="tileC" x1="20" y1="75" x2="150" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#C9D5FF"/><stop offset="1" stop-color="#858FE8"/></linearGradient>
+      <filter id="tileShadow" x="0" y="0" width="340" height="205" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="173" cy="157" rx="116" ry="18" fill="#08091D" opacity=".3" filter="url(#tileShadow)"/>
+    <g transform="translate(30 24) rotate(-13 75 70)"><rect width="142" height="132" rx="25" fill="url(#tileC)"/><rect x="13" y="13" width="116" height="106" rx="18" fill="#fff" fill-opacity=".13"/><path d="M71 40 96 91H81L71 70 61 91H46L71 40Z" fill="#fff" fill-opacity=".9"/></g>
+    <g transform="translate(145 9) rotate(11 75 65)"><rect width="142" height="132" rx="25" fill="url(#tileB)"/><rect x="13" y="13" width="116" height="106" rx="18" fill="#fff" fill-opacity=".32"/><circle cx="71" cy="66" r="28" stroke="#fff" stroke-width="7" stroke-opacity=".9"/><path d="m62 50 25 16-25 16V50Z" fill="#fff"/></g>
+    <g transform="translate(102 69) rotate(-2 70 60)"><rect width="142" height="112" rx="24" fill="url(#tileA)"/><rect x="13" y="13" width="116" height="86" rx="16" fill="#fff" fill-opacity=".12"/><path d="M49 44c16-8 31-8 47 0M49 58c16-8 31-8 47 0M49 72c16-8 31-8 47 0" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+    <circle cx="295" cy="42" r="7" fill="#C6C4FF"/><circle cx="24" cy="131" r="5" fill="#A5B8FF"/><path d="m286 111 5 10 10 5-10 5-5 10-5-10-10-5 10-5 5-10Z" fill="#E4DFFF" opacity=".9"/>
+  </svg>
+</section>
 <section>
   <div class="heading"><h1>Library</h1><span class="heading-mark"></span></div>
   <div class="library-rule" aria-hidden="true"></div>
