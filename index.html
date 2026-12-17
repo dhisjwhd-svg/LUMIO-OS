@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>LUMIO — Apps</title>
 <link rel="icon" href="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/branding/kon-favicon.jpg">
 <style>
@@ -179,7 +182,7 @@ body[data-theme="dark"] .search input{color:#fff}
   <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="feature-time" id="lumioClock">--:--</div><p class="feature-date" id="lumioDate">Loading date…</p></article>
   <article class="feature-card"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13M9 9l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Music & media</h3><p>Open your listening and streaming apps.</p><div class="feature-actions"><button class="feature-btn" id="openSpotify">Open Spotify</button></div></article>
 </section>
-<div class="feature-actions" style="margin:-15px 0 30px">
+<div class="feature-actions" id="dashboardTools" style="margin:-15px 0 30px">
  <button class="feature-btn" data-tool="themes">Theme Studio</button>
 </div>
 <section class="tool-overlay" id="toolOverlay" aria-hidden="true">
@@ -364,6 +367,21 @@ body[data-theme="dark"] .search input{color:#fff}
  }
  input.addEventListener('input',filter);
  checkAssets();setInterval(checkAssets,60000);
+})();
+</script>
+<script>
+/* Keep only Theme Studio in the dashboard tools row, including after legacy markup is restored. */
+(function(){
+ const cleanDashboardTools=()=>{
+  const row=document.getElementById('dashboardTools');
+  if(!row)return;
+  row.querySelectorAll('button,a,[role="button"]').forEach(el=>{
+   const label=(el.innerText||el.textContent||'').trim().replace(/\\s+/g,' ');
+   if(['Control Center','App Store','Widgets'].includes(label)||['control','store','widgets'].includes(el.getAttribute('data-tool')))el.remove();
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanDashboardTools,{once:true});
+ else cleanDashboardTools();
 })();
 </script>
 </body>
