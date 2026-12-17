@@ -50,6 +50,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin
 .launch svg{width:14px;height:14px;stroke:currentColor}
 .viewer{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
+.viewer.tff-mode .viewer-bar{display:none}
 .viewer-bar{height:62px;flex:none;border-bottom:1px solid #eceef1;display:flex;align-items:center;gap:12px;padding:0 20px}
 .viewer-title{font-size:14px;font-weight:750;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .viewer-action{border:1px solid #e7e9ed;background:#fff;border-radius:10px;padding:9px 12px;color:#424752;font-size:12px;font-weight:650}
@@ -80,7 +81,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin
   </label>
 </section>
 <section>
-  <div class="section-head"><h2>Your apps</h2><span class="count" id="count">5 APPS</span></div>
+  <div class="section-head"><h2>Your apps</h2><span class="count" id="count">4 APPS</span></div>
   <div class="grid" id="apps">
     <button class="app" type="button" data-module="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/assets/apps/Netflix.html" data-name="netflix" aria-label="Open Netflix">
       <span class="icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/netflix-cover.jpg" alt="Netflix" loading="lazy"></span>
@@ -103,11 +104,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin
       <span class="meta"><p class="name">Directory</p><p class="desc">Your app directory</p></span>
       <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
     </button>
-    <button class="app" type="button" data-module="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/assets/apps/TFF.html" data-name="moon profile" aria-label="Open Moon profile">
-      <span class="icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/profiles/kirby-dvd.jpg" alt="Moon profile" loading="lazy"></span>
-      <span class="meta"><p class="name">Moon profile</p><p class="desc">The Forged Flowers</p></span>
-      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
-    </button>
+ton>
   </div>
   <div class="empty" id="empty">No apps match that search.</div>
 </section>
@@ -157,15 +154,17 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-.055em;margin
    activeModule=card.dataset.module;activeTitle=card.dataset.title||card.querySelector('.name').textContent;
    title.textContent=activeTitle;update.hidden=true;
    frame.src=moduleUrl(activeModule);
-   viewer.hidden=false;document.body.style.overflow='hidden';
+   viewer.classList.toggle('tff-mode',activeModule.includes('/TFF.html'));viewer.hidden=false;document.body.style.overflow='hidden';
    status.textContent='Loading app…';
    frame.onload=()=>{status.textContent='Connected to Lumio assets';};
  }
- function closeApp(){viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
+ function closeApp(){viewer.classList.remove('tff-mode');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
  document.getElementById('tffButton').addEventListener('click',event=>launch(event.currentTarget));
  document.getElementById('closeApp').addEventListener('click',closeApp);
+ window.addEventListener('message',event=>{if(event.origin==='https://raw.githack.com'&&event.data==='LUMIO_TFF_CLOSE')closeApp();});
+
  document.getElementById('reloadApp').addEventListener('click',refreshApp);
  update.addEventListener('click',()=>{refreshApp();update.hidden=true;});
  document.getElementById('fullApp').addEventListener('click',()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
