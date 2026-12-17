@@ -29,6 +29,7 @@
 .app:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 65%);pointer-events:none}
 .app:hover{transform:translateY(-4px);border-color:#d7d7d1;box-shadow:0 18px 42px #20201810}.app[hidden]{display:none}
 .app[data-name="discord"]{--accent:#5865f2}.app[data-name="netflix"]{--accent:#e50914}.app[data-name="spotify"]{--accent:#1ed760}.app[data-name="steam"]{--accent:#1769df}.app[data-name="directory"]{--accent:#9a8baf}
+.nest-app{--accent:#7778ed;text-decoration:none;cursor:pointer}.nest-app .name{display:block}.nest-app[hidden]{display:none}.nest-bottom-rule{margin:23px 0 0}
 .icon{width:66px;height:66px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:#f3f3f1;border:1px solid #00000008;box-shadow:0 4px 12px #1515150b}.icon img{width:100%;height:100%;display:block;object-fit:cover}.icon.round{border-radius:50%}
 .meta{min-width:0;flex:1}.name{margin:0;font-size:17px;font-weight:760;letter-spacing:-.035em}.app-foot{display:flex;align-items:center;gap:7px;margin-top:9px;color:#969892;font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}.app-foot:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .launch{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#f5f5f2;color:#6c6e68;transition:background .2s,color .2s,transform .2s}.launch svg{width:16px;height:16px;stroke:currentColor}.app:hover .launch{background:#202124;color:#fff;transform:translateX(2px)}
@@ -298,13 +299,15 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
     </button>
   </div>
   <div class="empty" id="empty">No apps found.</div>
-  <section class="doc-archive" aria-labelledby="docArchiveTitle">
-    <div class="doc-archive-head"><h2 id="docArchiveTitle">Nest</h2><span>Saved reference</span></div>
-    <a class="doc-archive-link" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
-      <span class="doc-archive-icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest app icon" loading="lazy"></span>
-      <span class="doc-archive-copy"><span class="doc-archive-title">Nest</span><span class="doc-archive-description">Your saved documents and reference archive.</span></span>
-      <span class="doc-archive-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+  <section class="nest-section" aria-labelledby="docArchiveTitle">
+    <div class="section-head"><h2 id="docArchiveTitle">Doc Archive</h2></div>
+    <div class="library-rule" aria-hidden="true"></div>
+    <a class="app nest-app" data-name="nest" href="https://docs.google.com/document/d/1USplz8rA9kBwWAswhFzzx9yhWOZ0db6FXlgSMLfeFJM/edit?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Open Nest document archive in Google Docs">
+      <span class="icon"><img src="https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/images/apps/NEST.icon.jpeg" alt="Nest" loading="lazy"></span>
+      <span class="meta"><span class="name">Nest</span><span class="app-foot">Documents</span></span>
+      <span class="launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
     </a>
+    <div class="library-rule nest-bottom-rule" aria-hidden="true"></div>
   </section>
   <section class="social-block" aria-label="Social profiles">
     <div class="social-heading"><h2>Find me online</h2><span>Follow the updates</span></div>
@@ -536,7 +539,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');return;}if(!viewer.hidden)closeApp();});
  function filter(){
   const q=input.value.trim().toLowerCase();let shown=0;
-  document.querySelectorAll('#apps .app').forEach(card=>{const match=(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
+  document.querySelectorAll('#apps .app, .nest-app').forEach(card=>{const match=((card.dataset.name||'')+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
   empty.style.display=shown?'none':'block';
  }
  input.addEventListener('input',filter);
