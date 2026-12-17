@@ -577,7 +577,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    startAppSession(activeTitle,activeModule,false);saveRecentApp(activeTitle,activeModule,false);
    title.textContent=activeTitle;update.hidden=true;
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
-   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Loading via jsDelivr…';frame.onload=()=>{status.textContent='Loaded via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.src=moduleUrl(activeModule,activeProvider);
+   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Loading via jsDelivr…';frame.onload=()=>{status.textContent='Finished opening via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.src=moduleUrl(activeModule,activeProvider);
  }
  /* Open internal pages in Lumio's existing app viewer without navigating the parent page. */
  window.openLumioModule=(url,name)=>{
@@ -603,7 +603,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    update.textContent='Try GitHub Raw';
    status.textContent='Loading via jsDelivr…';
    frame.onload=()=>{
-     status.textContent='Loaded via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');
+     status.textContent='Finished opening via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');
      if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
    };
    frame.onerror=()=>{status.textContent='This app could not be loaded from '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};
