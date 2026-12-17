@@ -9,8 +9,9 @@ A browser-based app hub and desktop-style launcher built with HTML, CSS, JavaScr
 The GitHub Pages site is served from `index.html`. It includes:
 
 - A responsive Lumio home screen with a floating featured-app display.
-- Searchable app cards for Netflix, Spotify, Steam, Discord, and Directory.
+- Searchable app cards for Netflix, Spotify, Steam, Synthetiq Player, Discord, and Directory.
 - A The Forged Flowers page inside the Lumio app viewer.
+- A Synthetiq Player companion page with official mobile-store links and module-import instructions (the native player itself runs on mobile, not inside the browser desktop).
 - A Nest document shortcut that opens the saved Google Docs archive.
 - TikTok and Instagram profile links.
 - Recently opened app shortcut and a live clock/date card.
@@ -29,7 +30,7 @@ App modules and artwork are hosted separately in the [lumio-assets repository](h
 - `index.html` — canonical GitHub Pages entry point.
 - `main.html` — kept in sync with the live entry point for direct links.
 - `Assets/lumio-desktop.html` — kept in sync with the live entry point.
-- `.github/workflows/pages.yml` — publishes the repository to GitHub Pages.
+- `.github/workflows/pages.yml` — validates and publishes the repository to GitHub Pages using current official Actions releases.
 
 ## Updating Lumio
 
