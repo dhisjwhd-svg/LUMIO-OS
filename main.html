@@ -126,6 +126,42 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(126,130,255,.12),transpar
 .tool-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .tool-panel-head h2{margin:0;font-size:21px;letter-spacing:-.05em}
 .tool-close{width:34px;height:34px;border:0;border-radius:11px;background:#eeeef4;color:#4d5060;font-size:20px;cursor:pointer}
+
+.settings-layout{display:grid;grid-template-columns:142px minmax(0,1fr);gap:18px;min-height:300px}
+.settings-nav{display:flex;flex-direction:column;gap:5px;border-right:1px solid #e8e9ef;padding-right:12px}
+.settings-nav-btn{display:flex;align-items:center;gap:9px;border:0;border-radius:10px;background:transparent;padding:10px 9px;text-align:left;color:#686c7a;font-size:11px;font-weight:700;cursor:pointer}
+.settings-nav-btn.active{background:#eeeefe;color:#6668d9}
+.settings-page h3{margin:2px 0 5px;font-size:18px;letter-spacing:-.04em;color:#252735}
+.settings-group{margin-top:22px}.settings-group h4{font-size:11px;margin:0 0 10px;color:#555968}
+.settings-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.settings-choice{display:grid;gap:6px;text-align:left;padding:10px;border:1px solid #e4e5ed;border-radius:13px;background:#fff;color:#303241;cursor:pointer}
+.settings-choice.selected{border-color:#7778ed;box-shadow:0 0 0 2px #7778ed20}
+.settings-choice b{font-size:11px}.settings-choice small,.settings-row small,.settings-stat-grid small,.about-brand small{display:block;color:#9295a2;font-size:9px;margin-top:3px}
+.mode-preview{height:55px;border-radius:8px;border:1px solid #ddd;display:block}
+.light-preview{background:linear-gradient(135deg,#fff 50%,#e8e9f2 50%)}
+.dark-preview{background:linear-gradient(135deg,#202332 50%,#11131b 50%)}
+.theme-swatch.chosen{outline:3px solid #7778ed;outline-offset:3px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #ececf1}
+.settings-row b{font-size:11px;color:#343644}.settings-row strong{font-size:10px;color:#7778ed}
+.settings-switch input{position:absolute;opacity:0}.settings-switch span{display:block;width:36px;height:21px;border-radius:99px;background:#d7d8e0;position:relative;cursor:pointer;transition:.2s}
+.settings-switch span:after{content:"";position:absolute;width:15px;height:15px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.settings-switch input:checked+span{background:#7778ed}.settings-switch input:checked+span:after{transform:translateX(15px)}
+.settings-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.settings-stat-grid>div{padding:13px;border:1px solid #e8e9ef;border-radius:12px;background:#fff}
+.settings-stat-grid strong{font-size:19px;display:block;color:#303241}
+.settings-action{display:block;width:100%;text-align:left;border:1px solid #e6e7ef;background:#fff;border-radius:10px;padding:11px 12px;margin:8px 0;color:#3b3e4d;font-size:10px;font-weight:700;cursor:pointer;text-decoration:none}
+.settings-action.danger{color:#c34e62}
+.about-brand{display:flex;align-items:center;gap:12px;padding:16px 0}
+.about-brand b{display:block;font-size:15px;color:#292b39}
+.about-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7778ed,#aaa5ff);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:850}
+body[data-theme="dark"] .settings-nav{border-color:#303447}
+body[data-theme="dark"] .settings-nav-btn{color:#aeb2c2}
+body[data-theme="dark"] .settings-nav-btn.active{background:#30304e;color:#b9baff}
+body[data-theme="dark"] .settings-page h3,body[data-theme="dark"] .settings-row b,body[data-theme="dark"] .about-brand b{color:#f0f1f8}
+body[data-theme="dark"] .settings-choice,body[data-theme="dark"] .settings-stat-grid>div,body[data-theme="dark"] .settings-action{background:#1b1e2a;border-color:#303447;color:#f0f1f8}
+body[data-theme="dark"] .settings-row{border-color:#303447}
+@media(max-width:560px){.settings-layout{grid-template-columns:1fr;gap:12px}.settings-nav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid #e8e9ef;padding:0 0 8px}.settings-nav-btn{white-space:nowrap;padding:8px}}
+
 .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tool-tile{border:1px solid #e7e8ef;border-radius:15px;background:white;padding:14px;text-align:left;color:#252735;cursor:pointer}
 .tool-tile strong{display:block;font-size:12px;margin-bottom:5px}.tool-tile span{font-size:10px;color:#8c8f9b}
@@ -279,10 +315,34 @@ body[data-theme="dark"] .search input{color:#fff}
    document.getElementById('motionToggle').onchange=e=>{localStorage.setItem('lumio-motion',e.target.value);document.documentElement.classList.toggle('reduce-motion',e.target.value==='off')};
   }else if(which==='settings'||which==='themes'){
    toolTitle.textContent='Settings';
-   toolContent.innerHTML='<p class="panel-note">Choose an accent and appearance. Your choice is saved on this device.</p><div class="theme-swatches">'+Object.entries(themes).map(([k,v])=>'<button class="theme-swatch" data-theme-color="'+k+'" style="background:'+v+'" aria-label="'+k+' theme"></button>').join('')+'</div><div class="tool-grid"><button class="tool-tile" id="lightTheme"><strong>Light mode</strong><span>Bright and clean</span></button><button class="tool-tile" id="darkTheme"><strong>Dark mode</strong><span>Deep charcoal</span></button></div>';
-   toolContent.querySelectorAll('[data-theme-color]').forEach(b=>b.onclick=()=>{document.documentElement.style.setProperty('--lumio-violet',themes[b.dataset.themeColor]);localStorage.setItem('lumio-accent',themes[b.dataset.themeColor]);});
-   document.getElementById('lightTheme').onclick=()=>{document.body.dataset.theme='light';localStorage.setItem('lumio-theme','light')};
-   document.getElementById('darkTheme').onclick=()=>{document.body.dataset.theme='dark';localStorage.setItem('lumio-theme','dark')};
+   toolContent.innerHTML='<div class="settings-layout"><nav class="settings-nav"><button class="settings-nav-btn active" data-settings-tab="appearance">◐ Appearance</button><button class="settings-nav-btn" data-settings-tab="interface">▦ Interface</button><button class="settings-nav-btn" data-settings-tab="storage">◷ Storage</button><button class="settings-nav-btn" data-settings-tab="about">ⓘ About Lumio</button></nav><div class="settings-page" id="settingsPage"></div></div>';
+   const page=document.getElementById('settingsPage');
+   const saved=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+   const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+   const showTab=tab=>{
+    toolContent.querySelectorAll('[data-settings-tab]').forEach(b=>b.classList.toggle('active',b.dataset.settingsTab===tab));
+    if(tab==='appearance'){
+     const mode=saved('lumio-theme','light'),accent=saved('lumio-accent',themes.violet);
+     page.innerHTML='<h3>Appearance</h3><p class="panel-note">Make Lumio feel like yours. Your choices are saved in this browser.</p><div class="settings-group"><h4>Color mode</h4><div class="settings-choice-row"><button class="settings-choice '+(mode==='light'?'selected':'')+'" data-mode="light"><span class="mode-preview light-preview"></span><b>Light</b><small>Clean and bright</small></button><button class="settings-choice '+(mode==='dark'?'selected':'')+'" data-mode="dark"><span class="mode-preview dark-preview"></span><b>Dark</b><small>Easy on the eyes</small></button></div></div><div class="settings-group"><h4>Accent color</h4><p class="panel-note">Choose the highlight color used across Lumio.</p><div class="theme-swatches">'+Object.entries(themes).map(([k,v])=>'<button class="theme-swatch '+(accent===v?'chosen':'')+'" data-theme-color="'+k+'" style="background:'+v+'" aria-label="'+k+'" title="'+k+'"></button>').join('')+'</div></div>';
+     page.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.body.dataset.theme=b.dataset.mode;set('lumio-theme',b.dataset.mode);showTab('appearance')});
+     page.querySelectorAll('[data-theme-color]').forEach(b=>b.onclick=()=>{const c=themes[b.dataset.themeColor];document.documentElement.style.setProperty('--lumio-violet',c);set('lumio-accent',c);showTab('appearance')});
+    }else if(tab==='interface'){
+     page.innerHTML='<h3>Interface</h3><p class="panel-note">Tune how the desktop behaves.</p><div class="settings-row"><div><b>Reduce motion</b><small>Limit interface animations and transitions.</small></div><label class="settings-switch"><input id="settingsMotion" type="checkbox" '+(saved('lumio-motion','on')==='off'?'checked':'')+'><span></span></label></div><div class="settings-row"><div><b>Show clock</b><small>Keep the live clock on your home screen.</small></div><label class="settings-switch"><input id="settingsClock" type="checkbox" '+(saved('lumio-clock','on')==='on'?'checked':'')+'><span></span></label></div><div class="settings-row"><div><b>Confirm before reset</b><small>Ask before resetting preferences.</small></div><label class="settings-switch"><input id="settingsConfirm" type="checkbox" '+(saved('lumio-confirm-reset','on')==='on'?'checked':'')+'><span></span></label></div>';
+     document.getElementById('settingsMotion').onchange=e=>{set('lumio-motion',e.target.checked?'off':'on');document.documentElement.classList.toggle('reduce-motion',e.target.checked)};
+     document.getElementById('settingsClock').onchange=e=>{set('lumio-clock',e.target.checked?'on':'off');const c=document.querySelector('.feature-time')?.closest('.feature-card');if(c)c.hidden=!e.target.checked};
+     document.getElementById('settingsConfirm').onchange=e=>set('lumio-confirm-reset',e.target.checked?'on':'off');
+    }else if(tab==='storage'){
+     let apps=[];try{apps=JSON.parse(localStorage.getItem(storeKey)||'[]')}catch(e){}
+     const size=Object.keys(localStorage).reduce((n,k)=>n+k.length+(localStorage.getItem(k)||'').length,0);
+     page.innerHTML='<h3>Storage</h3><p class="panel-note">Manage browser data used by Lumio. Your built-in apps are never removed here.</p><div class="settings-stat-grid"><div><strong>'+apps.length+'</strong><small>Custom apps</small></div><div><strong>'+Math.max(1,Math.round(size/1024))+' KB</strong><small>Approx. local data</small></div></div><div class="settings-group"><h4>Local data</h4><button class="settings-action" id="clearRecent">Clear recently opened app</button><button class="settings-action danger" id="resetLumio">Reset preferences</button><p class="panel-note" id="storageFeedback" aria-live="polite"></p></div>';
+     document.getElementById('clearRecent').onclick=()=>{localStorage.removeItem('lumio-recent-app');const n=document.getElementById('recentAppName'),b=document.getElementById('reopenRecent');if(n)n.textContent='Your last opened app will appear here.';if(b)b.disabled=true;document.getElementById('storageFeedback').textContent='Recently opened app cleared.'};
+     document.getElementById('resetLumio').onclick=()=>{if(saved('lumio-confirm-reset','on')==='on'&&!confirm('Reset Lumio appearance and interface preferences? Your custom app library will be kept.'))return;['lumio-theme','lumio-accent','lumio-motion','lumio-clock','lumio-recent-app'].forEach(k=>localStorage.removeItem(k));document.body.dataset.theme='light';document.documentElement.style.removeProperty('--lumio-violet');document.documentElement.classList.remove('reduce-motion');const n=document.getElementById('recentAppName'),b=document.getElementById('reopenRecent');if(n)n.textContent='Your last opened app will appear here.';if(b)b.disabled=true;showTab('storage');document.getElementById('storageFeedback').textContent='Preferences reset. Your custom apps are safe.'};
+    }else{
+     page.innerHTML='<h3>About Lumio</h3><div class="about-brand"><div class="about-mark">L</div><div><b>Lumio OS</b><small>Web desktop experience</small></div></div><div class="settings-group"><div class="settings-row"><div><b>Version</b><small>Current repository build</small></div><strong>Preview</strong></div><div class="settings-row"><div><b>Platform</b><small>Runs in your browser</small></div><strong>Web</strong></div></div><p class="panel-note">Lumio is an independent browser-based desktop project. Some features depend on external websites and browser support.</p><a class="settings-action" href="https://github.com/dhisjwhd-svg/LUMIO-OS" target="_blank" rel="noopener">View source on GitHub ↗</a>';
+    }
+   };
+   toolContent.querySelectorAll('[data-settings-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.settingsTab));
+   showTab('appearance');
   }else if(which==='store'){
    toolTitle.textContent='Lumio App Store';
    const installed=JSON.parse(localStorage.getItem(storeKey)||'[]');
