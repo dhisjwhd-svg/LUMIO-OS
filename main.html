@@ -521,7 +521,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   });
   filter();
  }
- function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
+ function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';update.hidden=true;frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
  document.getElementById('toolClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
@@ -536,11 +536,20 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  document.documentElement.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');
  document.body.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');document.body.classList.toggle('compact-ui',localStorage.getItem('lumio-density')==='compact');const clockOnLoad=document.querySelector('.feature-time')?.closest('.feature-card');if(clockOnLoad)clockOnLoad.hidden=localStorage.getItem('lumio-clock')==='off';const accentOnLoad=localStorage.getItem('lumio-accent');if(accentOnLoad)document.documentElement.style.setProperty('--lumio-accent',accentOnLoad);
 
- let latestAssetsRevision='2746e4ae342ba44897d778cf8f2dded99e6a5257',activeModule='',activeTitle='';
- const moduleBase='https://raw.githack.com/dhisjwhd-svg/lumio-assets/';
- function moduleUrl(path,revision=latestAssetsRevision){
-   const prefix='https://raw.githack.com/dhisjwhd-svg/lumio-assets/main/';
-   return path.startsWith(prefix)?moduleBase+revision+'/'+path.slice(prefix.length):path;
+ const assetsOwner='dhisjwhd-svg',assetsRepo='lumio-assets';
+ const latestAssetsRevision='2746e4ae342ba44897d778cf8f2dded99e6a5257';
+ let activeModule='',activeTitle='',activeProvider='jsdelivr';
+ function moduleUrl(path,provider=activeProvider){
+   if(typeof path!=='string')return path;
+   const match=path.match(/^https:\/\/raw\.githack\.com\/dhisjwhd-svg\/lumio-assets\/([^/]+)\/(.+)$/i)
+     ||path.match(/^https:\/\/raw\.githubusercontent\.com\/dhisjwhd-svg\/lumio-assets\/([^/]+)\/(.+)$/i)
+     ||path.match(/^https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@([^/]+)\/(.+)$/i);
+   if(!match)return path;
+   const revision=match[1]==='main'?latestAssetsRevision:match[1];
+   const base=provider==='raw'
+     ?'https://raw.githubusercontent.com/'+assetsOwner+'/'+assetsRepo+'/'+revision+'/'
+     :'https://cdn.jsdelivr.net/gh/'+assetsOwner+'/'+assetsRepo+'@'+revision+'/';
+   return base+match[2];
  }
  let activeSession=null;
   function startAppSession(name,url,custom){if(activeSession)endAppSession();activeSession={name,url,custom,startedAt:Date.now()};recordActivity('app_opened',name,{url,custom:!!custom});}
@@ -568,7 +577,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    startAppSession(activeTitle,activeModule,false);saveRecentApp(activeTitle,activeModule,false);
    title.textContent=activeTitle;update.hidden=true;
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
-   status.textContent='Loading app…';frame.onload=()=>{status.textContent='Connected to Lumio assets';};frame.src=moduleUrl(activeModule);
+   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Loading via jsDelivr…';frame.onload=()=>{status.textContent='Loaded via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.src=moduleUrl(activeModule,activeProvider);
  }
  /* Open internal pages in Lumio's existing app viewer without navigating the parent page. */
  window.openLumioModule=(url,name)=>{
@@ -589,25 +598,29 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    void viewer.offsetWidth;
    viewer.classList.add('viewer-reveal');
    document.body.style.overflow='hidden';
-   status.textContent='Loading app…';
+   activeProvider='jsdelivr';
+   update.hidden=!isSupportedAssetUrl(url);
+   update.textContent='Try GitHub Raw';
+   status.textContent='Loading via jsDelivr…';
    frame.onload=()=>{
-     status.textContent='Connected to Lumio assets';
+     status.textContent='Loaded via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');
      if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
    };
-   frame.onerror=()=>{status.textContent='This app could not be loaded';};
-   frame.src=moduleUrl(url);
+   frame.onerror=()=>{status.textContent='This app could not be loaded from '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};
+   frame.src=moduleUrl(url,activeProvider);
  };
- function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
- function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
+ function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';activeProvider='jsdelivr';update.hidden=true;document.body.style.overflow='';}
+ function refreshApp(){if(activeModule){status.textContent='Reloading via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr')+'…';frame.src=moduleUrl(activeModule,activeProvider);}}
+ function isSupportedAssetUrl(url){return typeof url==='string'&&/^https:\/\/(?:raw\.githack\.com|raw\.githubusercontent\.com|cdn\.jsdelivr\.net)\/.*dhisjwhd-svg\/lumio-assets/i.test(url);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
 
  document.getElementById('tffButton').addEventListener('click',event=>launch(event.currentTarget));
  document.getElementById('closeApp').addEventListener('click',closeApp);
  document.getElementById('viewerHome').addEventListener('click',closeApp);
- window.addEventListener('message',event=>{if(event.origin==='https://raw.githack.com'&&event.data==='LUMIO_TFF_CLOSE')closeApp();});
+ window.addEventListener('message',event=>{if(['https://cdn.jsdelivr.net','https://raw.githubusercontent.com','https://raw.githack.com'].includes(event.origin)&&event.data==='LUMIO_TFF_CLOSE')closeApp();});
 
  document.getElementById('reloadApp').addEventListener('click',refreshApp);
- update.addEventListener('click',()=>{refreshApp();update.hidden=true;});
+ update.addEventListener('click',()=>{if(!isSupportedAssetUrl(activeModule))return;activeProvider=activeProvider==='jsdelivr'?'raw':'jsdelivr';update.textContent=activeProvider==='jsdelivr'?'Try GitHub Raw':'Use jsDelivr CDN';refreshApp();});
  document.getElementById('fullApp').addEventListener('click',()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
  document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');return;}if(!viewer.hidden)closeApp();});
  function filter(){
