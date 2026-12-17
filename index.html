@@ -56,7 +56,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505}
     let html=null;
     for(const source of sources){
       try{
-        const url=source+(source.includes('?')?'&':'?')+'v=lumio-pc-refresh-20261217-1-'+Date.now();
+        const url=source+(source.includes('?')?'&':'?')+'v=lumio-pc-edition-20261217-2-'+Date.now();
         const response=await fetch(url,{cache:'no-store',redirect:'follow'});
         if(!response.ok) throw new Error('HTTP '+response.status);
         const candidate=await response.text();
@@ -70,8 +70,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505}
     if(!/<base\b/i.test(html)){
       html=html.replace(/<head(\s[^>]*)?>/i,match=>match+'\n<base href="'+assetBase+'">');
     }
-    html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="lumio-enhancements.css?v=5">\n<link rel="stylesheet" href="lumio-pc.css?v=1">\n</head>');
-    html=html.replace(/<\/body>/i,'<script src="lumio-enhancements.js?v=3"><\/script>\n</body>');
     frame.onload=()=>{if(token===loadToken)status.hidden=true;};
     frame.onerror=()=>{if(token===loadToken)fail();};
     frame.srcdoc=html;
