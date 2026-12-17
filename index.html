@@ -244,6 +244,8 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 .niche-bubble{width:min(390px,100%);padding:29px;border:1px solid #ffffffb8;border-radius:25px;background:#fff;box-shadow:0 28px 90px #1112;opacity:0;transform:translateY(14px) scale(.975);transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1)}
 .niche-gate.open .niche-bubble{opacity:1;transform:translateY(0) scale(1)}
 .viewer.viewer-reveal{animation:lumioViewerReveal .34s cubic-bezier(.2,.8,.2,1) both}
+.viewer.niche-transition .viewer-frame{opacity:0;transform:scale(1.012);filter:blur(7px);transition:opacity .62s cubic-bezier(.2,.75,.2,1),transform .72s cubic-bezier(.2,.75,.2,1),filter .62s ease}
+.viewer.niche-transition.niche-ready .viewer-frame{opacity:1;transform:scale(1);filter:blur(0)}
 @keyframes lumioViewerReveal{from{opacity:0;transform:scale(.992)}to{opacity:1;transform:scale(1)}}
 .niche-bubble h2{margin:0 0 7px;color:#151515;font-size:22px;font-weight:850;letter-spacing:-.055em}
 .niche-bubble p{margin:0 0 20px;color:#777;font-size:12px;line-height:1.55}
@@ -581,16 +583,21 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    document.getElementById('viewerHome').hidden=false;
    document.body.classList.add('app-open');
    viewer.hidden=false;
+   viewer.classList.remove('niche-transition','niche-ready');
+   if(/\/Niche\.html(?:$|[?#])/i.test(url))viewer.classList.add('niche-transition');
    viewer.classList.remove('viewer-reveal');
    void viewer.offsetWidth;
    viewer.classList.add('viewer-reveal');
    document.body.style.overflow='hidden';
    status.textContent='Loading app…';
-   frame.onload=()=>{status.textContent='Connected to Lumio assets';};
+   frame.onload=()=>{
+     status.textContent='Connected to Lumio assets';
+     if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
+   };
    frame.onerror=()=>{status.textContent='This app could not be loaded';};
    frame.src=moduleUrl(url);
  };
- function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
+ function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule)frame.src=moduleUrl(activeModule);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
 
