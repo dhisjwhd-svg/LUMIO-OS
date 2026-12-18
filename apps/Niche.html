@@ -493,6 +493,15 @@ h1 span{animation-duration:.95s}
 .shionami-disclaimer{margin-top:18px;padding:14px 16px;border-left:2px solid #b9a8ef;background:#faf9ff;color:#77717e;font:400 9px/1.8 "DM Mono",monospace}
 @media(max-width:700px){.shionami-feature-list{grid-template-columns:1fr}.shionami-links{grid-template-columns:1fr}.shionami-hero{grid-template-columns:76px minmax(0,1fr);gap:16px}.shionami-large-mark{width:76px;height:76px}.shionami-hero p{font-size:9px}}
 
+
+/* Screenshot-driven scale correction: keep the Niche landing composition balanced. */
+.hero{width:min(100%,960px)}
+h1{font-size:clamp(58px,10vw,132px);letter-spacing:-.095em;line-height:.9}
+.visual{width:min(760px,88%);margin:clamp(24px,4vw,42px) auto 0}
+.bars{height:clamp(82px,11vw,124px)}
+.gate-button{margin-top:clamp(24px,3.2vw,34px)}
+@media(max-height:760px){body{padding:18px}main{min-height:calc(100svh - 36px)}h1{font-size:clamp(56px,9vw,116px)}.visual{margin-top:22px}.bars{height:82px}.gate-button{margin-top:22px}}
+@media(max-width:600px){h1{font-size:clamp(58px,16vw,92px)}.visual{width:96%;margin-top:28px}.bars{height:clamp(78px,19vw,104px)}}
 </style>
 </head>
 <body>
