@@ -1075,6 +1075,23 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  .app-shelf.page-enter,.app-shelf.page-leave,.synthetiq-page.page-enter,.synthetiq-page.page-leave,.shionami-page.page-enter,.shionami-page.page-leave{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
 }
 
+
+/* Simplified Apps page: keep only useful labels and controls. */
+.apps-library-hero{grid-template-columns:minmax(0,1fr) 150px!important;min-height:0!important;margin:0 0 14px!important;padding:18px 22px!important;gap:12px!important}
+.apps-library-copy h3{margin:0 0 7px!important;font-size:clamp(30px,4vw,44px)!important;line-height:1!important;letter-spacing:-.055em!important}
+.apps-library-copy p{margin:0!important;font:400 13px/1.5 "DM Sans",sans-serif!important;color:#777!important}
+.apps-library-art{max-width:120px!important;width:100%!important}
+.apps-library-toolbar{justify-content:flex-start!important;margin:0 0 14px!important;gap:0!important}
+.apps-search{width:min(100%,420px)!important}
+.apps-card-grid{gap:12px!important}
+.apps-card-content{gap:8px!important}
+.apps-card-content>strong{font-size:21px!important;letter-spacing:-.04em!important}
+.apps-card-content>small{font:400 13px/1.55 "DM Sans",sans-serif!important;color:#777!important}
+.apps-card-open{margin-top:5px!important}
+.apps-library-card{border-radius:15px!important}
+@media(max-width:760px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 90px!important;padding:16px!important}.apps-library-art{max-width:90px!important}.apps-library-toolbar{margin-bottom:12px!important}}
+@media(max-width:540px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 68px!important;padding:14px!important}.apps-library-art{max-width:68px!important}.apps-library-copy p{font-size:12px!important}.apps-card-grid{gap:10px!important}}
+
 </style>
 </head>
 <body>
@@ -1207,16 +1224,13 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  <div class="app-shelf" id="appShelf">
   <section class="apps-library-hero" aria-labelledby="appsLibraryTitle">
    <div class="apps-library-copy">
-    <span class="apps-overline"><i></i> LUMIO / APPLICATION LIBRARY</span>
-    <h3 id="appsLibraryTitle">Your apps.<br><em>Your space.</em></h3>
-    <p>A considered collection of tools for the things you watch, follow and enjoy. Choose an app to explore what it offers.</p>
+     <h3 id="appsLibraryTitle">Apps</h3>
+    <p>Select an app to view its details.</p>
    </div>
    <div class="apps-library-art" aria-hidden="true">
     <span class="apps-art-orbit orbit-one"></span><span class="apps-art-orbit orbit-two"></span>
     <span class="apps-art-core"><svg viewBox="0 0 100 100" fill="none"><rect x="12" y="12" width="76" height="76" rx="23" stroke="currentColor" stroke-width="1.2"/><rect x="25" y="25" width="50" height="50" rx="15" stroke="currentColor" stroke-opacity=".55"/><path d="M39 61V39l22 22V39" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="2 5"/></svg></span>
-    <span class="apps-art-caption">DISCOVER / OPEN / EXPLORE</span>
    </div>
-   <div class="apps-library-count"><strong>02</strong><span>CURATED<br>APPLICATIONS</span></div>
   </section>
   <div class="apps-library-toolbar">
    <label class="apps-search" for="appsSearch">
@@ -1224,35 +1238,25 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
     <input id="appsSearch" type="search" placeholder="Search your apps…" autocomplete="off" aria-label="Search apps">
     <kbd>/</kbd>
    </label>
-   <div class="apps-filter-group" role="group" aria-label="Filter apps">
-    <button class="apps-filter is-active" type="button" data-app-filter="all" aria-pressed="true">All apps <span>02</span></button>
-    <button class="apps-filter" type="button" data-app-filter="media" aria-pressed="false">Media</button>
-    <button class="apps-filter" type="button" data-app-filter="anime" aria-pressed="false">Anime</button>
-   </div>
+
   </div>
-  <div class="apps-library-heading"><div><span>THE COLLECTION</span><h4>Explore apps</h4></div><p id="appsResultCount" aria-live="polite">02 APPLICATIONS</p></div>
   <div class="apps-card-grid" id="appsCardGrid">
    <button class="apps-library-card synthetiq-library-card" id="openSynthetiq" type="button" data-app-name="Synthetiq Player" data-app-category="media" data-app-search="synthetiq player video photo media library modules server" aria-label="Open Synthetiq Player details">
     <span class="apps-card-art">
      <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/d2/56/5bd256c6-4248-209e-d691-7c61a716c8ac/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg" alt="" loading="lazy">
-     <span class="apps-card-index">01 / MEDIA</span>
      <span class="apps-card-launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     <span class="apps-card-art-label">YOUR MEDIA, ORGANIZED.</span>
     </span>
-    <span class="apps-card-content"><span class="apps-card-type">MEDIA LIBRARY <i></i> IPHONE · ANDROID · TV</span><strong>Synthetiq Player</strong><small>A focused home for your videos, photos and connected media modules.</small><span class="apps-card-open">Explore app <b>↗</b></span></span>
+    <span class="apps-card-content"><strong>Synthetiq Player</strong><small>Organize and play your videos and photos, with support for connected media modules.</small><span class="apps-card-open">View details <b>↗</b></span></span>
    </button>
    <button class="apps-library-card shionami-library-card" id="openShionami" type="button" data-app-name="Shionami" data-app-category="anime" data-app-search="shionami anime tracker watchlist episodes profile anilist" aria-label="Open Shionami details">
     <span class="apps-card-art shionami-card-art">
      <span class="shionami-card-logo" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><defs><linearGradient id="shionamiCardGradient" x1="12" y1="8" x2="82" y2="90"><stop stop-color="#DCCBFF"/><stop offset="1" stop-color="#A9A0F2"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="25" fill="url(#shionamiCardGradient)"/><path d="M48 18c-5 9-12 14-21 16 9 3 16 9 21 19 5-10 12-16 21-19-9-2-16-7-21-16Z" fill="#fff" fill-opacity=".92"/><path d="M48 44c-8 12-15 18-25 21 11 3 19 8 25 20 6-12 14-17 25-20-10-3-17-9-25-21Z" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#8878D8"/></svg></span>
-     <span class="apps-card-index">02 / ANIME</span>
      <span class="apps-card-launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     <span class="apps-card-art-label">KEEP YOUR STORY GOING.</span>
     </span>
-    <span class="apps-card-content"><span class="apps-card-type">ANIME TRACKER <i></i> WEB APP</span><strong>Shionami</strong><small>Track episodes, rate the shows you watch and build your anime profile.</small><span class="apps-card-open">Explore app <b>↗</b></span></span>
+    <span class="apps-card-content"><strong>Shionami</strong><small>Track anime episodes, rate series and keep a personal watchlist.</small><span class="apps-card-open">View details <b>↗</b></span></span>
    </button>
   </div>
-  <div class="apps-empty-state" id="appsEmptyState" hidden><span>NO MATCHES FOUND</span><strong>Nothing in this view.</strong><p>Try another search or switch the category filter.</p><button type="button" id="clearAppsSearch">Clear search</button></div>
-  <div class="apps-library-foot"><span>CURATED BY LUMIO</span><span>MORE OF YOUR WORLD, IN ONE PLACE</span></div>
+  <div class="apps-empty-state" id="appsEmptyState" hidden><strong>No apps found</strong><p>Try a different search.</p><button type="button" id="clearAppsSearch">Clear search</button></div>
  </div>
  <div class="synthetiq-page" id="synthetiqPage" hidden>
   <div class="synthetiq-top"><button class="back detail-back" id="backToApps" type="button">← Apps</button></div>
@@ -1291,7 +1295,7 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  <div class="synthetiq-top"><button class="back detail-back" id="backFromShionami" type="button">← Apps</button></div>
  <section class="synthetiq-hero shionami-hero">
   <div class="synthetiq-icon shionami-large-mark" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><defs><linearGradient id="shionamiLargeGradient" x1="12" y1="8" x2="82" y2="90"><stop stop-color="#DCCBFF"/><stop offset="1" stop-color="#A9A0F2"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="25" fill="url(#shionamiLargeGradient)"/><path d="M48 18c-5 9-12 14-21 16 9 3 16 9 21 19 5-10 12-16 21-19-9-2-16-7-21-16Z" fill="#fff" fill-opacity=".92"/><path d="M48 44c-8 12-15 18-25 21 11 3 19 8 25 20 6-12 14-17 25-20-10-3-17-9-25-21Z" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#8878D8"/></svg></div>
-  <div><span class="app-kicker">ANIME TRACKER · WEB APP</span><h3>Shionami</h3><p>Your anime, beautifully kept. Track every episode, rate the shows you watch, and share a profile that reflects your anime taste. Its public launch listing identifies AniList as its anime-data API.</p></div>
+  <div><span class="app-kicker">ANIME TRACKER</span><h3>Shionami</h3><p>Track episode progress, rate anime and share your profile. Shionami uses AniList for anime data.</p></div>
  </section>
  <div class="app-link-grid shionami-links">
   <a class="app-link-card" href="https://shionami.app/" target="_blank" rel="noopener"><span class="app-link-symbol">S</span><span><b>Open Shionami</b><small>Official website</small></span><span class="app-link-arrow">↗</span></a>
@@ -1423,12 +1427,10 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
   page.classList.add('page-leave');
   waitForAppAnimation(page,320,token,reveal);
  };
- const appsSearch=document.getElementById('appsSearch'),appsCards=[...document.querySelectorAll('.apps-library-card')],appsEmpty=document.getElementById('appsEmptyState'),appsResultCount=document.getElementById('appsResultCount');
- let activeAppFilter='all';
- const filterApps=()=>{const query=(appsSearch?.value||'').trim().toLowerCase();let visible=0;appsCards.forEach(card=>{const matchesFilter=activeAppFilter==='all'||card.dataset.appCategory===activeAppFilter;const haystack=(card.dataset.appName+' '+card.dataset.appSearch).toLowerCase();const matchesQuery=!query||haystack.includes(query);const show=matchesFilter&&matchesQuery;card.hidden=!show;if(show)visible++;});if(appsEmpty)appsEmpty.hidden=visible!==0;if(appsResultCount)appsResultCount.textContent=String(visible).padStart(2,'0')+' APPLICATION'+(visible===1?'':'S');};
+ const appsSearch=document.getElementById('appsSearch'),appsCards=[...document.querySelectorAll('.apps-library-card')],appsEmpty=document.getElementById('appsEmptyState');
+ const filterApps=()=>{const query=(appsSearch?.value||'').trim().toLowerCase();let visible=0;appsCards.forEach(card=>{const haystack=(card.dataset.appName+' '+card.dataset.appSearch).toLowerCase();const show=!query||haystack.includes(query);card.hidden=!show;if(show)visible++;});if(appsEmpty)appsEmpty.hidden=visible!==0;};
  appsSearch?.addEventListener('input',filterApps);
- document.querySelectorAll('[data-app-filter]').forEach(filter=>filter.addEventListener('click',()=>{activeAppFilter=filter.dataset.appFilter;document.querySelectorAll('[data-app-filter]').forEach(item=>{const active=item===filter;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});filterApps();}));
- document.getElementById('clearAppsSearch')?.addEventListener('click',()=>{if(appsSearch)appsSearch.value='';activeAppFilter='all';document.querySelectorAll('[data-app-filter]').forEach(item=>{const active=item.dataset.appFilter==='all';item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});filterApps();appsSearch?.focus();});
+ document.getElementById('clearAppsSearch')?.addEventListener('click',()=>{if(appsSearch)appsSearch.value='';filterApps();appsSearch?.focus();});
  appsSearch?.addEventListener('keydown',event=>{if(event.key==='Escape'){appsSearch.value='';filterApps();}});
  document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){const appsPanel=document.querySelector('.category-panel[data-panel="apps"]');if(appsPanel&&!appsPanel.hidden&&!appShelf.hidden){event.preventDefault();appsSearch?.focus();}}});
  filterApps();
