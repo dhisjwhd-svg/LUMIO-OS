@@ -84,7 +84,8 @@ for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-
 if (!niche.includes('Synthetiq Player') || !niche.includes('Shionami')) fail('Niche Apps page must retain Synthetiq Player and Shionami detail pages');
 if (/<div class="landing-index"/.test(niche) || />\s*06\s*<\/strong>/.test(niche)) fail('Niche landing must not show the collection counter');
 if (!niche.includes('hero-art') || !niche.includes('visual-caption')) fail('Niche opening screen must include the refreshed SVG hero artwork');
-if (!niche.includes('landing-foot') || !niche.includes('EXPLORE COLLECTIONS')) fail('Niche Studio landing design is missing its editorial header');
+if (!niche.includes('landing-foot') || !niche.includes('CURATED SPACES') || !niche.includes('Niches<span class="title-period">.</span>')) fail('Niche editorial category homepage is missing its header or footer');
+if (!niche.includes('<section class="directory active"') || !/\.hero\{display:none!important\}/.test(niche)) fail('Niche category explorer must be the initial homepage, without an Enter screen');
 if ((niche.match(/class="category-card" data-category=/g) || []).length !== 6) fail('Niche Studio must preserve exactly six category cards');
 if (!/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(niche) || !niche.includes('prefers-reduced-motion:reduce')) fail('Niche Studio responsive grid or reduced-motion support is missing');
 if (niche.includes('data-launch=') || niche.includes('<a class="resource-card') || niche.includes('<button class="resource-card')) fail('Niche category sections must remain empty of app buttons and links');
