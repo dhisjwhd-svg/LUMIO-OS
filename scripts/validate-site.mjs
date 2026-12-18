@@ -28,6 +28,8 @@ const required = [
   "const repository=match[1],revision='main';",
   "activeProvider='raw'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
+  'source=source',
+  'lumio-assets|LUMIO-OS',
   'Niche.html?v=niche-quick-access-placement-1217',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
