@@ -765,25 +765,40 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 @media(prefers-reduced-motion:reduce){.landing-visual svg{animation:none}}
 
 
-/* Geometric Niche directory: retain the original linework, panels and modular shapes. */
-.landing-head{display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr)!important;align-items:center!important;gap:clamp(18px,3.5vw,48px)!important;min-height:390px;margin-bottom:clamp(30px,4vw,48px);padding:clamp(22px,3vw,36px);border:1px solid #e8e2e4;border-radius:22px;background:linear-gradient(115deg,#fff 0%,#fff 42%,#faf5f7 100%);box-shadow:0 18px 55px #3b29300a;position:relative;overflow:hidden}
-.landing-head:before{content:"";position:absolute;right:0;top:0;width:42%;height:100%;background:repeating-linear-gradient(0deg,transparent 0 31px,#d7cbd00c 32px),repeating-linear-gradient(90deg,transparent 0 31px,#d7cbd00c 32px);pointer-events:none}
-.landing-copy{position:relative;z-index:1}
-.landing-kicker{margin-bottom:22px}
-#categoryLanding>.landing-head .niche-prompt{font-size:clamp(48px,6.1vw,78px);line-height:.91;max-width:590px}
-.niche-prompt span{display:inline-block;margin-left:.04em}
-.landing-description{max-width:420px;margin-top:22px;font-size:10px;line-height:2}
-.landing-visual{position:relative;z-index:1;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
-.niche-composition{display:block;width:100%;max-width:560px;height:auto;overflow:visible;filter:drop-shadow(0 12px 18px #34232c0b);animation:geoDrift 8s ease-in-out infinite}
-.visual-caption{display:flex;justify-content:space-between;width:88%;margin:0 auto;padding-top:8px;border-top:1px solid #e5dadd;color:#a89aa0;font:500 7px/1.5 "DM Mono",monospace;letter-spacing:.17em}
-@keyframes geoDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:0}
-.category-card{min-height:216px;border-radius:17px;transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s,border-color .25s}
-.category-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #30202a10}
-@media(max-width:900px){.landing-head{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)!important;gap:16px!important;padding:22px}.niche-composition{width:110%}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.landing-head{grid-template-columns:1fr!important;min-height:0;gap:8px!important;padding:22px 18px 16px}.landing-copy{max-width:100%}#categoryLanding>.landing-head .niche-prompt{font-size:clamp(46px,12vw,68px)}.landing-visual{max-width:460px;margin:0 auto}.niche-composition{width:100%;max-height:270px}.visual-caption{width:92%;font-size:6px}.category-grid{grid-template-columns:1fr}.category-card{min-height:150px}}
-@media(prefers-reduced-motion:reduce){.niche-composition{animation:none}}
-
+/* Niche directory art direction v5 — preserve the original SVG geometry and construction details. */
+#categoryLanding{width:min(1240px,100%);margin-inline:auto}
+.landing-head{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(390px,.98fr)!important;align-items:stretch!important;gap:clamp(20px,3.2vw,42px)!important;min-height:410px;margin:0 0 clamp(28px,3.8vw,46px)!important;padding:clamp(26px,3.8vw,46px)!important;border:1px solid #e7dfe2!important;border-radius:18px!important;background:linear-gradient(118deg,#fff 0%,#fff 48%,#f8f1f4 100%)!important;box-shadow:0 22px 64px #33212a0d!important;position:relative;isolation:isolate;overflow:hidden}
+.landing-head:before{content:"";position:absolute;z-index:-1;inset:0 0 0 48%;background-image:linear-gradient(#c9b8bf25 1px,transparent 1px),linear-gradient(90deg,#c9b8bf25 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 22%,#000);pointer-events:none}
+.landing-head:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#b98198,#dfc6d0 58%,transparent);pointer-events:none}
+.landing-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(4px,1vw,14px) 0}
+.landing-kicker{gap:11px;margin:0 0 clamp(22px,3vw,34px);font:600 9px/1.4 "DM Mono",monospace;letter-spacing:.2em;color:#947986}
+.landing-kicker-dot{width:8px;height:8px;box-shadow:0 0 0 5px #bd879c1b}
+#categoryLanding>.landing-head .niche-prompt{max-width:620px;margin:0;font:800 clamp(56px,7.1vw,94px)/.86 "Syne",sans-serif;letter-spacing:-.095em;color:#191719}
+.niche-prompt span{display:inline-block;margin-left:.045em;color:#b47e93}
+.landing-description{max-width:390px;margin:clamp(20px,2.6vw,28px) 0 0;color:#777078;font:400 11px/1.95 "DM Mono",monospace}
+.landing-visual{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:300px;padding:10px 4px 0}
+.landing-visual:before{content:"";position:absolute;inset:7% 3% 12%;border:1px solid #c9b4bd66;border-radius:4px;pointer-events:none}
+.landing-visual:after{content:"";position:absolute;right:2%;top:5%;width:42px;height:42px;border-top:1px solid #b47e93;border-right:1px solid #b47e93;pointer-events:none}
+.niche-composition{position:relative;z-index:1;display:block;width:100%;max-width:570px;height:auto;overflow:visible;filter:drop-shadow(0 16px 18px #34232c12);animation:geoDrift 8s ease-in-out infinite}
+.visual-caption{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;width:88%;margin:2px auto 0;padding-top:10px;border-top:1px solid #d9cbd0;color:#907e86;font:600 7px/1.5 "DM Mono",monospace;letter-spacing:.17em}
+.category-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin:0!important}
+.category-card{position:relative;isolation:isolate;display:grid!important;grid-template-columns:26px 56px minmax(0,1fr) 24px!important;align-items:center!important;gap:14px!important;min-height:158px!important;padding:21px 20px!important;border:1px solid #e6dfe1!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#fbf8f8)!important;box-shadow:0 5px 18px #25191e07!important;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s!important}
+.category-card:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:3px;height:100%;background:var(--card-accent,#bd879c);transform:scaleY(.16);transform-origin:bottom;transition:transform .3s}
+.category-card:after{content:"";position:absolute;z-index:-1;right:-48px;bottom:-64px;width:145px;height:145px;border:1px solid color-mix(in srgb,var(--card-accent,#bd879c) 28%,transparent);border-radius:2px;transform:rotate(28deg);transition:transform .4s,opacity .3s;opacity:.65;pointer-events:none}
+.category-card:nth-child(1){--card-accent:#b77f96}.category-card:nth-child(2){--card-accent:#788fa5}.category-card:nth-child(3){--card-accent:#9987b4}.category-card:nth-child(4){--card-accent:#bd956c}.category-card:nth-child(5){--card-accent:#8d967b}.category-card:nth-child(6){--card-accent:#a77a7d}
+.category-card:hover{transform:translateY(-4px)!important;border-color:color-mix(in srgb,var(--card-accent) 55%,#fff)!important;box-shadow:0 17px 34px #2d20270f!important}
+.category-card:hover:before{transform:scaleY(1)}.category-card:hover:after{transform:rotate(38deg) translate(-8px,-7px);opacity:1}
+.category-index{align-self:start!important;padding-top:3px!important;color:#9d9297!important;font:600 8px "DM Mono",monospace!important;letter-spacing:.12em}
+.category-icon{width:56px!important;height:56px!important;border:1px solid color-mix(in srgb,var(--card-accent) 25%,#eee)!important;border-radius:11px!important;background:color-mix(in srgb,var(--card-accent) 8%,#fff)!important;color:#272126!important;box-shadow:none!important}
+.category-icon svg{width:34px!important;height:34px!important}.category-copy{position:relative;z-index:1;gap:8px!important}
+.category-copy strong{font:800 clamp(18px,1.8vw,23px)/1.02 "Syne",sans-serif!important;letter-spacing:-.06em!important;color:#201b1e}
+.category-copy small{font:400 9px/1.7 "DM Mono",monospace!important;color:#827981}
+.category-arrow{position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;border:1px solid #e6dfe1;border-radius:50%;font-size:15px!important;color:#8e7e85!important;transition:transform .25s,background .25s,color .25s}
+.category-card:hover .category-arrow{transform:translate(2px,-2px);background:#211b1f;color:#fff!important;border-color:#211b1f}
+.category-foot{margin-top:24px;padding-top:13px;border-top:1px solid #e7dfe2;color:#9b8e94;font:600 8px "DM Mono",monospace;letter-spacing:.16em}
+@media(max-width:980px){.landing-head{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)!important;min-height:360px;padding:24px!important}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-card{min-height:145px!important}}
+@media(max-width:680px){.landing-head{grid-template-columns:1fr!important;gap:8px!important;min-height:0;padding:24px 19px 16px!important;border-radius:14px!important}.landing-copy{padding:8px 0 0}#categoryLanding>.landing-head .niche-prompt{font-size:clamp(52px,12vw,76px)}.landing-description{margin-top:18px;font-size:10px}.landing-visual{min-height:0;max-width:460px;width:100%;margin:0 auto;padding:8px 0 0}.landing-visual:before{inset:4% 2% 13%}.niche-composition{width:100%;max-height:260px}.visual-caption{width:94%;font-size:6px}.category-grid{grid-template-columns:1fr!important;gap:10px!important}.category-card{grid-template-columns:22px 50px minmax(0,1fr) 22px!important;min-height:112px!important;padding:15px 14px!important;gap:12px!important}.category-icon{width:49px!important;height:49px!important;border-radius:10px!important}.category-copy strong{font-size:20px!important}}
+@media(prefers-reduced-motion:reduce){.niche-composition{animation:none}.category-card,.category-card:before,.category-card:after,.category-arrow{transition:none!important}}
 </style>
 </head>
 <body>
