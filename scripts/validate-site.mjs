@@ -57,6 +57,11 @@ for (const token of required) {
 const readme = fs.readFileSync('README.md', 'utf8');
 if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-4')) fail('README live URL must use the current Lumio release cache version');
 
+const viewerCss = html.match(/\.viewer\{[^}]+\}/)?.[0] || '';
+if (!viewerCss.includes('height:100dvh') || !viewerCss.includes('min-height:0') || !viewerCss.includes('overflow:hidden')) fail('Lumio app viewer must constrain its viewport to prevent embedded-page overflow');
+const frameCss = html.match(/\.viewer-frame\{[^}]+\}/)?.[0] || '';
+if (!frameCss.includes('height:0') || !frameCss.includes('min-height:0') || !frameCss.includes('flex:1 1 0%')) fail('Lumio app iframe must use a zero-basis flex layout to prevent white gaps');
+
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
 if (!niche.includes('id="quickAccessSwitch"')) fail('Niche quick-access toggle is missing');
