@@ -54,8 +54,18 @@ if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
   fail('Nest artwork must use contain sizing so the full icon remains visible');
 }
 
-if (!/data-module="https:\/\/raw\.githack\.com\/dhisjwhd-svg\/lumio-assets\/[a-f0-9]{40}\/assets\/apps\/Synthetiq-Player\.html"/.test(html)) {
-  fail('Synthetiq Player must use a pinned, immutable guide URL');
+if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@[a-f0-9]{40}\/assets\/apps\/Synthetiq-Player\.html"/.test(html)) {
+  fail('Synthetiq Player must use a pinned, immutable jsDelivr guide URL');
+}
+
+if (!html.includes("const latestAssetsRevision='a69adfa4a484af85a3c0584e47016d529296cd69'")) {
+  fail('Lumio app modules must use the current pinned assets revision');
+}
+if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@[a-f0-9]{40}\/assets\/apps\//.test(html)) {
+  fail('App modules must be delivered from version-pinned jsDelivr URLs');
+}
+if (!html.includes("raw.githubusercontent.com/'+assetsOwner+'/'+assetsRepo+'/'+revision+'/")) {
+  fail('GitHub Raw fallback must remain available for Lumio app modules');
 }
 
 if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
