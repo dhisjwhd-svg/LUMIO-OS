@@ -554,7 +554,10 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   async function loadAppDocument(url){
     const requestUrl=moduleUrl(url,activeProvider);
     status.textContent='Fetching app…';
-    frame.onload=()=>{status.textContent='App running';};
+    frame.onload=()=>{
+      status.textContent='App running';
+      if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
+    };
     frame.onerror=()=>{status.textContent='The app could not be rendered. Check the connection and reload.';};
     try{
       const response=await fetch(requestUrl,{cache:'no-store',mode:'cors'});
@@ -625,10 +628,6 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    update.hidden=!isSupportedAssetUrl(url);
    update.textContent='Try GitHub Raw';
    status.textContent='Loading via jsDelivr…';
-   frame.onload=()=>{
-     status.textContent='Finished opening via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');
-     if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
-   };
    frame.onerror=()=>{status.textContent='This app could not be loaded from '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};
    loadAppDocument(url);
  };
