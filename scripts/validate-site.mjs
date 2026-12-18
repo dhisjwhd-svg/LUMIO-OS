@@ -18,7 +18,7 @@ const required = [
   'id="search"', 'id="apps"', 'id="viewer"', 'id="viewerHome"',
   'id="closeApp"', 'id="toolOverlay"', 'id="toolTitle"',
   'id="toolContent"', 'id="openActivity"', 'id="docArchiveTitle"',
-  'class="grid nest-grid"', 'NEST.icon.jpeg',
+  'class="grid nest-grid"', 'class="nest-image"',
   'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
   'assets/apps/Synthetiq-Player.html'
 ];
