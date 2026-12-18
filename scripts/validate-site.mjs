@@ -58,7 +58,7 @@ if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@
   fail('Synthetiq Player must use a pinned, immutable jsDelivr guide URL');
 }
 
-if (!html.includes("const latestAssetsRevision='a69adfa4a484af85a3c0584e47016d529296cd69'")) {
+if (!html.includes("const latestAssetsRevision='8590e75a9eda275493751fb199b9830cf2d1c1cc'")) {
   fail('Lumio app modules must use the current pinned assets revision');
 }
 if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@[a-f0-9]{40}\/assets\/apps\//.test(html)) {
