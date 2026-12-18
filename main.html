@@ -646,7 +646,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    startAppSession(activeTitle,activeModule,false);saveRecentApp(activeTitle,activeModule,false);
    title.textContent=activeTitle;update.hidden=true;
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
-   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Opening via jsDelivr…';frame.onload=()=>{status.textContent='Viewer opened · '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.onerror=()=>{status.textContent='Could not open via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};loadAppDocument(activeModule);
+   activeProvider='raw';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Use jsDelivr CDN';status.textContent='Opening via jsDelivr…';frame.onload=()=>{status.textContent='Viewer opened · '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.onerror=()=>{status.textContent='Could not open via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};loadAppDocument(activeModule);
  }
  /* Open internal pages in Lumio's existing app viewer without navigating the parent page. */
  window.openLumioModule=(url,name)=>{
