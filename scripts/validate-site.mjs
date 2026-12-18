@@ -25,7 +25,7 @@ const required = [
   "const latestAssetsRevision='922d6e6a6ea7edd295f708a2ce2bb426b761f7ae'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'Niche.html?v=niche-gate-3tap-1217',
-  'taps>=3', 'nicheGateForm', 'niche-quick-access'
+  'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
   if (!html.includes(token)) fail('Missing required Lumio feature: ' + token);
