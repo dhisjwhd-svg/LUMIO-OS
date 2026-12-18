@@ -54,6 +54,29 @@ body.opening .hero{animation:cleanExit .48s cubic-bezier(.22,.75,.25,1) forwards
 @keyframes cardSettle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.visual{width:96%;margin-top:32px;gap:10px}.bars{height:clamp(76px,20vw,108px);gap:4px}.visual-meta{font-size:7px;letter-spacing:.1em}.gate-button{margin-top:30px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.hero,.hero.is-leaving,.hero.is-returning,.directory.active,.directory.is-leaving,.directory .dir-card,.bars i,.track:after{animation:none!important;transition:none!important;opacity:1;filter:none;transform:none;translate:none}}
+
+/* Niche editorial geometry: twelve deliberate, varied blocks and drawn SVG-like rules. */
+.visual{width:min(860px,94%);margin:clamp(34px,5.4vw,58px) auto 0;gap:14px}
+.track{height:2px;background:#e7e7e2;overflow:hidden;border-radius:0;isolation:isolate}
+.track:after{display:none}
+.line-sweep{position:absolute;inset:0;display:block;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#111 0%,#111 68%,#8c8c84 100%);animation:editorialDraw 1.15s cubic-bezier(.16,1,.3,1) .18s forwards}
+.track.bottom .line-sweep{animation-delay:.36s}
+.line-sweep:after{content:"";position:absolute;top:-2px;right:0;width:clamp(44px,10vw,100px);height:6px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.9;filter:blur(1px);animation:lineGlide 3.8s ease-in-out 1.4s infinite}
+.bars{height:clamp(90px,14vw,144px);display:flex;align-items:end;gap:clamp(5px,.9vw,11px);padding:0 1.5%;border-bottom:1px solid #e7e7e2;overflow:hidden}
+.bars i{position:relative;display:block;flex:var(--w) 1 0;min-width:0;height:var(--h);border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#171717 0%,#252523 62%,#454540 100%);box-shadow:0 8px 22px #00000012;transform:translateY(14px) scaleY(.06);transform-origin:bottom;opacity:0;animation:editorialRise .82s cubic-bezier(.16,1,.3,1) var(--d) forwards,editorialBreath 4.4s ease-in-out calc(var(--d) + 1.3s) infinite alternate}
+.bars i:before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:#ffffff70;opacity:.7}
+.bars i:nth-child(3n){background:linear-gradient(180deg,#777770,#a3a39b 70%,#b8b8b0)}
+.bars i:nth-child(4n){border-radius:2px 2px 0 0;clip-path:polygon(0 9%,100% 0,100% 100%,0 100%)}
+.bars i:nth-child(5n){background:linear-gradient(180deg,#c2c2ba,#deded8 75%,#e9e9e4);box-shadow:none}
+.bars i:nth-child(6n){border-radius:50% 50% 1px 1px}
+.visual-meta{margin-top:1px;font-size:8px;letter-spacing:.18em;color:#999991}
+@keyframes editorialDraw{to{transform:scaleX(1)}}
+@keyframes lineGlide{0%,20%{transform:translateX(-110%);opacity:0}32%{opacity:.8}68%{transform:translateX(1100%);opacity:0}100%{transform:translateX(1100%);opacity:0}}
+@keyframes editorialRise{0%{opacity:0;transform:translateY(14px) scaleY(.06)}70%{opacity:1;transform:translateY(-2px) scaleY(1.035)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
+@keyframes editorialBreath{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+@media(max-width:600px){.visual{width:98%;margin-top:32px;gap:10px}.bars{height:clamp(82px,22vw,112px);gap:4px}.visual-meta{font-size:6px;letter-spacing:.11em}}
+@media(prefers-reduced-motion:reduce){.line-sweep,.line-sweep:after,.bars i{animation:none!important;opacity:1;transform:none;filter:none}}
+
 </style>
 </head>
 <body>
@@ -63,9 +86,10 @@ body.opening .hero{animation:cleanExit .48s cubic-bezier(.22,.75,.25,1) forwards
 <h1 aria-label="Niches"><span style="--i:0">N</span><span style="--i:1">i</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">e</span><span style="--i:5">s</span></h1>
 <p class="subline">A quieter corner of Lumio</p>
 <div class="visual" aria-hidden="true">
-<div class="track"></div><div class="bars">
-<i style="--h:38%;--w:.82;--d:.08s"></i><i style="--h:66%;--w:1.15;--d:.13s"></i><i style="--h:48%;--w:.88;--d:.18s"></i><i style="--h:88%;--w:1.22;--d:.23s"></i><i style="--h:58%;--w:.9;--d:.28s"></i><i style="--h:100%;--w:1.3;--d:.33s"></i><i style="--h:72%;--w:1;--d:.38s"></i><i style="--h:42%;--w:.82;--d:.43s"></i><i style="--h:84%;--w:1.2;--d:.48s"></i><i style="--h:56%;--w:.9;--d:.53s"></i><i style="--h:94%;--w:1.28;--d:.58s"></i><i style="--h:46%;--w:.86;--d:.63s"></i><i style="--h:76%;--w:1.08;--d:.68s"></i><i style="--h:34%;--w:.8;--d:.73s"></i>
-</div><div class="track bottom"></div><div class="visual-meta"><span>FORM / 014</span><span>THE FORGED FLOWERS</span><span>PRIVATE INDEX</span></div></div>
+<div class="track"><span class="line-sweep"></span></div>
+<div class="bars" role="presentation">
+<i style="--h:42%;--w:1.12;--d:.08s"></i><i style="--h:76%;--w:1.55;--d:.14s"></i><i style="--h:56%;--w:1.08;--d:.20s"></i><i style="--h:94%;--w:1.72;--d:.26s"></i><i style="--h:64%;--w:1.22;--d:.32s"></i><i style="--h:100%;--w:1.9;--d:.38s"></i><i style="--h:48%;--w:1.05;--d:.44s"></i><i style="--h:82%;--w:1.62;--d:.50s"></i><i style="--h:60%;--w:1.18;--d:.56s"></i><i style="--h:90%;--w:1.78;--d:.62s"></i><i style="--h:38%;--w:1.02;--d:.68s"></i><i style="--h:70%;--w:1.48;--d:.74s"></i>
+</div><div class="track bottom"><span class="line-sweep"></span></div><div class="visual-meta"><span>FORM / 014</span><span>THE FORGED FLOWERS</span><span>PRIVATE INDEX</span></div></div>
 <button class="gate-button" id="gateButton" type="button"><span class="dot" aria-hidden="true"></span><span id="gateLabel">Gatekept</span></button>
 <p class="status" id="gateStatus" role="status" aria-live="polite"></p>
 </section>
