@@ -54,6 +54,9 @@ for (const token of required) {
 }
 
 
+const readme = fs.readFileSync('README.md', 'utf8');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-0730')) fail('README live URL must use the current Lumio release cache version');
+
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
 if (!niche.includes('id="quickAccessSwitch"')) fail('Niche quick-access toggle is missing');
