@@ -24,8 +24,8 @@ const required = [
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
   "const latestAssetsRevision='922d6e6a6ea7edd295f708a2ce2bb426b761f7ae'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
-  'Niche.html?v=niche-geometry-1218',
-  'taps>=5', 'nicheGateForm'
+  'Niche.html?v=niche-gate-3tap-1217',
+  'taps>=3', 'nicheGateForm', 'niche-quick-access'
 ];
 for (const token of required) {
   if (!html.includes(token)) fail('Missing required Lumio feature: ' + token);
