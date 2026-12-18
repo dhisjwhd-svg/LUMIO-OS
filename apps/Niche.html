@@ -738,6 +738,32 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 }
 @media(prefers-reduced-motion:reduce){.hero-art{filter:none}.hero .eyebrow:before,.hero .eyebrow:after{transform:none}}
 
+ 
+/* Niche directory refresh — expressive editorial layout with original SVG artwork. */
+.landing-head{grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);align-items:center;gap:clamp(22px,5vw,64px);margin-bottom:clamp(34px,5vw,58px);padding:clamp(24px,4vw,42px);border:1px solid #eee7e9;border-radius:28px;background:radial-gradient(ellipse at 83% 48%,#f8edf1 0%,#fff 56%);box-shadow:0 22px 70px #4b29340a;overflow:hidden;position:relative}
+.landing-head:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#c28aa0,#d9c4cc,transparent)}
+.landing-kicker{font-size:9px;letter-spacing:.2em;margin-bottom:22px}
+#categoryLanding>.landing-head .niche-prompt{font-size:clamp(54px,7.5vw,100px);line-height:.88;letter-spacing:-.105em;max-width:680px}
+.niche-prompt span{display:block;margin-left:.14em;color:#c28aa0}
+.landing-description{max-width:420px;margin-top:23px;font-size:10px;line-height:2;color:#77716f}
+.landing-visual{position:relative;min-width:0;display:grid;justify-items:center;align-content:center}
+.landing-visual svg{display:block;width:min(100%,440px);height:auto;overflow:visible;animation:landingFloat 7s ease-in-out infinite}
+.landing-visual>span{margin-top:-4px;color:#a99ba0;font:500 7px/1.5 "DM Mono",monospace;letter-spacing:.22em}
+@keyframes landingFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.category-card{min-height:230px;padding:23px 23px 25px;border-radius:22px;box-shadow:0 8px 26px #21191c08;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .3s}
+.category-card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 24px 55px #30202a12}
+.category-card .category-index{font:500 9px "DM Mono",monospace;letter-spacing:.12em}
+.category-card .category-index i{color:#b8aeb0;font-style:normal}
+.category-icon{width:62px;height:62px;border-radius:19px;box-shadow:0 8px 20px #3c27300b}
+.category-copy strong{font-size:clamp(20px,2.25vw,27px)}
+.category-copy small{font-size:9px;line-height:1.8}
+.category-arrow{width:31px;height:31px;transition:transform .3s,background .3s,color .3s}
+.category-card:hover .category-arrow{transform:translate(2px,-2px);background:#171615;color:#fff;border-color:#171615}
+@media(max-width:850px){.landing-head{grid-template-columns:minmax(0,1fr) minmax(190px,.8fr);padding:24px}.landing-visual svg{width:110%}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.landing-head{grid-template-columns:1fr;gap:10px;padding:23px 19px 14px;border-radius:22px}.landing-visual{max-width:320px;width:100%;margin:-4px auto 0}.landing-visual svg{width:100%;max-height:205px}.landing-visual>span{font-size:6px}.category-grid{grid-template-columns:1fr;gap:11px}.category-card{min-height:148px;padding:18px 19px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.landing-visual svg{animation:none}}
+
 </style>
 </head>
 <body>
@@ -808,6 +834,36 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
   <span class="landing-kicker"><span class="landing-kicker-dot"></span> 01 / EXPLORE COLLECTIONS</span>
   <h2 class="niche-prompt">Find your <span>niche.</span></h2>
   <p class="landing-description">A space for every side of you. Explore the things you use, watch, play, read, and love.</p>
+ </div>
+ <div class="landing-visual" aria-hidden="true">
+  <svg viewBox="0 0 440 300" fill="none" role="presentation">
+   <defs>
+    <linearGradient id="nichePanel" x1="44" y1="28" x2="392" y2="278"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2e9ed"/></linearGradient>
+    <linearGradient id="nicheAccent" x1="85" y1="65" x2="340" y2="240"><stop stop-color="#c28aa0"/><stop offset="1" stop-color="#8f7183"/></linearGradient>
+    <filter id="nicheShadow" x="0" y="0" width="440" height="300" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="13"/></filter>
+   </defs>
+   <ellipse cx="224" cy="260" rx="148" ry="17" fill="#39252e" opacity=".10" filter="url(#nicheShadow)"/>
+   <path d="M218 19c82 0 148 66 148 148s-66 116-148 116S70 249 70 167 136 19 218 19Z" stroke="#d8bdc8" stroke-dasharray="3 8"/>
+   <circle cx="218" cy="167" r="113" stroke="#e9dce2"/>
+   <g transform="translate(98 50) rotate(-8 120 90)">
+    <rect x="5" y="18" width="232" height="166" rx="23" fill="#d8c3cc" opacity=".28"/>
+    <rect x="0" y="0" width="232" height="166" rx="23" fill="url(#nichePanel)" stroke="#e4d9de"/>
+    <rect x="18" y="18" width="196" height="92" rx="14" fill="#f4e9ee"/>
+    <path d="M40 88 84 48l31 27 27-22 40 35" stroke="url(#nicheAccent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="84" cy="48" r="6" fill="#c28aa0"/><circle cx="142" cy="53" r="5" fill="#a7a0b6"/>
+    <rect x="19" y="126" width="83" height="7" rx="3.5" fill="#24211f"/>
+    <rect x="19" y="140" width="126" height="5" rx="2.5" fill="#c9c0c0"/>
+    <rect x="179" y="126" width="34" height="24" rx="8" fill="#c28aa0"/>
+   </g>
+   <g transform="translate(270 145)">
+    <rect width="92" height="92" rx="22" fill="#171615"/>
+    <path d="M24 48h44M46 26v44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="46" cy="48" r="31" stroke="#c28aa0" stroke-width="1.5" opacity=".9"/>
+   </g>
+   <circle cx="76" cy="80" r="5" fill="#c28aa0"/><circle cx="360" cy="70" r="4" fill="#a7a0b6"/>
+   <path d="M51 222h46M74 199v46" stroke="#d5c3cb" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <span>EXPLORE WHAT MAKES YOU, YOU</span>
  </div>
  </div>
 <div class="category-grid">
