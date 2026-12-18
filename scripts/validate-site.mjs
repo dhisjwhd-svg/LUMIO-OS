@@ -19,8 +19,6 @@ const required = [
   'id="closeApp"', 'id="toolOverlay"', 'id="toolTitle"',
   'id="toolContent"', 'id="openActivity"', 'id="docArchiveTitle"',
   'class="grid nest-grid"', 'class="nest-image"',
-  'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
-  'apps/Synthetiq-Player.html',
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
   "const latestAssetsRevision='main'",
   'LUMIO_LIVE_BOOTSTRAPPED',
@@ -80,7 +78,7 @@ if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
 }
 
 const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.html',
-  'Synthetiq-Player.html', 'Discord.html', 'Directory.html'];
+  'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
   const moduleSuffix = '/apps/' + page + '"';
