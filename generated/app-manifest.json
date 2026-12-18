@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-18T02:22:28.783Z",
+  "revision": "abbbc3109d403c015cdbc2928c73d9557cea20ae",
+  "sourceOfTruth": "index.html",
+  "count": 7,
+  "apps": [
+    {
+      "id": "directory",
+      "name": "Directory",
+      "path": "apps/Directory.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "path": "apps/Discord.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "path": "apps/Netflix.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "niche",
+      "name": "Niche",
+      "path": "apps/Niche.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "path": "apps/Spotify.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "path": "apps/Steam.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    },
+    {
+      "id": "tff",
+      "name": "TFF",
+      "path": "apps/TFF.html",
+      "launchable": true,
+      "desktop": false,
+      "category": "app",
+      "icon": null,
+      "description": null,
+      "metadata": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-18T02:22:28.783Z",
+  "revision": "abbbc3109d403c015cdbc2928c73d9557cea20ae",
+  "sourceOfTruth": "index.html",
+  "count": 4,
+  "assets": [
+    {
+      "path": "Assets/lumio-desktop.html",
+      "type": "html",
+      "bytes": 618475
+    },
+    {
+      "path": "Assets/lumio-enhancements.css",
+      "type": "css",
+      "bytes": 42428
+    },
+    {
+      "path": "Assets/lumio-enhancements.js",
+      "type": "js",
+      "bytes": 3357
+    },
+    {
+      "path": "Assets/lumio-pc.css",
+      "type": "css",
+      "bytes": 15081
+    }
+  ]
+}
