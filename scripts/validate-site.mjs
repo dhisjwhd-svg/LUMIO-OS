@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-ribbon-hero',
+  'Niche.html?v=20261218-ribbon-local-1',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {

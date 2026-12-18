@@ -5,7 +5,7 @@
 Lumio brings a desktop-style interface, standalone app experiences, and a collection of connected tools together in one web project. It is built with HTML, CSS, JavaScript, and SVG, with GitHub Pages providing the public deployment.
 
 <p align="center">
-  <a href="https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-hero"><strong>Launch Lumio OS ↗</strong></a>
+  <a href="https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-local-1"><strong>Launch Lumio OS ↗</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/dhisjwhd-svg/LUMIO-OS/issues">Report an issue</a>
   &nbsp;·&nbsp;
@@ -38,7 +38,7 @@ Lumio runs in a modern web browser. It is not a replacement for Windows, macOS, 
 
 ## Explore Lumio
 
-**[Open the live experience](https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-9)**
+**[Open the live experience](https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-local-1)**
 
 The repository is the source for the deployed project. The live site may be ahead of, or briefly behind, a local copy while a deployment is running.
 
