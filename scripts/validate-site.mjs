@@ -20,20 +20,25 @@ const required = [
   'id="toolContent"', 'id="openActivity"', 'id="docArchiveTitle"',
   'class="grid nest-grid"', 'class="nest-image"',
   'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
-  'apps/Synthetiq-Player.html'
+  'apps/Synthetiq-Player.html',
+  'async function loadAppDocument(url)', 'frame.srcdoc=source',
+  "const latestAssetsRevision='c6cd75dd4a7f3a8fc95e1bf7fa0f573334722c5d'",
+  'raw.githubusercontent.com/dhisjwhd-svg/',
+  'Niche.html?v=niche-restored-1217',
+  'taps>=5', 'nicheGateForm'
 ];
 for (const token of required) {
-  if (!html.includes(token)) fail('Missing required home-screen element: ' + token);
+  if (!html.includes(token)) fail('Missing required Lumio feature: ' + token);
 }
 
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
 for (const id of ids) {
   if (seen.has(id)) fail('Duplicate HTML id: ' + id);
   seen.add(id);
 }
 
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
 for (let i = 0; i < scripts.length; i += 1) {
   try {
     new vm.Script(scripts[i][1], { filename: 'index.html:inline-script-' + (i + 1) });
@@ -42,37 +47,29 @@ for (let i = 0; i < scripts.length; i += 1) {
   }
 }
 
-const appCards = [...html.matchAll(/<(?:button|a)\b[^>]*class=["'][^"']*\bapp\b[^"']*["'][^>]*>/gi)];
+const appCards = [...html.matchAll(/<(?:button|a)\\b[^>]*class=["'][^"']*\\bapp\\b[^"']*["'][^>]*>/gi)];
 if (appCards.length < 6) fail('Expected at least six visible app cards; found ' + appCards.length);
 
-const nestSection = html.match(/<section class="nest-section"[\s\S]*?<\/section>/);
-if (!nestSection || !/<div class="grid nest-grid">[\s\S]*?<a class="app nest-app"/.test(nestSection[0])) {
+const nestSection = html.match(/<section class="nest-section"[\\s\\S]*?<\\/section>/);
+if (!nestSection || !/<div class="grid nest-grid">[\\s\\S]*?<a class="app nest-app"/.test(nestSection[0])) {
   fail('Nest must render as a normal app card inside its own responsive grid');
 }
-
-if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
+if (!/\\.nest-image\\s*\\{[^}]*object-fit:\\s*contain/i.test(html)) {
   fail('Nest artwork must use contain sizing so the full icon remains visible');
 }
 
-const expectedAppPages = [
-  'TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.html',
-  'Synthetiq-Player.html', 'Discord.html', 'Directory.html'
-];
+const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.html',
+  'Synthetiq-Player.html', 'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
-  if (!html.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/apps/' + page + '?v=pages-apps-1')) {
-    fail('App must launch as a hosted HTML page: ' + page);
+  const escaped = page.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
+  if (!new RegExp('data-module="https://cdn\\.jsdelivr\\.net/gh/dhisjwhd-svg/LUMIO-OS@[^"]+/apps/' + escaped + '"').test(html)) {
+    fail('App must launch from the current hosted HTML module: ' + page);
   }
 }
-if (!html.includes("const latestAssetsRevision='8590e75a9eda275493751fb199b9830cf2d1c1cc'")) {
-  fail('The pinned assets revision is required for custom app CDN fallback');
-}
-if (!html.includes("raw.githubusercontent.com/'+assetsOwner+'/'+assetsRepo+'/'+revision+'/")) {
-  fail('GitHub Raw fallback must remain available for custom app modules');
-}
 
-if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
+if (!/<meta name="viewport"/i.test(html) || !/<\\/html>\\s*$/i.test(html)) {
   fail('HTML document shell or responsive viewport metadata is missing');
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('Lumio validation passed: synchronized entrypoints, required UI, six app cards, unique IDs, valid inline JavaScript, and Nest layout.');
+console.log('Lumio validation passed: synchronized entrypoints, current app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
