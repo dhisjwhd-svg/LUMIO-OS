@@ -10,8 +10,8 @@
   fetch(latest,{cache:'no-store',mode:'cors'})
     .then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.text();})
     .then(source=>{
-      if(!/<html[\\s>]/i.test(source)&&!/<\\!doctype\\s+html/i.test(source))throw new Error('Invalid Lumio source');
-      const marker='<script>window.__LUMIO_LIVE_BOOTSTRAPPED__=true;<\\/script>';
+      if(!/<html[\s>]/i.test(source)&&!/<\!doctype\s+html/i.test(source))throw new Error('Invalid Lumio source');
+      const marker='<script>window.__LUMIO_LIVE_BOOTSTRAPPED__=true;<\/script>';
       source=source.replace(/<head([^>]*)>/i,match=>match+marker);
       document.open();document.write(source);document.close();
     })
@@ -598,7 +598,11 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
       const response=await fetch(requestUrl,{cache:'no-store',mode:'cors'});
       if(!response.ok)throw new Error('HTTP '+response.status);
       let source=await response.text();
-      if(!/<html[\s>]/i.test(source)&&!/<\!doctype\s+html/i.test(source))throw new Error('The CDN did not return an HTML document.');
+      source=source
+        .replace(/https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/(lumio-assets|LUMIO-OS)@[^/]+\//gi,'https://raw.githubusercontent.com/dhisjwhd-svg/$1/main/')
+        .replace(/https:\/\/raw\.githubusercontent\.com\/dhisjwhd-svg\/(lumio-assets|LUMIO-OS)\/[^/]+\//gi,'https://raw.githubusercontent.com/dhisjwhd-svg/$1/main/')
+        .replace(/https:\/\/raw\.githack\.com\/dhisjwhd-svg\/(lumio-assets|LUMIO-OS)\/[^/]+\//gi,'https://raw.githubusercontent.com/dhisjwhd-svg/$1/main/');
+      if(!/<html[\s>]/i.test(source)&&!/<\!doctype\s+html/i.test(source))throw new Error('Invalid Lumio source');
       const baseHref=requestUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
       const baseTag='<base href="'+baseHref+'">';
       if(/<base\b[^>]*>/i.test(source))source=source.replace(/<base\b[^>]*>/i,baseTag);
