@@ -449,6 +449,20 @@ h1 span{animation-duration:.95s}
   .category-card,.category-card:after,.category-icon,.category-icon svg,.category-arrow,.category-copy strong,.category-detail{animation:none!important;transition:none!important;opacity:1;transform:none;filter:none}
 }
 
+
+/* Final cleanup: no filler labels, no empty number column, compact controls. */
+.category-card{grid-template-columns:58px minmax(0,1fr) 22px!important;gap:15px!important}
+.category-grid{margin-top:24px!important}
+.quick-access{gap:0!important;padding:7px!important}
+.quick-access-label,.quick-access-state{display:none!important}
+.quick-access-switch{width:42px!important;height:26px!important;padding:0!important;justify-content:flex-start!important}
+.quick-access-knob{width:20px!important;height:20px!important;left:2px!important;top:2px!important}
+.quick-access-switch.is-on .quick-access-knob{transform:translateX(16px)!important}
+@media(max-width:700px){
+ .category-card,.category-wide{grid-template-columns:48px minmax(0,1fr) 22px!important;gap:12px!important}
+ .category-grid{margin-top:18px!important}
+}
+
 </style>
 </head>
 <body>
@@ -462,18 +476,18 @@ h1 span{animation-duration:.95s}
 <div class="bars" role="presentation">
 <i style="--h:43%;--w:1.65;--d:.06s"></i><i style="--h:74%;--w:1.2;--d:.11s"></i><i style="--h:56%;--w:2.4;--d:.16s"></i><i style="--h:96%;--w:1.35;--d:.21s"></i><i style="--h:66%;--w:1.95;--d:.26s"></i><i style="--h:100%;--w:2.65;--d:.31s"></i><i style="--h:39%;--w:1.15;--d:.36s"></i><i style="--h:83%;--w:2.2;--d:.41s"></i><i style="--h:52%;--w:1.45;--d:.46s"></i><i style="--h:91%;--w:2.5;--d:.51s"></i><i style="--h:47%;--w:1.55;--d:.56s"></i><i style="--h:70%;--w:2.1;--d:.61s"></i>
 </div><div class="track bottom"><span class="line-sweep"></span></div></div>
-<button class="gate-button" id="gateButton" type="button"><span class="dot" aria-hidden="true"></span><span id="gateLabel">Gatekept</span><svg class="gate-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="gate-button" id="gateButton" type="button"><span class="dot" aria-hidden="true"></span><span id="gateLabel">Enter</span><svg class="gate-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <p class="status" id="gateStatus" role="status" aria-live="polite"></p>
 <div class="quick-access" id="quickAccess" aria-label="Niche quick access setting">
-  <span class="quick-access-label">QUICK ACCESS</span>
+  
   <button class="quick-access-switch" id="quickAccessSwitch" type="button" aria-pressed="false" aria-label="Remember this device">
-    <span class="quick-access-state" id="quickAccessState">OFF</span><span class="quick-access-knob" aria-hidden="true"></span>
+    <span class="quick-access-knob" aria-hidden="true"></span>
   </button>
 </div>
 </section>
 <section class="directory" id="nicheDirectory" aria-label="Niche categories">
 <div class="dir-top"><span></span><button class="back" id="backToNiche" type="button">← Back</button></div>
-<div id="categoryLanding"><h2>Niches</h2><div class="dir-rule"></div>
+<div id="categoryLanding">
 <div class="category-grid">
 <button class="category-card" data-category="apps"><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="26" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="27" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M29 33.5h9M33.5 29v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Apps</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <button class="category-card" data-category="devices"><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="5.5" y="9" width="24" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 32h30l-2.5 4h-25L2.5 32Z" stroke="currentColor" stroke-width="1.7"/><rect x="34" y="13" width="9" height="22" rx="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="category-copy"><strong>Devices</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -547,11 +561,11 @@ h1 span{animation-duration:.95s}
  const landing=document.getElementById('categoryLanding'),detail=document.getElementById('categoryDetail');
  const backCategories=document.getElementById('backToCategories');
  const title=document.getElementById('detailTitle');
- const quickSwitch=document.getElementById('quickAccessSwitch'),quickState=document.getElementById('quickAccessState');
+ const quickSwitch=document.getElementById('quickAccessSwitch');
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const collections={apps:'Apps',devices:'Devices',anime:'Anime',movies:'Movies & Shows',books:'Manga & Books',music:'Music & Artists'};
  let switching=false;
- const syncQuickAccess=()=>{let enabled=false;try{enabled=localStorage.getItem('lumio-niche-remember')==='true'}catch(e){}if(quickSwitch){quickSwitch.classList.toggle('is-on',enabled);quickSwitch.setAttribute('aria-pressed',String(enabled));}if(quickState)quickState.textContent=enabled?'ON':'OFF';};
+ const syncQuickAccess=()=>{let enabled=false;try{enabled=localStorage.getItem('lumio-niche-remember')==='true'}catch(e){}if(quickSwitch){quickSwitch.classList.toggle('is-on',enabled);quickSwitch.setAttribute('aria-pressed',String(enabled));}};
  quickSwitch?.addEventListener('click',()=>{let enabled=false;try{enabled=localStorage.getItem('lumio-niche-remember')==='true';localStorage.setItem('lumio-niche-remember',enabled?'false':'true')}catch(e){}syncQuickAccess();});syncQuickAccess();
  const showCategories=()=>{if(detail)detail.hidden=true;if(landing)landing.hidden=false;const shelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage');if(shelf)shelf.hidden=false;if(synPage)synPage.hidden=true;};
  const openCategory=key=>{const item=collections[key];if(!item)return;document.querySelectorAll('.category-panel').forEach(p=>p.hidden=p.dataset.panel!==key);title.textContent=item;landing.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
@@ -563,8 +577,8 @@ h1 span{animation-duration:.95s}
  document.getElementById('backToApps')?.addEventListener('click',exitSynthetiq);
  document.getElementById('copySynthetiqRepo')?.addEventListener('click',async()=>{const value='https://github.com/kas021/Synthetiq-Modules',copyButton=document.getElementById('copySynthetiqRepo');try{await navigator.clipboard.writeText(value);copyButton.textContent='COPIED';}catch(e){copyButton.textContent='SELECT URL';}setTimeout(()=>{copyButton.textContent='COPY';},1800);});
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
- const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening index…';if(status){status.textContent='Opening index…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
- const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Gatekept';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
+ const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening…';if(status){status.textContent='Opening…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
+ const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Enter';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
  button?.addEventListener('click',openDirectory);back?.addEventListener('click',returnToHero);
 })();
 </script>
