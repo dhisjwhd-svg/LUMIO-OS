@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-image-fix-3')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-image-fix-4')) fail('README live URL must use the current Lumio release cache version');
 
 const viewerMarkupIndex = html.indexOf('<section class="viewer"');
 const mainCloseIndex = html.indexOf('</main>');
@@ -69,7 +69,7 @@ if (!frameCss.includes('height:0') || !frameCss.includes('min-width:0') || !fram
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 const ribbonPoster = 'assets/images/ribbon-hero.jpg';
 if (!fs.existsSync(ribbonPoster) || fs.statSync(ribbonPoster).size < 10000) fail('Ribbon Hero poster asset is missing or incomplete');
-if (!niche.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/assets/images/ribbon-hero.jpg') || !niche.includes('fetchpriority="high"') || !niche.includes('data-fallback')) fail('Ribbon Hero poster must use the hosted image, eager loading, and a fallback source');
+if (!niche.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/assets/images/ribbon-hero.jpg') || !niche.includes('fetchpriority="high"') || !niche.includes('dataset.fallback')) fail('Ribbon Hero poster must use the hosted image, eager loading, and a fallback source');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
 if (!niche.includes('id="quickAccessSwitch"')) fail('Niche quick-access toggle is missing');
 const heroStart = niche.indexOf('<section class="hero">');
