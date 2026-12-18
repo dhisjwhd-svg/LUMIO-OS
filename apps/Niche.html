@@ -114,11 +114,103 @@ body.opening .hero{animation:cleanExit .48s cubic-bezier(.22,.75,.25,1) forwards
 @media(max-width:600px){.quick-access{right:12px;bottom:12px;gap:9px;padding:8px 9px 8px 12px}.quick-access-label{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.quick-access-switch,.quick-access-knob{transition:none}}
 
+
+/* Niche visual identity refresh — editorial glass, SVG geometry and responsive rhythm. */
+:root{--ink:#10100f;--muted:#777770;--hair:#e5e5df;--paper:#fff;--ease:cubic-bezier(.16,1,.3,1)}
+body{background:radial-gradient(ellipse at 50% 46%,#f7f7f4 0%,#fff 58%);isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(#a9a9a1 .65px,transparent .65px);background-size:18px 18px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+main{min-height:calc(100svh - clamp(40px,10vw,128px));width:min(1160px,100%)}
+main:before,main:after{width:clamp(74px,12vw,148px);height:clamp(74px,12vw,148px);border-color:#d1d1ca;opacity:.8}
+.hero{isolation:isolate}
+.niche-orbit{position:absolute;z-index:-1;left:50%;top:48%;width:min(1040px,120vw);height:auto;transform:translate(-50%,-50%);pointer-events:none;opacity:.7;overflow:visible}
+.eyebrow{color:#77776f;letter-spacing:.24em}
+h1{font-size:clamp(76px,16vw,188px);letter-spacing:-.115em;text-shadow:0 8px 34px #00000008}
+h1 span{animation-duration:.95s}
+.subline{letter-spacing:.2em;color:#85857e}
+.visual{position:relative;padding:14px 0 10px}
+.bars{position:relative;isolation:isolate}
+.bars:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent,#f4f4f1 48%,transparent);opacity:.55}
+.visual-meta{font-size:8px;color:#85857d}
+.gate-button{position:relative;overflow:hidden;min-width:218px;min-height:56px;border-radius:16px;padding:0 24px;background:#111;color:white;border-color:#111;letter-spacing:.18em;box-shadow:0 16px 38px #00000016, inset 0 1px #ffffff1c}
+.gate-button:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent 28%,#ffffff22 48%,transparent 68%);transition:transform .7s var(--ease)}
+.gate-button:hover:before{transform:translateX(120%)}
+.gate-button:hover{background:#20201e;transform:translateY(-3px);box-shadow:0 22px 44px #00000020}
+.gate-button .dot{width:7px;height:7px}
+.status{letter-spacing:.2em}
+.footer{font-size:8px;letter-spacing:.16em;color:#a0a099}
+.directory{width:min(1040px,100%);padding:clamp(4px,1vw,12px) 0 80px}
+.dir-top{padding-bottom:15px;border-bottom:1px solid var(--hair);color:#77776f}
+.back{display:inline-flex;align-items:center;gap:9px;border:1px solid #e2e2dc;border-radius:999px;padding:11px 15px;background:#ffffffb8;transition:all .2s var(--ease)}
+.back:hover{border-color:#111;transform:translateX(-2px)}
+.directory>.eyebrow{margin-top:40px;margin-bottom:22px}
+.directory h2{max-width:780px;font-size:clamp(48px,9vw,104px);letter-spacing:-.09em;line-height:.9}
+.dir-rule{height:3px;width:min(420px,60vw);margin:30px 0;background:linear-gradient(90deg,#111 0%,#777 70%,transparent)}
+.dir-intro{font-size:11px;line-height:2;color:#6f6f68;max-width:580px}
+.dir-section-title{margin:clamp(42px,7vw,76px) 0 18px;padding-bottom:13px;border-bottom:1px solid var(--hair)}
+.dir-section-title h3{font-size:clamp(24px,4vw,34px);letter-spacing:-.065em}
+.dir-section-title span{font-size:8px;letter-spacing:.17em}
+.dir-grid{gap:16px}
+.dir-card{position:relative;overflow:hidden;min-height:220px;border:1px solid #e7e7e1;border-radius:20px;padding:clamp(22px,3.5vw,34px);background:linear-gradient(145deg,#fff 0%,#fcfcfa 100%);box-shadow:0 8px 30px #00000004;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.dir-card:after{content:"";position:absolute;right:-45px;top:-65px;width:170px;height:170px;border:1px solid #1111110a;border-radius:50%;box-shadow:0 0 0 18px #11111103,0 0 0 38px #11111102;pointer-events:none;transition:transform .55s var(--ease)}
+.dir-card:hover{transform:translateY(-5px);border-color:#c9c9c1;box-shadow:0 24px 55px #0000000b}
+.dir-card:hover:after{transform:scale(1.14) rotate(12deg)}
+.dir-card.wide{min-height:unset;background:linear-gradient(125deg,#fafaf8 0%,#fff 72%)}
+.dir-tag{display:inline-flex;align-items:center;gap:9px;color:#85857d;font-size:8px;letter-spacing:.17em}
+.dir-icon{position:absolute;right:28px;top:25px;display:grid;place-items:center;width:48px;height:48px;border:1px solid #e8e8e2;border-radius:15px;background:#fff;color:#161615;box-shadow:0 8px 18px #00000006;transition:transform .35s var(--ease),background .25s,color .25s}
+.dir-icon svg{width:25px;height:25px}
+.dir-card:hover .dir-icon{transform:translateY(-3px) rotate(-4deg);background:#111;color:#fff}
+.dir-card h4{position:relative;z-index:1;margin:28px 0 10px;font-size:clamp(23px,3vw,31px);letter-spacing:-.07em}
+.dir-card p{position:relative;z-index:1;max-width:610px;line-height:2;color:#77776f}
+.dir-actions{position:relative;z-index:2;gap:10px;margin-top:24px}
+.dir-link{min-height:43px;padding:0 17px;border-radius:11px;font-size:9px;letter-spacing:.02em;box-shadow:0 5px 15px #00000008;transition:transform .22s var(--ease),background .22s,border-color .22s,color .22s}
+.dir-link:hover{transform:translateY(-3px);box-shadow:0 9px 22px #0000000d}
+.repo-line{position:relative;z-index:2;margin-top:22px;padding:12px 13px 12px 16px;border:1px solid #e5e5df;border-radius:13px;background:#f7f7f4}
+.repo-line code{color:#333;font-size:10px}
+.copy-repo{border-radius:9px;min-height:37px;padding:0 15px;transition:background .2s,transform .2s}
+.copy-repo:hover{background:#333;transform:translateY(-1px)}
+.dir-steps{margin-top:22px;padding:18px 18px 18px 16px;border:1px solid #e9e9e3;border-radius:14px;background:#ffffffb8}
+.dir-steps li{align-items:baseline;padding:3px 0;color:#686860}
+.dir-steps li:before{font-weight:500;letter-spacing:.1em}
+.dir-footer{padding-top:20px;border-color:#e3e3dd;font-size:8px;letter-spacing:.16em}
+.quick-access{border-color:#e2e2dc;background:#ffffffed;box-shadow:0 12px 35px #0000000c}
+.quick-access-switch{outline-offset:4px}
+.quick-access-label{font-size:8px;letter-spacing:.17em}
+@media(max-width:700px){
+ body{padding:22px 18px 74px}
+ main{min-height:calc(100svh - 96px)}
+ .niche-orbit{width:145vw;top:47%}
+ .directory{padding-bottom:94px}
+ .dir-top{margin-bottom:28px}
+ .directory>.eyebrow{margin-top:30px}
+ .dir-card{min-height:unset;padding:24px 21px;border-radius:17px}
+ .dir-icon{right:20px;top:20px;width:42px;height:42px}
+ .dir-card h4{margin-top:26px}
+ .dir-card p{font-size:10px}
+ .dir-actions{align-items:stretch}
+ .dir-link{flex:1 1 auto}
+ .repo-line{align-items:stretch;flex-direction:column}
+ .copy-repo{align-self:flex-start}
+ .dir-steps{padding:14px}
+ .dir-footer{padding-bottom:8px}
+ .footer{bottom:3px}
+}
+@media(max-width:390px){
+ h1{font-size:clamp(66px,17vw,88px)}
+ .eyebrow{font-size:8px;letter-spacing:.16em}
+ .visual-meta{font-size:6px}
+ .dir-actions{flex-direction:column}
+ .dir-link{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .niche-orbit,.dir-card:after,.dir-icon,.gate-button:before{transition:none!important}
+ .dir-card:hover,.dir-link:hover,.gate-button:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
 <main aria-label="Lumio niches">
-<section class="hero">
+<section class="hero"><svg class="niche-orbit" viewBox="0 0 900 420" fill="none" aria-hidden="true"><defs><linearGradient id="orbitStroke" x1="0" y1="0" x2="900" y2="420"><stop stop-color="#111" stop-opacity=".28"/><stop offset="1" stop-color="#888" stop-opacity=".05"/></linearGradient><radialGradient id="orbitGlow"><stop stop-color="#d9d9d3" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="450" cy="210" rx="410" ry="150" stroke="url(#orbitStroke)" stroke-dasharray="2 8"/><ellipse cx="450" cy="210" rx="330" ry="116" stroke="#111" stroke-opacity=".08"/><ellipse cx="450" cy="210" rx="240" ry="82" stroke="#111" stroke-opacity=".06"/><circle cx="450" cy="210" r="175" fill="url(#orbitGlow)"/><path d="M42 210h816M450 24v372" stroke="#111" stroke-opacity=".055" stroke-dasharray="2 10"/><circle cx="122" cy="155" r="3" fill="#111"/><circle cx="779" cy="270" r="4" fill="#777"/><circle cx="692" cy="94" r="2" fill="#111"/></svg>
 <p class="eyebrow">The Forged Flowers · Private Index</p>
 <h1 aria-label="Niches"><span style="--i:0">N</span><span style="--i:1">i</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">e</span><span style="--i:5">s</span></h1>
 <p class="subline">A quieter corner of Lumio</p>
@@ -137,10 +229,10 @@ body.opening .hero{animation:cleanExit .48s cubic-bezier(.22,.75,.25,1) forwards
   <p class="dir-intro">A curated media corner. Official player information, app listings, and module resources are collected here.</p>
   <div class="dir-section-title"><h3>Synthetiq Player</h3><span>Media player · Official links</span></div>
   <div class="dir-grid">
-    <article class="dir-card wide"><span class="dir-tag">01 / Official product</span><h4>Synthetiq Player</h4><p>Explore the player and its features on the official Synthetiq website. The player is designed for personal media libraries and supported sources.</p><div class="dir-actions"><a class="dir-link" href="https://synthetiq.uk/products#player" target="_blank" rel="noopener noreferrer">Official Synthetiq page ↗</a><a class="dir-link secondary" href="https://www.synthetiq.uk/invite/player" target="_blank" rel="noopener noreferrer">Player page ↗</a></div></article>
-    <article class="dir-card"><span class="dir-tag">02 / iPhone &amp; iPad</span><h4>App Store</h4><p>Open the official iOS listing for Synthetiq Player.</p><div class="dir-actions"><a class="dir-link secondary" href="https://apps.apple.com/us/app/synthetiq-player/id6757483803" target="_blank" rel="noopener noreferrer">View on App Store ↗</a></div></article>
-    <article class="dir-card"><span class="dir-tag">03 / Android</span><h4>Google Play</h4><p>Open the official Android listing for Synthetiq Player.</p><div class="dir-actions"><a class="dir-link secondary" href="https://play.google.com/store/apps/details?id=k.Synthetiq.Player" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></div></article>
-    <article class="dir-card wide"><span class="dir-tag">04 / Modules repository</span><h4>Add the Synthetiq modules</h4><p>Use this repository URL in the player's manual server setup. Only add sources and media that you own or are authorised to access.</p>
+    <article class="dir-card wide"><span class="dir-tag">01 / Official product</span><span class="dir-icon" data-icon="product"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11h8M12 16h8M12 21h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m21 20 2 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>Synthetiq Player</h4><p>Explore the player and its features on the official Synthetiq website. The player is designed for personal media libraries and supported sources.</p><div class="dir-actions"><a class="dir-link" href="https://synthetiq.uk/products#player" target="_blank" rel="noopener noreferrer">Official Synthetiq page ↗</a><a class="dir-link secondary" href="https://www.synthetiq.uk/invite/player" target="_blank" rel="noopener noreferrer">Player page ↗</a></div></article>
+    <article class="dir-card"><span class="dir-tag">02 / iPhone &amp; iPad</span><span class="dir-icon" data-icon="apple"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="4.5" width="23" height="23" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 9v14m-5-9 5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>App Store</h4><p>Open the official iOS listing for Synthetiq Player.</p><div class="dir-actions"><a class="dir-link secondary" href="https://apps.apple.com/us/app/synthetiq-player/id6757483803" target="_blank" rel="noopener noreferrer">View on App Store ↗</a></div></article>
+    <article class="dir-card"><span class="dir-tag">03 / Android</span><span class="dir-icon" data-icon="android"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4.5" y="4.5" width="23" height="23" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 19h12M12 15l-2-3m10 3 2-3M13 12h6a3 3 0 0 1 3 3v7H10v-7a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><h4>Google Play</h4><p>Open the official Android listing for Synthetiq Player.</p><div class="dir-actions"><a class="dir-link secondary" href="https://play.google.com/store/apps/details?id=k.Synthetiq.Player" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></div></article>
+    <article class="dir-card wide"><span class="dir-tag">04 / Modules repository</span><span class="dir-icon" data-icon="repo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12 12-4 4 4 4m8-8 4 4-4 4m-2-10-4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4>Add the Synthetiq modules</h4><p>Use this repository URL in the player's manual server setup. Only add sources and media that you own or are authorised to access.</p>
       <div class="repo-line"><code id="nicheRepoUrl">https://github.com/kas021/Synthetiq-Modules</code><button class="copy-repo" id="copyNicheRepo" type="button">Copy URL</button></div>
       <div class="dir-actions"><a class="dir-link secondary" href="https://github.com/kas021/Synthetiq-Modules" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a></div>
       <ol class="dir-steps"><li>Open Synthetiq Player.</li><li>Go to Settings → Media &amp; Sources.</li><li>Open Advanced → Add Server Manually.</li><li>Paste the repository URL above, then choose Save Server.</li><li>Select Install, then check for module updates when available.</li></ol>
