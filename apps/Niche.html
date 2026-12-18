@@ -502,6 +502,15 @@ h1{font-size:clamp(58px,10vw,132px);letter-spacing:-.095em;line-height:.9}
 .gate-button{margin-top:clamp(24px,3.2vw,34px)}
 @media(max-height:760px){body{padding:18px}main{min-height:calc(100svh - 36px)}h1{font-size:clamp(56px,9vw,116px)}.visual{margin-top:22px}.bars{height:82px}.gate-button{margin-top:22px}}
 @media(max-width:600px){h1{font-size:clamp(58px,16vw,92px)}.visual{width:96%;margin-top:28px}.bars{height:clamp(78px,19vw,104px)}}
+
+/* Screenshot fix: anchor the Niche gate near the top instead of vertically centering it. */
+html,body{min-height:100%;height:auto}
+body{display:block;min-height:100svh;padding:clamp(18px,3vw,44px) clamp(18px,5vw,64px);overflow-x:hidden;overflow-y:auto}
+main{width:min(1160px,100%);min-height:calc(100svh - clamp(36px,6vw,88px));height:auto;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0}
+.hero{flex:0 0 auto;width:100%;margin-top:clamp(76px,13vh,132px)}
+.directory{flex:0 0 auto;margin-top:28px}
+@media(max-height:700px){.hero{margin-top:clamp(32px,7vh,64px)}.visual{margin-top:20px}.gate-button{margin-top:20px}}
+@media(max-width:600px){body{padding:16px 16px 34px}.hero{margin-top:clamp(48px,10vh,92px)}main{min-height:calc(100svh - 50px)}}
 </style>
 </head>
 <body>
