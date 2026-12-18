@@ -20,7 +20,7 @@ const required = [
   'id="toolContent"', 'id="openActivity"', 'id="docArchiveTitle"',
   'class="grid nest-grid"', 'class="nest-image"',
   'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
-  'assets/apps/Synthetiq-Player.html'
+  'apps/Synthetiq-Player.html'
 ];
 for (const token of required) {
   if (!html.includes(token)) fail('Missing required home-screen element: ' + token);
@@ -54,18 +54,20 @@ if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
   fail('Nest artwork must use contain sizing so the full icon remains visible');
 }
 
-if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@[a-f0-9]{40}\/assets\/apps\/Synthetiq-Player\.html"/.test(html)) {
-  fail('Synthetiq Player must use a pinned, immutable jsDelivr guide URL');
+const expectedAppPages = [
+  'TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.html',
+  'Synthetiq-Player.html', 'Discord.html', 'Directory.html'
+];
+for (const page of expectedAppPages) {
+  if (!html.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/apps/' + page + '?v=pages-apps-1')) {
+    fail('App must launch as a hosted HTML page: ' + page);
+  }
 }
-
 if (!html.includes("const latestAssetsRevision='8590e75a9eda275493751fb199b9830cf2d1c1cc'")) {
-  fail('Lumio app modules must use the current pinned assets revision');
-}
-if (!/data-module="https:\/\/cdn\.jsdelivr\.net\/gh\/dhisjwhd-svg\/lumio-assets@[a-f0-9]{40}\/assets\/apps\//.test(html)) {
-  fail('App modules must be delivered from version-pinned jsDelivr URLs');
+  fail('The pinned assets revision is required for custom app CDN fallback');
 }
 if (!html.includes("raw.githubusercontent.com/'+assetsOwner+'/'+assetsRepo+'/'+revision+'/")) {
-  fail('GitHub Raw fallback must remain available for Lumio app modules');
+  fail('GitHub Raw fallback must remain available for custom app modules');
 }
 
 if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
