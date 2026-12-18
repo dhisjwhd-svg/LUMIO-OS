@@ -5,6 +5,24 @@ const entrypoints = ['index.html', 'main.html', 'Assets/lumio-desktop.html'];
 const contents = entrypoints.map((file) => fs.readFileSync(file, 'utf8'));
 const [html] = contents;
 
+for (const generated of ['generated/app-manifest.json', 'generated/asset-manifest.json']) {
+  if (!fs.existsSync(generated)) fail('Missing generated registry: ' + generated + ' (run scripts/build-lumio.mjs first)');
+}
+if (fs.existsSync('generated/app-manifest.json')) {
+  const registry = JSON.parse(fs.readFileSync('generated/app-manifest.json', 'utf8'));
+  if (!Array.isArray(registry.apps)) fail('Generated app manifest has no apps array');
+  for (const app of registry.apps) {
+    if (!app.path || !fs.existsSync(app.path)) fail('App manifest points to missing module: ' + app.path);
+  }
+}
+if (fs.existsSync('generated/asset-manifest.json')) {
+  const registry = JSON.parse(fs.readFileSync('generated/asset-manifest.json', 'utf8'));
+  if (!Array.isArray(registry.assets)) fail('Generated asset manifest has no assets array');
+  for (const asset of registry.assets) {
+    if (!asset.path || !fs.existsSync(asset.path)) fail('Asset manifest points to missing file: ' + asset.path);
+  }
+}
+
 function fail(message) {
   console.error('Lumio validation failed:', message);
   process.exitCode = 1;
@@ -92,4 +110,4 @@ if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('Lumio validation passed: synchronized entrypoints, live auto-update bootstrap, latest app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
+console.log('Lumio validation passed: synchronized entrypoints, generated app and asset registries, live auto-update bootstrap, latest app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
