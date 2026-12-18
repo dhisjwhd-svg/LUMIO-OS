@@ -882,6 +882,35 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero h1 span{animation:none!important}}
 
+
+
+/* WHITE NICHES HOME + FULL APP DETAIL SCREENS */
+html:has(.hero:not(.hidden)),body:has(.hero:not(.hidden)){background:#fff!important;color:#171615!important}
+body:has(.hero:not(.hidden)):before{opacity:.15!important;background-image:radial-gradient(#aaa69f .65px,transparent .65px)!important;background-size:22px 22px!important}
+body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after{border-color:#e4e2de!important}
+.hero{background:#fff!important;color:#171615!important}
+.hero:before,.hero:after{border-color:#e6dfe1!important;box-shadow:0 0 0 18px #17161503,0 0 0 38px #17161502!important}
+.hero .gate-button{background:#fff!important;color:#171615!important;border:1px solid #dedbd6!important;box-shadow:0 8px 24px #1716150a!important}
+.hero .gate-button:hover{background:#f8f7f5!important;color:#171615!important;border-color:#cfc9c4!important;box-shadow:0 14px 30px #1716150e!important}
+.hero .gate-button .dot{background:#bd879c!important;box-shadow:0 0 0 4px #bd879c1c!important}
+.hero .gate-button:disabled{background:#f7f6f4!important;color:#777!important}
+/* App information is a distinct in-file screen, not an expanding card. */
+.category-panel[data-panel="apps"]{min-height:55vh}
+.synthetiq-page{min-height:58vh;padding:2px 0 56px;background:#fff;transform-origin:50% 8%;will-change:opacity,transform,filter}
+.synthetiq-page[hidden]{display:none!important}
+.synthetiq-page .synthetiq-top{margin-bottom:clamp(22px,4vw,38px)}
+.synthetiq-page .synthetiq-hero{background:linear-gradient(120deg,#fff 0%,#faf9f7 100%);border-color:#e8e5e0}
+.synthetiq-page .app-guide-section{background:#fff}
+.synthetiq-page.page-enter{animation:synPageEnter .58s cubic-bezier(.16,1,.3,1) both}
+.synthetiq-page.page-leave{animation:synPageLeave .25s cubic-bezier(.4,0,.7,.2) both;pointer-events:none}
+.app-shelf.page-leave{animation:synShelfLeave .24s ease both;pointer-events:none}
+.app-shelf.page-enter{animation:synShelfEnter .42s cubic-bezier(.16,1,.3,1) both}
+@keyframes synPageEnter{0%{opacity:0;transform:translateY(24px) scale(.99);filter:blur(6px)}68%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes synPageLeave{to{opacity:0;transform:translateY(-9px) scale(.995);filter:blur(3px)}}
+@keyframes synShelfLeave{to{opacity:0;transform:translateX(-14px);filter:blur(2px)}}
+@keyframes synShelfEnter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:700px){.synthetiq-page{padding-bottom:38px}.synthetiq-page .synthetiq-hero{grid-template-columns:76px minmax(0,1fr);gap:16px}.synthetiq-page .synthetiq-icon{width:72px;height:72px}.synthetiq-page .app-link-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.synthetiq-page.page-enter,.synthetiq-page.page-leave,.app-shelf.page-enter,.app-shelf.page-leave{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1121,12 +1150,29 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  const openCategory=key=>{const item=collections[key];if(!item)return;document.querySelectorAll('.category-panel').forEach(p=>p.hidden=p.dataset.panel!==key);title.textContent=item;landing.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
  document.querySelectorAll('[data-category]').forEach(card=>card.addEventListener('click',()=>openCategory(card.dataset.category)));
  const appShelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage');
- const enterAppPage=page=>{if(!appShelf||!page||!page.hidden)return;appShelf.classList.remove('page-enter','page-leave');page.classList.remove('page-enter','page-leave');if(reduce){appShelf.hidden=true;page.hidden=false;}else{appShelf.classList.add('page-leave');setTimeout(()=>{appShelf.hidden=true;appShelf.classList.remove('page-leave');page.hidden=false;page.classList.add('page-enter');},220);}window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
- const exitAppPage=page=>{if(!appShelf||!page||page.hidden)return;appShelf.classList.remove('page-enter','page-leave');page.classList.remove('page-enter','page-leave');if(reduce){page.hidden=true;appShelf.hidden=false;}else{page.classList.add('page-leave');setTimeout(()=>{page.hidden=true;page.classList.remove('page-leave');appShelf.hidden=false;appShelf.classList.add('page-enter');},230);}window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
+ let appPageTimer=0;
+ const resetAppPageMotion=()=>{[appShelf,synPage,shionamiPage].forEach(el=>el?.classList.remove('page-enter','page-leave'));};
+ const enterAppPage=page=>{
+  if(!appShelf||!page||!page.hidden)return;
+  window.clearTimeout(appPageTimer);resetAppPageMotion();
+  const reveal=()=>{appShelf.hidden=true;page.hidden=false;page.classList.add('page-enter');page.setAttribute('aria-hidden','false');appShelf.setAttribute('aria-hidden','true');};
+  if(reduce){reveal();}else{appShelf.classList.add('page-leave');appPageTimer=window.setTimeout(()=>{appShelf.classList.remove('page-leave');reveal();},220);}
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  window.setTimeout(()=>page.querySelector('.detail-back')?.focus({preventScroll:true}),reduce?0:260);
+ };
+ const exitAppPage=page=>{
+  if(!appShelf||!page||page.hidden)return;
+  window.clearTimeout(appPageTimer);resetAppPageMotion();
+  const reveal=()=>{page.hidden=true;page.setAttribute('aria-hidden','true');appShelf.hidden=false;appShelf.setAttribute('aria-hidden','false');appShelf.classList.add('page-enter');};
+  if(reduce){reveal();}else{page.classList.add('page-leave');appPageTimer=window.setTimeout(()=>{page.classList.remove('page-leave');reveal();},250);}
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  window.setTimeout(()=>document.getElementById('openSynthetiq')?.focus({preventScroll:true}),reduce?0:280);
+ };
  document.getElementById('openSynthetiq')?.addEventListener('click',()=>enterAppPage(synPage));
  document.getElementById('backToApps')?.addEventListener('click',()=>exitAppPage(synPage));
  document.getElementById('openShionami')?.addEventListener('click',()=>enterAppPage(shionamiPage));
  document.getElementById('backFromShionami')?.addEventListener('click',()=>exitAppPage(shionamiPage));
+ [synPage,shionamiPage].forEach(page=>{if(page){page.hidden=true;page.setAttribute('aria-hidden','true');}});
  document.getElementById('copySynthetiqRepo')?.addEventListener('click',async()=>{const value='https://github.com/kas021/Synthetiq-Modules',copyButton=document.getElementById('copySynthetiqRepo');try{await navigator.clipboard.writeText(value);copyButton.textContent='COPIED';}catch(e){copyButton.textContent='SELECT URL';}setTimeout(()=>{copyButton.textContent='COPY';},1800);});
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
  const replayDirectoryEntrance=()=>{directory.classList.remove('is-entering','is-leaving');void directory.offsetWidth;directory.classList.add('is-entering');setTimeout(()=>directory.classList.remove('is-entering'),1500);};
