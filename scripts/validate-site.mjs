@@ -22,9 +22,9 @@ const required = [
   'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
   'apps/Synthetiq-Player.html',
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
-  "const latestAssetsRevision='c6cd75dd4a7f3a8fc95e1bf7fa0f573334722c5d'",
+  "const latestAssetsRevision='922d6e6a6ea7edd295f708a2ce2bb426b761f7ae'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
-  'Niche.html?v=niche-refined-1218',
+  'Niche.html?v=niche-editorial-1218',
   'taps>=5', 'nicheGateForm'
 ];
 for (const token of required) {
@@ -34,9 +34,9 @@ for (const token of required) {
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
-if (!/font-weight:800/.test(niche) || !/\.track:after/.test(niche)) fail('Niche bold title or animated lines are missing');
-if ((niche.match(/<i style=/g) || []).length !== 14) fail('Niche page must contain 14 varied geometric blocks');
-for (const token of ['Gatekept', 'id="nicheDirectory"', 'blockRise', 'heroExit', 'directoryEnter', 'trackPulse']) {
+if (!/font-weight:800/.test(niche) || !/\.line-sweep/.test(niche) || !/editorialDraw/.test(niche)) fail('Niche bold title or drawn animated lines are missing');
+if ((niche.match(/<i style=/g) || []).length !== 12) fail('Niche page must contain 12 varied geometric blocks');
+for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
 
