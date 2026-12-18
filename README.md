@@ -5,7 +5,7 @@
 Lumio brings a desktop-style interface, standalone app experiences, and a collection of connected tools together in one web project. It is built with HTML, CSS, JavaScript, and SVG, with GitHub Pages providing the public deployment.
 
 <p align="center">
-  <a href="https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-image-fix-4"><strong>Launch Lumio OS ↗</strong></a>
+  <a href="https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-clean-home-1"><strong>Launch Lumio OS ↗</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/dhisjwhd-svg/LUMIO-OS/issues">Report an issue</a>
   &nbsp;·&nbsp;
@@ -30,7 +30,6 @@ The project combines:
 
 - A central desktop and launcher experience.
 - A set of individual app pages that can be opened from the Lumio interface.
-- Niche, a dedicated discovery experience with separate category views.
 - Shared interface enhancements and responsive styling.
 - A small build system that keeps the published entrypoints and project registries synchronized.
 
@@ -38,7 +37,7 @@ Lumio runs in a modern web browser. It is not a replacement for Windows, macOS, 
 
 ## Explore Lumio
 
-**[Open the live experience](https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-ribbon-image-fix-4)**
+**[Open the live experience](https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-clean-home-1)**
 
 The repository is the source for the deployed project. The live site may be ahead of, or briefly behind, a local copy while a deployment is running.
 
@@ -48,7 +47,6 @@ The `apps/` directory contains the standalone HTML experiences used by Lumio. Ea
 
 | App | What it contains | Source |
 | --- | --- | --- |
-| **Niche** | A discovery hub with six distinct sections: Apps, Devices, Anime, Movies & Shows, Manga & Books, and Music & Artists. | [Niche.html](apps/Niche.html) |
 | **Netflix** | A streaming-library-style interface with title browsing and module-import functionality. | [Netflix.html](apps/Netflix.html) |
 | **Spotify** | A music-library-style experience. | [Spotify.html](apps/Spotify.html) |
 | **Steam** | A game-library-style interface with featured content. | [Steam.html](apps/Steam.html) |
@@ -78,7 +76,6 @@ LUMIO-OS/
 │   ├── Directory.html
 │   ├── Discord.html
 │   ├── Netflix.html
-│   ├── Niche.html
 │   ├── Spotify.html
 │   ├── Steam.html
 │   └── TFF.html
@@ -106,7 +103,7 @@ LUMIO-OS/
 | Location | Responsibility |
 | --- | --- |
 | `index.html` | Canonical source for the main Lumio desktop and launcher. |
-| `apps/` | Standalone app experiences and Niche. |
+| `apps/` | Standalone app experiences. |
 | `Assets/` | Shared desktop CSS, JavaScript, and the generated compatibility page. |
 | `generated/` | Build-generated JSON registries. |
 | `scripts/` | Build and validation automation. |
@@ -255,7 +252,7 @@ The validation script checks important project invariants, including:
 - Generated app and asset manifests exist and contain valid paths.
 - The desktop compatibility copies match `index.html`.
 - Required desktop and app-viewer elements remain present.
-- Required Niche sections and navigation features are retained.
+- The retired Niche page and its hidden password/title shortcut remain absent.
 - HTML IDs are unique in the desktop source.
 - Inline JavaScript parses successfully.
 - Required app module references remain available.

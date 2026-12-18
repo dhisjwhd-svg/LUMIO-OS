@@ -6,7 +6,7 @@
 2. The desktop opens app modules from `apps/` using their existing versioned URLs.
 3. Shared desktop enhancements are maintained in `Assets/lumio-enhancements.css`, `Assets/lumio-enhancements.js`, and `Assets/lumio-pc.css`.
 4. The build script creates manifests and synchronizes the two compatibility copies.
-5. The validator checks required desktop/Niche features, app module paths, generated manifests, unique IDs, and inline JavaScript syntax.
+5. The validator checks required desktop features, app module paths, generated manifests, unique IDs, and inline JavaScript syntax.
 6. GitHub Actions uploads and deploys the site only after the checks pass.
 
 ## File ownership
