@@ -31,14 +31,14 @@ for (const token of required) {
   if (!html.includes(token)) fail('Missing required Lumio feature: ' + token);
 }
 
-const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
 for (const id of ids) {
   if (seen.has(id)) fail('Duplicate HTML id: ' + id);
   seen.add(id);
 }
 
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 for (let i = 0; i < scripts.length; i += 1) {
   try {
     new vm.Script(scripts[i][1], { filename: 'index.html:inline-script-' + (i + 1) });
@@ -47,27 +47,28 @@ for (let i = 0; i < scripts.length; i += 1) {
   }
 }
 
-const appCards = [...html.matchAll(/<(?:button|a)\\b[^>]*class=["'][^"']*\\bapp\\b[^"']*["'][^>]*>/gi)];
+const appCards = [...html.matchAll(/<(?:button|a)\b[^>]*class=["'][^"']*\bapp\b[^"']*["'][^>]*>/gi)];
 if (appCards.length < 6) fail('Expected at least six visible app cards; found ' + appCards.length);
 
-const nestSection = html.match(/<section class="nest-section"[\\s\\S]*?<\\/section>/);
-if (!nestSection || !/<div class="grid nest-grid">[\\s\\S]*?<a class="app nest-app"/.test(nestSection[0])) {
+const nestSection = html.match(/<section class="nest-section"[\s\S]*?<\/section>/);
+if (!nestSection || !/<div class="grid nest-grid">[\s\S]*?<a class="app nest-app"/.test(nestSection[0])) {
   fail('Nest must render as a normal app card inside its own responsive grid');
 }
-if (!/\\.nest-image\\s*\\{[^}]*object-fit:\\s*contain/i.test(html)) {
+if (!/\.nest-image\s*\{[^}]*object-fit:\s*contain/i.test(html)) {
   fail('Nest artwork must use contain sizing so the full icon remains visible');
 }
 
 const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.html',
   'Synthetiq-Player.html', 'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
-  const escaped = page.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');
-  if (!new RegExp('data-module="https://cdn\\.jsdelivr\\.net/gh/dhisjwhd-svg/LUMIO-OS@[^"]+/apps/' + escaped + '"').test(html)) {
+  const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
+  const moduleSuffix = '/apps/' + page + '"';
+  if (!html.split(modulePrefix).some((part) => part.startsWith('c9c6183d7e2a6f9bfcab3c4b842c289ee34ed1c5' + moduleSuffix))) {
     fail('App must launch from the current hosted HTML module: ' + page);
   }
 }
 
-if (!/<meta name="viewport"/i.test(html) || !/<\\/html>\\s*$/i.test(html)) {
+if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
   fail('HTML document shell or responsive viewport metadata is missing');
 }
 
