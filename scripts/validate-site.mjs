@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-center-2',
+  'Niche.html?v=20261218-niche-pages-3',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-center-2')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-3')) fail('README live URL must use the current Lumio release cache version');
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
@@ -71,7 +71,7 @@ for (const token of ['Enter', 'id="nicheDirectory"', 'editorialRise', 'heroExit'
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
 
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-category=\"music\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","data-panel=\"music\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }\nif (!niche.includes('Synthetiq Player') || !niche.includes('Shionami')) fail('Niche Apps page must retain Synthetiq Player and Shionami detail pages');
 if (niche.includes('data-launch=') || niche.includes('<a class="resource-card') || niche.includes('<button class="resource-card')) fail('Niche category sections must remain empty of app buttons and links');
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -105,7 +105,7 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
   'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
-  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-center-2"';
+  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-pages-3"';
   if (!html.split(modulePrefix).some((part) => part.startsWith('main' + moduleSuffix))) {
     fail('App must launch from the versioned main-branch HTML module: ' + page);
   }
