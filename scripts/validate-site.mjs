@@ -57,10 +57,14 @@ for (const token of required) {
 const readme = fs.readFileSync('README.md', 'utf8');
 if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-4')) fail('README live URL must use the current Lumio release cache version');
 
+const viewerMarkupIndex = html.indexOf('<section class="viewer"');
+const mainCloseIndex = html.indexOf('</main>');
+if (mainCloseIndex < 0 || viewerMarkupIndex < 0 || viewerMarkupIndex < mainCloseIndex) fail('Lumio app viewer must live outside the animated width-constrained shell so fixed positioning uses the browser viewport');
+
 const viewerCss = html.match(/\.viewer\{[^}]+\}/)?.[0] || '';
-if (!viewerCss.includes('height:100dvh') || !viewerCss.includes('min-height:0') || !viewerCss.includes('overflow:hidden')) fail('Lumio app viewer must constrain its viewport to prevent embedded-page overflow');
+if (!viewerCss.includes('height:100dvh') || !viewerCss.includes('width:100vw') || !viewerCss.includes('max-width:none') || !viewerCss.includes('min-height:0') || !viewerCss.includes('overflow:hidden')) fail('Lumio app viewer must cover the full browser viewport without inheriting the shell width');
 const frameCss = html.match(/\.viewer-frame\{[^}]+\}/)?.[0] || '';
-if (!frameCss.includes('height:0') || !frameCss.includes('min-height:0') || !frameCss.includes('flex:1 1 0%')) fail('Lumio app iframe must use a zero-basis flex layout to prevent white gaps');
+if (!frameCss.includes('height:0') || !frameCss.includes('min-width:0') || !frameCss.includes('min-height:0') || !frameCss.includes('flex:1 1 0%')) fail('Lumio app iframe must use a constrained zero-basis flex layout');
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
