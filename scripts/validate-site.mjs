@@ -24,12 +24,19 @@ const required = [
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
   "const latestAssetsRevision='c6cd75dd4a7f3a8fc95e1bf7fa0f573334722c5d'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
-  'Niche.html?v=niche-restored-1217',
+  'Niche.html?v=niche-restored-main-1218',
   'taps>=5', 'nicheGateForm'
 ];
 for (const token of required) {
   if (!html.includes(token)) fail('Missing required Lumio feature: ' + token);
 }
+
+
+const niche = fs.readFileSync('apps/Niche.html', 'utf8');
+if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
+if (!/font-weight:800/.test(niche) || !/\.line-track/.test(niche)) fail('Niche bold title or animated lines are missing');
+if ((niche.match(/<span><\/span>/g) || []).length !== 12) fail('Niche page must contain all 12 animated blocks');
+if (!/blockRise/.test(niche) || !/heroSettle/.test(niche)) fail('Niche entrance and block animations are missing');
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
