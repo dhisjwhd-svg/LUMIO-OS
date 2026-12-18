@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-pages-4',
+  'Niche.html?v=20261218-niche-studio-1',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -82,6 +82,9 @@ for (const token of ['Enter', 'id="nicheDirectory"', 'editorialRise', 'heroExit'
 
 for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-category=\"music\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","data-panel=\"music\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
 if (!niche.includes('Synthetiq Player') || !niche.includes('Shionami')) fail('Niche Apps page must retain Synthetiq Player and Shionami detail pages');
+if (!niche.includes('landing-index') || !niche.includes('landing-foot') || !niche.includes('EXPLORE COLLECTIONS')) fail('Niche Studio landing design is missing its editorial header or collection index');
+if ((niche.match(/class="category-card" data-category=/g) || []).length !== 6) fail('Niche Studio must preserve exactly six category cards');
+if (!/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(niche) || !niche.includes('prefers-reduced-motion:reduce')) fail('Niche Studio responsive grid or reduced-motion support is missing');
 if (niche.includes('data-launch=') || niche.includes('<a class="resource-card') || niche.includes('<button class="resource-card')) fail('Niche category sections must remain empty of app buttons and links');
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -115,7 +118,7 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
   'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
-  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-pages-4"';
+  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-studio-1"';
   if (!html.split(modulePrefix).some((part) => part.startsWith('main' + moduleSuffix))) {
     fail('App must launch from the versioned main-branch HTML module: ' + page);
   }
