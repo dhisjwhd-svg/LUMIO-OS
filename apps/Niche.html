@@ -764,6 +764,26 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 @media(max-width:600px){.landing-head{grid-template-columns:1fr;gap:10px;padding:23px 19px 14px;border-radius:22px}.landing-visual{max-width:320px;width:100%;margin:-4px auto 0}.landing-visual svg{width:100%;max-height:205px}.landing-visual>span{font-size:6px}.category-grid{grid-template-columns:1fr;gap:11px}.category-card{min-height:148px;padding:18px 19px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.landing-visual svg{animation:none}}
 
+
+/* Geometric Niche directory: retain the original linework, panels and modular shapes. */
+.landing-head{display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr)!important;align-items:center!important;gap:clamp(18px,3.5vw,48px)!important;min-height:390px;margin-bottom:clamp(30px,4vw,48px);padding:clamp(22px,3vw,36px);border:1px solid #e8e2e4;border-radius:22px;background:linear-gradient(115deg,#fff 0%,#fff 42%,#faf5f7 100%);box-shadow:0 18px 55px #3b29300a;position:relative;overflow:hidden}
+.landing-head:before{content:"";position:absolute;right:0;top:0;width:42%;height:100%;background:repeating-linear-gradient(0deg,transparent 0 31px,#d7cbd00c 32px),repeating-linear-gradient(90deg,transparent 0 31px,#d7cbd00c 32px);pointer-events:none}
+.landing-copy{position:relative;z-index:1}
+.landing-kicker{margin-bottom:22px}
+#categoryLanding>.landing-head .niche-prompt{font-size:clamp(48px,6.1vw,78px);line-height:.91;max-width:590px}
+.niche-prompt span{display:inline-block;margin-left:.04em}
+.landing-description{max-width:420px;margin-top:22px;font-size:10px;line-height:2}
+.landing-visual{position:relative;z-index:1;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.niche-composition{display:block;width:100%;max-width:560px;height:auto;overflow:visible;filter:drop-shadow(0 12px 18px #34232c0b);animation:geoDrift 8s ease-in-out infinite}
+.visual-caption{display:flex;justify-content:space-between;width:88%;margin:0 auto;padding-top:8px;border-top:1px solid #e5dadd;color:#a89aa0;font:500 7px/1.5 "DM Mono",monospace;letter-spacing:.17em}
+@keyframes geoDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:0}
+.category-card{min-height:216px;border-radius:17px;transition:transform .32s cubic-bezier(.16,1,.3,1),box-shadow .32s,border-color .25s}
+.category-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #30202a10}
+@media(max-width:900px){.landing-head{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)!important;gap:16px!important;padding:22px}.niche-composition{width:110%}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.landing-head{grid-template-columns:1fr!important;min-height:0;gap:8px!important;padding:22px 18px 16px}.landing-copy{max-width:100%}#categoryLanding>.landing-head .niche-prompt{font-size:clamp(46px,12vw,68px)}.landing-visual{max-width:460px;margin:0 auto}.niche-composition{width:100%;max-height:270px}.visual-caption{width:92%;font-size:6px}.category-grid{grid-template-columns:1fr}.category-card{min-height:150px}}
+@media(prefers-reduced-motion:reduce){.niche-composition{animation:none}}
+
 </style>
 </head>
 <body>
@@ -836,35 +856,50 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
   <p class="landing-description">A space for every side of you. Explore the things you use, watch, play, read, and love.</p>
  </div>
  <div class="landing-visual" aria-hidden="true">
-  <svg viewBox="0 0 440 300" fill="none" role="presentation">
+  <svg class="niche-composition" viewBox="0 0 560 390" fill="none" role="presentation">
    <defs>
-    <linearGradient id="nichePanel" x1="44" y1="28" x2="392" y2="278"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2e9ed"/></linearGradient>
-    <linearGradient id="nicheAccent" x1="85" y1="65" x2="340" y2="240"><stop stop-color="#c28aa0"/><stop offset="1" stop-color="#8f7183"/></linearGradient>
-    <filter id="nicheShadow" x="0" y="0" width="440" height="300" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="13"/></filter>
+    <linearGradient id="geoRose" x1="80" y1="50" x2="460" y2="340"><stop stop-color="#d9b5c2"/><stop offset="1" stop-color="#a47c90"/></linearGradient>
+    <linearGradient id="geoPaper" x1="110" y1="60" x2="420" y2="320"><stop stop-color="#fff"/><stop offset="1" stop-color="#f5eff1"/></linearGradient>
+    <filter id="geoShadow" x="0" y="0" width="560" height="390" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
    </defs>
-   <ellipse cx="224" cy="260" rx="148" ry="17" fill="#39252e" opacity=".10" filter="url(#nicheShadow)"/>
-   <path d="M218 19c82 0 148 66 148 148s-66 116-148 116S70 249 70 167 136 19 218 19Z" stroke="#d8bdc8" stroke-dasharray="3 8"/>
-   <circle cx="218" cy="167" r="113" stroke="#e9dce2"/>
-   <g transform="translate(98 50) rotate(-8 120 90)">
-    <rect x="5" y="18" width="232" height="166" rx="23" fill="#d8c3cc" opacity=".28"/>
-    <rect x="0" y="0" width="232" height="166" rx="23" fill="url(#nichePanel)" stroke="#e4d9de"/>
-    <rect x="18" y="18" width="196" height="92" rx="14" fill="#f4e9ee"/>
-    <path d="M40 88 84 48l31 27 27-22 40 35" stroke="url(#nicheAccent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="84" cy="48" r="6" fill="#c28aa0"/><circle cx="142" cy="53" r="5" fill="#a7a0b6"/>
-    <rect x="19" y="126" width="83" height="7" rx="3.5" fill="#24211f"/>
-    <rect x="19" y="140" width="126" height="5" rx="2.5" fill="#c9c0c0"/>
-    <rect x="179" y="126" width="34" height="24" rx="8" fill="#c28aa0"/>
+   <!-- technical grid and construction lines -->
+   <path d="M26 70H520M26 126H520M26 182H520M26 238H520M26 294H520M82 22V356M138 22V356M194 22V356M250 22V356M306 22V356M362 22V356M418 22V356M474 22V356" stroke="#d9d2d2" stroke-opacity=".48" stroke-width="1"/>
+   <path d="M26 182H520M306 22V356" stroke="#a98495" stroke-opacity=".62" stroke-dasharray="4 7"/>
+   <path d="M48 320 168 200 254 246 380 98 506 174" stroke="url(#geoRose)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="168" cy="200" r="4" fill="#bd8da0"/><circle cx="254" cy="246" r="4" fill="#8e9aa9"/><circle cx="380" cy="98" r="4" fill="#bd8da0"/>
+   <!-- layered rectangular panels -->
+   <g transform="rotate(-8 270 190)">
+    <rect x="119" y="79" width="294" height="224" rx="5" fill="#d9c7ce" opacity=".35"/>
+    <rect x="108" y="66" width="294" height="224" rx="5" fill="#fff" stroke="#bfb5b6" stroke-width="1.2"/>
+    <rect x="122" y="80" width="266" height="196" rx="2" fill="url(#geoPaper)" stroke="#e4dadd"/>
+    <path d="M139 105H371M139 116H303" stroke="#d5cbd0"/>
+    <rect x="139" y="135" width="108" height="92" rx="2" fill="#f2e5ea" stroke="#d7c0ca"/>
+    <rect x="259" y="135" width="112" height="42" rx="2" fill="#fff" stroke="#ded5d8"/>
+    <rect x="259" y="185" width="112" height="42" rx="2" fill="#f7f4f3" stroke="#ded5d8"/>
+    <path d="M151 210 176 181 197 193 226 153" stroke="#b98298" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M151 241H245M259 241H333M151 252H215M259 252H350" stroke="#bcb2b4" stroke-width="2" stroke-linecap="round"/>
+    <rect x="139" y="261" width="232" height="5" fill="#e8dfe2"/>
    </g>
-   <g transform="translate(270 145)">
-    <rect width="92" height="92" rx="22" fill="#171615"/>
-    <path d="M24 48h44M46 26v44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="46" cy="48" r="31" stroke="#c28aa0" stroke-width="1.5" opacity=".9"/>
+   <g transform="translate(345 208)">
+    <rect x="10" y="10" width="112" height="112" rx="3" fill="#d8c3cb" opacity=".4"/>
+    <rect width="112" height="112" rx="3" fill="#171615"/>
+    <path d="M20 28H92V84H20Z" stroke="#fff" stroke-opacity=".8"/>
+    <path d="M30 72 48 51 62 62 82 39" stroke="#d6a9ba" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M30 94H82" stroke="#fff" stroke-opacity=".55"/>
    </g>
-   <circle cx="76" cy="80" r="5" fill="#c28aa0"/><circle cx="360" cy="70" r="4" fill="#a7a0b6"/>
-   <path d="M51 222h46M74 199v46" stroke="#d5c3cb" stroke-width="1.5" stroke-linecap="round"/>
+   <!-- offset frames and corner marks -->
+   <rect x="34" y="36" width="76" height="58" stroke="#b98b9e" stroke-width="1.2"/>
+   <path d="M34 50V36H50M94 36h16v16M34 80v14h16M94 94h16V80" stroke="#b98b9e" stroke-width="1.4"/>
+   <rect x="428" y="42" width="92" height="64" stroke="#cfc3c6"/>
+   <path d="M444 58h58M444 70h38M444 82h48" stroke="#b7a8ad" stroke-width="2"/>
+   <path d="M50 338H176M50 332v12M176 332v12M450 144h58M450 138v12M508 138v12" stroke="#b9a8ae" stroke-width="1.2"/>
+   <circle cx="478" cy="270" r="31" stroke="#c7a4b2" stroke-dasharray="3 5"/>
+   <circle cx="478" cy="270" r="17" stroke="#9d8290"/>
+   <path d="M478 260v20M468 270h20" stroke="#9d8290" stroke-width="1.5"/>
+   <g fill="#b98b9e"><circle cx="34" cy="182" r="3"/><circle cx="520" cy="182" r="3"/><circle cx="306" cy="22" r="3"/></g>
   </svg>
-  <span>EXPLORE WHAT MAKES YOU, YOU</span>
- </div>
+  <div class="visual-caption"><span>EXPLORE / CONNECT / DISCOVER</span><span>01 — 06</span></div>
+ </div>>
  </div>
 <div class="category-grid">
 <button class="category-card" data-category="apps" aria-label="Explore Apps"><span class="category-index">01 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="26" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="27" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M29 33.5h9M33.5 29v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Apps</strong><small>Tools for your digital life</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
