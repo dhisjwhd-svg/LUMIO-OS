@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T17:04:16.443Z",
-  "revision": "2201e715d0b7b8e64f260597cfd26992cd1676aa",
+  "generatedAt": "2026-12-18T17:08:09.318Z",
+  "revision": "8c27ae1688de2b698e871ee54f923e6127e94e3f",
   "sourceOfTruth": "index.html",
-  "count": 7,
+  "count": 6,
   "apps": [
     {
       "id": "directory",
@@ -30,17 +30,6 @@
       "id": "netflix",
       "name": "Netflix",
       "path": "apps/Netflix.html",
-      "launchable": true,
-      "desktop": false,
-      "category": "app",
-      "icon": null,
-      "description": null,
-      "metadata": null
-    },
-    {
-      "id": "niche",
-      "name": "Niche",
-      "path": "apps/Niche.html",
       "launchable": true,
       "desktop": false,
       "category": "app",
