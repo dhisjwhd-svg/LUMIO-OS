@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-home-screen-7',
+  'Niche.html?v=20261218-niche-home-screen-8',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-7')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-8')) fail('README live URL must use the current Lumio release cache version');
 
 const viewerMarkupIndex = html.indexOf('<section class="viewer"');
 const mainCloseIndex = html.indexOf('</main>');
@@ -133,3 +133,8 @@ if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
 
 if (process.exitCode) process.exit(process.exitCode);
 console.log('Lumio validation passed: synchronized entrypoints, generated app and asset registries, live auto-update bootstrap, versioned app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
+
+const nicheSource = fs.readFileSync('apps/Niche.html', 'utf8');
+for (const token of ['id="openSynthetiq"', 'id="synthetiqPage"', 'id="backToApps"', 'id="openShionami"', 'id="shionamiPage"', 'const enterAppPage=', 'const exitAppPage=']) {
+  if (!nicheSource.includes(token)) fail('Niche app detail navigation is missing: ' + token);
+}
