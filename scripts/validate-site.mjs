@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=niche-categories-1217',
+  'Niche.html?v=niche-empty-collections-1218',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -68,7 +68,8 @@ for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroEx
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
 
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+if (/data-launch=|<a\\b[^>]*class=[\"'][^\"]*resource-card|<button\\b[^>]*class=[\"'][^\"]*resource-card/.test(niche)) fail('Niche category sections must remain empty of app buttons and links');
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
