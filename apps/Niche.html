@@ -693,6 +693,51 @@ main:before,main:after{width:clamp(52px,8vw,108px);height:clamp(52px,8vw,108px);
 @media(max-height:720px) and (min-width:901px){.category-card{min-height:196px}.directory{padding-top:30px;padding-bottom:30px}.dir-top{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.landing-index svg{animation:none}.category-card,.category-card:before,.category-card:after,.category-icon,.category-arrow{transition:none!important}.category-card:hover{transform:none}}
 
+
+/* Niche first-screen refresh — bespoke SVG centerpiece and clean editorial hierarchy */
+.hero{gap:0;padding:clamp(28px,5vh,58px) 0 clamp(20px,3vh,34px)}
+.hero .eyebrow{margin-bottom:clamp(20px,3vh,30px);font-size:9px;letter-spacing:.28em;color:#8d8581}
+.hero .eyebrow:before,.hero .eyebrow:after{width:clamp(34px,7vw,82px);background:linear-gradient(90deg,transparent,#cfc8c4)}
+h1{font-size:clamp(82px,13.5vw,174px);letter-spacing:-.115em;line-height:.78}
+h1 span{animation:letterReveal .9s cubic-bezier(.16,1,.3,1) both}
+h1 span:nth-child(2),h1 span:nth-child(5){letter-spacing:-.13em}
+.subline{margin:clamp(18px,2.8vh,27px) 0 0;color:#77716f;font-size:9px;letter-spacing:.24em}
+.visual{width:min(900px,94vw);margin:clamp(14px,2.4vh,25px) auto 0;padding:0;gap:0}
+.hero-art{display:block;width:100%;height:auto;max-height:min(37vh,330px);overflow:visible;filter:drop-shadow(0 18px 32px #21191c0a)}
+.visual-caption{display:flex;justify-content:space-between;gap:12px;width:min(760px,86%);margin:-2px auto 0;padding-top:12px;border-top:1px solid #e9e5e2;color:#aaa19c;font:500 7px/1.5 "DM Mono",monospace;letter-spacing:.2em}
+.gate-button{min-width:210px;min-height:56px;margin:clamp(16px,2.5vh,24px) auto 0;border-radius:17px;letter-spacing:.2em;box-shadow:0 15px 34px #15110f18,inset 0 1px #ffffff25}
+.gate-button:hover{transform:translateY(-4px);box-shadow:0 22px 46px #15110f24}
+.hero .quick-access{margin-top:clamp(18px,2.8vh,27px)}
+main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);opacity:.38}
+.landing-head{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:760px){
+ .hero{padding:25px 0 20px}
+ .hero .eyebrow{font-size:7px;letter-spacing:.19em;margin-bottom:23px}
+ h1{font-size:clamp(66px,15vw,104px)}
+ .subline{max-width:290px;margin-top:17px;font-size:8px;line-height:1.8;letter-spacing:.16em}
+ .visual{width:min(108vw,760px);margin-top:16px}
+ .hero-art{max-height:31vh}
+ .visual-caption{width:84%;font-size:6px;letter-spacing:.12em;padding-top:8px}
+ .gate-button{min-width:190px;min-height:52px;margin-top:17px}
+ .hero .quick-access{margin-top:17px}
+}
+@media(max-width:390px){
+ .hero .eyebrow{margin-bottom:18px}
+ h1{font-size:clamp(58px,15.5vw,76px)}
+ .hero-art{max-height:27vh}
+ .visual-caption{font-size:5px}
+}
+@media(max-height:700px) and (min-width:761px){
+ .hero{padding:22px 0}
+ .hero-art{max-height:31vh}
+ .hero .eyebrow{margin-bottom:12px}
+ .subline{margin-top:12px}
+ .visual{margin-top:10px}
+ .gate-button{margin-top:10px;min-height:48px}
+ .hero .quick-access{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.hero-art{filter:none}.hero .eyebrow:before,.hero .eyebrow:after{transform:none}}
+
 </style>
 </head>
 <body>
@@ -701,13 +746,51 @@ main:before,main:after{width:clamp(52px,8vw,108px);height:clamp(52px,8vw,108px);
 
 <p class="eyebrow">LUMIO / CURATED SPACES</p>
 <h1 aria-label="Niches"><span style="--i:0">N</span><span style="--i:1">i</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">e</span><span style="--i:5">s</span></h1>
-<p class="subline">A better place for every interest.</p>
+<p class="subline">A home for everything you’re into.</p>
 
 <div class="visual" aria-hidden="true">
-<div class="track"><span class="line-sweep"></span></div>
-<div class="bars" role="presentation">
-<i style="--h:43%;--w:1.65;--d:.06s"></i><i style="--h:74%;--w:1.2;--d:.11s"></i><i style="--h:56%;--w:2.4;--d:.16s"></i><i style="--h:96%;--w:1.35;--d:.21s"></i><i style="--h:66%;--w:1.95;--d:.26s"></i><i style="--h:100%;--w:2.65;--d:.31s"></i><i style="--h:39%;--w:1.15;--d:.36s"></i><i style="--h:83%;--w:2.2;--d:.41s"></i><i style="--h:52%;--w:1.45;--d:.46s"></i><i style="--h:91%;--w:2.5;--d:.51s"></i><i style="--h:47%;--w:1.55;--d:.56s"></i><i style="--h:70%;--w:2.1;--d:.61s"></i>
-</div><div class="track bottom"><span class="line-sweep"></span></div></div>
+<svg class="hero-art" viewBox="0 0 920 360" fill="none" role="presentation">
+ <defs>
+  <linearGradient id="heroRing" x1="80" y1="30" x2="820" y2="330"><stop stop-color="#171715" stop-opacity=".42"/><stop offset=".52" stop-color="#B98B9D" stop-opacity=".22"/><stop offset="1" stop-color="#77766F" stop-opacity=".12"/></linearGradient>
+  <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#F1ECEE"/></linearGradient>
+  <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D9B6C3"/><stop offset="1" stop-color="#A98294"/></linearGradient>
+  <filter id="heroShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="15"/></filter>
+ </defs>
+ <ellipse cx="460" cy="184" rx="372" ry="128" stroke="url(#heroRing)" stroke-width="1.2" stroke-dasharray="2 8"/>
+ <ellipse cx="460" cy="184" rx="294" ry="94" stroke="#171715" stroke-opacity=".11"/>
+ <ellipse cx="460" cy="184" rx="210" ry="64" stroke="#171715" stroke-opacity=".08"/>
+ <path d="M80 184h760M460 20v328" stroke="#171715" stroke-opacity=".055" stroke-dasharray="2 9"/>
+ <ellipse cx="460" cy="286" rx="174" ry="19" fill="#171715" opacity=".08" filter="url(#heroShadow)"/>
+ <g transform="translate(351 74)">
+  <rect x="9" y="14" width="198" height="178" rx="23" fill="#E8E3E1" transform="rotate(-8 9 14)"/>
+  <rect x="3" y="5" width="198" height="178" rx="23" fill="url(#heroCard)" stroke="#DCD7D3" transform="rotate(-3 3 5)"/>
+  <rect x="0" y="0" width="198" height="178" rx="23" fill="url(#heroCard)" stroke="#D8D3CF"/>
+  <rect x="17" y="17" width="164" height="144" rx="15" fill="#F8F6F4"/>
+  <circle cx="99" cy="78" r="42" stroke="#D9C4CB" stroke-width="1.2"/>
+  <circle cx="99" cy="78" r="29" stroke="#171715" stroke-opacity=".13" stroke-dasharray="2 5"/>
+  <path d="M99 48v60M69 78h60" stroke="#171715" stroke-opacity=".1"/>
+  <path d="M99 58c-7 11-14 17-25 20 11 3 18 10 25 21 7-11 14-18 25-21-11-3-18-9-25-20Z" fill="url(#heroAccent)"/>
+  <circle cx="99" cy="78" r="4" fill="#fff"/>
+  <path d="M52 132h94" stroke="#D7D1CD" stroke-linecap="round"/>
+  <path d="M69 143h60" stroke="#E2DDDA" stroke-linecap="round"/>
+ </g>
+ <g fill="#fff" stroke="#D9D3D0">
+  <rect x="123" y="113" width="86" height="86" rx="19"/>
+  <rect x="711" y="100" width="86" height="86" rx="19"/>
+  <rect x="202" y="246" width="78" height="70" rx="17"/>
+  <rect x="640" y="246" width="78" height="70" rx="17"/>
+ </g>
+ <g stroke="#292825" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="150" y="139" width="32" height="32" rx="7"/><path d="M157 149h18M157 156h12M157 163h15"/>
+  <rect x="737" y="126" width="34" height="34" rx="8"/><path d="M745 151l8-9 7 5 7-10"/>
+  <path d="M222 266h38v29h-38zM229 260h24M229 302h24"/>
+  <path d="M660 264h18v27h-18zM687 264h18v27h-18zM660 298h45"/>
+ </g>
+ <g fill="#B88A9D"><circle cx="285" cy="84" r="4"/><circle cx="645" cy="80" r="3"/><circle cx="307" cy="292" r="3"/><circle cx="620" cy="292" r="4"/></g>
+ <g fill="#77766F" opacity=".7"><circle cx="94" cy="185" r="2.5"/><circle cx="824" cy="184" r="2.5"/><circle cx="460" cy="24" r="2.5"/></g>
+</svg>
+<div class="visual-caption"><span>YOUR INTERESTS, IN ONE PLACE</span><span>EXPLORE / 001</span></div>
+</div>
 <button class="gate-button" id="gateButton" type="button"><span class="dot" aria-hidden="true"></span><span id="gateLabel">Enter</span><svg class="gate-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12M10 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <p class="status" id="gateStatus" role="status" aria-live="polite"></p>
 <div class="quick-access" id="quickAccess" aria-label="Niche quick access setting">
@@ -726,11 +809,7 @@ main:before,main:after{width:clamp(52px,8vw,108px);height:clamp(52px,8vw,108px);
   <h2 class="niche-prompt">Find your <span>niche.</span></h2>
   <p class="landing-description">A space for every side of you. Explore the things you use, watch, play, read, and love.</p>
  </div>
- <div class="landing-index" aria-label="Six curated collections">
-  <svg viewBox="0 0 180 180" fill="none" aria-hidden="true"><circle cx="90" cy="90" r="73" stroke="currentColor" stroke-opacity=".18"/><circle cx="90" cy="90" r="57" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 6"/><circle cx="90" cy="90" r="39" stroke="currentColor" stroke-opacity=".1"/><path d="M90 7v166M7 90h166" stroke="currentColor" stroke-opacity=".08"/><circle cx="90" cy="17" r="3" fill="#C28AA0"/><circle cx="150" cy="123" r="2.5" fill="currentColor" fill-opacity=".5"/></svg>
-  <div><strong>06</strong><span>COLLECTIONS</span></div>
  </div>
-</div>
 <div class="category-grid">
 <button class="category-card" data-category="apps" aria-label="Explore Apps"><span class="category-index">01 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="26" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="27" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M29 33.5h9M33.5 29v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Apps</strong><small>Tools for your digital life</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <button class="category-card" data-category="devices" aria-label="Explore Devices"><span class="category-index">02 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="5.5" y="9" width="24" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 32h30l-2.5 4h-25L2.5 32Z" stroke="currentColor" stroke-width="1.7"/><rect x="34" y="13" width="9" height="22" rx="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="category-copy"><strong>Devices</strong><small>Hardware, gear &amp; setups</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
