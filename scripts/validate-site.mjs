@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=niche-quick-access-placement-1217',
+  'Niche.html?v=niche-categories-1217',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -67,6 +67,20 @@ if ((niche.match(/<i style=/g) || []).length !== 12) fail('Niche page must conta
 for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
+
+for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
