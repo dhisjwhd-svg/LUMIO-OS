@@ -365,8 +365,9 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
 .viewer.niche-transition{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
 .viewer.niche-transition .viewer-bar{display:none!important}
 .viewer.niche-transition .viewer-frame{display:block!important;flex:1 1 100%!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;opacity:1!important;transform:none!important;filter:none!important}
+/* Keep the Lumio home/exit control available while Niche runs full-page. */
 .viewer.niche-transition .viewer-home,
-.viewer.niche-transition #viewerHome{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.viewer.niche-transition #viewerHome{display:grid!important;visibility:visible!important;pointer-events:auto!important}
 
 </style>
 
