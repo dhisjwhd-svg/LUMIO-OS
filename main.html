@@ -148,6 +148,8 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(126,130,255,.12),transpar
 .feature-time{font-size:27px;font-weight:780;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .feature-date{font-size:10px!important;margin-top:3px}
 .tool-overlay{position:fixed;inset:0;z-index:100;background:rgba(18,19,29,.38);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}
+/* Settings modal: isolate it from sticky navigation and page stacking contexts. */
+.tool-overlay{z-index:2147483000!important;isolation:isolate;padding:clamp(10px,3vh,28px);overscroll-behavior:contain}.tool-panel{position:relative;z-index:1;max-height:min(820px,92dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}.tool-open{overflow:hidden!important}.tool-open .top{visibility:hidden!important;pointer-events:none!important}
 .tool-overlay.open{display:flex}
 .tool-panel{width:min(720px,100%);max-height:min(780px,92vh);overflow:auto;border:1px solid #ffffff80;border-radius:25px;background:#fbfbfe;box-shadow:0 28px 90px #10132335;padding:25px}
 .tool-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
@@ -494,10 +496,12 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
  const status=document.getElementById('versionStatus');
  const update=document.getElementById('updateApp');
  const overlay=document.getElementById('toolOverlay'),toolTitle=document.getElementById('toolTitle'),toolContent=document.getElementById('toolContent');
+ if(overlay.parentElement!==document.body)document.body.appendChild(overlay);
+ function closeTool(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('tool-open');}
  const storeKey='lumio-installed-apps';
  const themes={violet:'#7778ed',ocean:'#3689c9',rose:'#d36b9b',emerald:'#299b83'};
  function openTool(which){
-  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');
+  overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('tool-open');
   if(which==='control'){
    toolTitle.textContent='Control Center';
    toolContent.innerHTML='<div class="tool-grid"><button class="tool-tile" id="themeShortcut"><strong>Appearance</strong><span>Change Lumio theme</span></button><button class="tool-tile" id="widgetShortcut"><strong>Widgets</strong><span>Clock and date options</span></button></div><p class="panel-note" style="margin-top:15px">These controls change Lumio&#39;s own interface preferences. They do not change your device volume, brightness, or network settings.</p><div class="panel-field"><label for="motionToggle">Interface motion</label><select id="motionToggle" class="panel-field"><option value="on">Animations enabled</option><option value="off">Reduce animations</option></select></div>';
@@ -609,8 +613,8 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
  }
  function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';update.hidden=true;frame.removeAttribute('srcdoc');frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
- document.getElementById('toolClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
- overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
+ document.getElementById('toolClose').addEventListener('click',closeTool);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)closeTool()});
  document.getElementById('reopenRecent').addEventListener('click',reopenRecentApp);
  renderRecentApp();
  document.getElementById('openSpotify').onclick=()=>{const card=cards.find(x=>x.dataset.name==='spotify');if(card)launch(card)};
@@ -741,7 +745,7 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
  document.getElementById('reloadApp').addEventListener('click',refreshApp);
  update.addEventListener('click',()=>{if(!isSupportedAssetUrl(activeModule))return;activeProvider=activeProvider==='jsdelivr'?'raw':'jsdelivr';update.textContent=activeProvider==='jsdelivr'?'Try GitHub Raw':'Use jsDelivr CDN';refreshApp();});
  document.getElementById('fullApp').addEventListener('click',()=>{if(frame.requestFullscreen)frame.requestFullscreen();});
- document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(overlay.classList.contains('open')){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');return;}if(!viewer.hidden)closeApp();});
+ document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(overlay.classList.contains('open')){closeTool();return;}if(!viewer.hidden)closeApp();});
  function filter(){
   const q=input.value.trim().toLowerCase();let shown=0;
   document.querySelectorAll('#apps .app, .nest-app').forEach(card=>{const match=((card.dataset.name||'')+' '+card.innerText).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});
@@ -780,7 +784,7 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
  if(!brand||!gate||!form||!field||!error||!cancel)return;
  const enterButton=form.querySelector('.niche-enter');
  let taps=0,resetTimer=null,opening=false;
- const nicheUrl="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@ceeb4c1890309b01e395a67da9f85d77df8e780e/apps/Niche.html?v=20261218-niche-home-screen-9";
+ const nicheUrl="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@32a7d9ff6df72d2b13ccde43d8b365f109cba170/apps/Niche.html?v=20261218-niche-home-screen-10";
  const launchNiche=()=>{
   if(typeof window.openLumioModule==='function')window.openLumioModule(nicheUrl,'Niches');
   else{error.textContent='Lumio is still loading. Please try again.';error.classList.remove('is-opening');}
