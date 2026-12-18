@@ -617,7 +617,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  document.getElementById('tffButton').addEventListener('click',event=>launch(event.currentTarget));
  document.getElementById('closeApp').addEventListener('click',closeApp);
  document.getElementById('viewerHome').addEventListener('click',closeApp);
- window.addEventListener('message',event=>{if(['https://cdn.jsdelivr.net','https://raw.githubusercontent.com','https://raw.githack.com'].includes(event.origin)&&event.data==='LUMIO_TFF_CLOSE')closeApp();});
+ window.addEventListener('message',event=>{if(['https://dhisjwhd-svg.github.io','https://cdn.jsdelivr.net','https://raw.githubusercontent.com','https://raw.githack.com'].includes(event.origin)&&event.data==='LUMIO_TFF_CLOSE')closeApp();});
 
  document.getElementById('reloadApp').addEventListener('click',refreshApp);
  update.addEventListener('click',()=>{if(!isSupportedAssetUrl(activeModule))return;activeProvider=activeProvider==='jsdelivr'?'raw':'jsdelivr';update.textContent=activeProvider==='jsdelivr'?'Try GitHub Raw':'Use jsDelivr CDN';refreshApp();});
