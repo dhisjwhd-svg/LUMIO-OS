@@ -1092,6 +1092,15 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
 @media(max-width:760px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 90px!important;padding:16px!important}.apps-library-art{max-width:90px!important}.apps-library-toolbar{margin-bottom:12px!important}}
 @media(max-width:540px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 68px!important;padding:14px!important}.apps-library-art{max-width:68px!important}.apps-library-copy p{font-size:12px!important}.apps-card-grid{gap:10px!important}}
 
+
+/* Minimal Niche entrance: title, Enter, and the quick-access toggle only. */
+main:before,main:after,body:before,.niche-orbit,.eyebrow,.subline,.visual,.status,.footer{display:none!important}
+body{background:#fff!important}
+.hero{min-height:calc(100vh - 36px);min-height:calc(100dvh - 36px);padding:24px 0;justify-content:center;gap:0}
+h1{margin:0}
+.gate-button{margin-top:clamp(28px,5vh,46px)}
+.quick-access{margin-top:clamp(18px,3vh,26px)}
+
 </style>
 </head>
 <body>
