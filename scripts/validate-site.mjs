@@ -41,12 +41,12 @@ const required = [
   "const latestAssetsRevision='main'",
   'LUMIO_LIVE_BOOTSTRAPPED',
   'raw.githubusercontent.com/dhisjwhd-svg/LUMIO-OS/main/index.html',
-  "const repository=match[1],revision='main';",
+  "const repository=match[1],revision=match[2];",
   "activeProvider='raw'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-pages-3',
+  'Niche.html?v=20261218-niche-pages-4',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-3')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-4')) fail('README live URL must use the current Lumio release cache version');
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
@@ -105,7 +105,7 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
   'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
-  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-pages-3"';
+  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-pages-4"';
   if (!html.split(modulePrefix).some((part) => part.startsWith('main' + moduleSuffix))) {
     fail('App must launch from the versioned main-branch HTML module: ' + page);
   }
