@@ -844,181 +844,6 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 @media(prefers-reduced-motion:reduce){
  .directory.is-entering,.directory.is-leaving,.directory.is-entering *{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
 }
-
-/* Niche landing refinement: rounded-square geometry and balanced category labels. */
-#categoryLanding .landing-head{grid-template-columns:minmax(0,1fr) 156px;align-items:center;gap:clamp(18px,3vw,34px);margin-bottom:clamp(26px,3.5vw,38px)}
-#categoryLanding>.landing-head .niche-prompt{max-width:720px;font-size:clamp(50px,7.2vw,84px);line-height:.96;letter-spacing:-.085em}
-#categoryLanding .landing-visual{width:100%;max-width:156px;justify-self:end;padding:8px;border:1px solid #e9e4e1;border-radius:22px;background:linear-gradient(145deg,#fff,#faf7f6);box-shadow:0 12px 30px #24191d08}
-#categoryLanding .niche-composition{display:block;width:100%;height:auto}
-.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.category-card{display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr;align-items:center;justify-content:initial;column-gap:15px;min-height:158px;padding:34px 19px 18px;border-radius:18px;text-align:left}
-.category-index{position:absolute;top:17px;left:19px}
-.category-icon{grid-column:1;grid-row:1;width:56px;height:56px;margin:0;border-radius:16px}
-.category-copy{grid-column:2;grid-row:1;align-self:center;width:100%;min-width:0;padding:0 20px 0 0;gap:7px}
-.category-copy strong{display:block;font-size:clamp(18px,1.9vw,24px);line-height:1.08;letter-spacing:-.06em;overflow-wrap:normal;word-break:normal;text-wrap:balance}
-.category-card:nth-child(2) .category-copy strong{white-space:nowrap;font-size:clamp(17px,1.8vw,23px)}
-.category-copy small{display:block;max-width:190px;font-size:8px;line-height:1.65}
-.category-arrow{right:15px;top:15px;bottom:auto;width:27px;height:27px;border-radius:10px}
-.category-card:before{right:-58px;top:-100px;width:174px;height:174px;border-radius:26px;transform:rotate(18deg)}
-.category-card:hover:before{transform:scale(1.08) rotate(26deg)}
-@media(max-width:900px){
- .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .category-card{min-height:154px}
- .category-copy strong{font-size:clamp(18px,2.8vw,23px)}
-}
-@media(max-width:650px){
- #categoryLanding .landing-head{grid-template-columns:minmax(0,1fr) 84px;gap:12px}
- #categoryLanding>.landing-head .niche-prompt{font-size:clamp(40px,9vw,58px)}
- #categoryLanding .landing-visual{max-width:84px;padding:4px;border-radius:15px}
- .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .category-card{grid-template-columns:45px minmax(0,1fr);column-gap:10px;min-height:142px;padding:32px 12px 14px;border-radius:16px}
- .category-index{top:13px;left:13px;font-size:7px}
- .category-icon{width:44px;height:44px;border-radius:13px}
- .category-icon svg{width:29px;height:29px}
- .category-copy{padding-right:9px}
- .category-copy strong{font-size:clamp(15px,3.6vw,19px)}
- .category-card:nth-child(2) .category-copy strong{font-size:clamp(14px,3.35vw,18px)}
- .category-copy small{font-size:7px;line-height:1.55}
- .category-arrow{top:11px;right:11px;width:23px;height:23px;border-radius:8px}
-}
-@media(max-width:390px){
- .category-card{grid-template-columns:40px minmax(0,1fr);column-gap:8px;min-height:132px;padding-left:10px;padding-right:9px}
- .category-icon{width:40px;height:40px;border-radius:12px}
- .category-copy strong{font-size:15px}
- .category-card:nth-child(2) .category-copy strong{font-size:14px}
- .category-copy small{font-size:6.5px}
-}
-@media(prefers-reduced-motion:reduce){.category-card:before{transition:none!important}}
-
-
-/* Niche editorial directory home — category explorer is the first screen. */
-.hero{display:none!important}
-.directory,.directory.active{display:block;width:min(1120px,100%);margin:0 auto;padding:clamp(24px,4vw,54px) clamp(18px,3vw,34px) 34px;text-align:left;animation:nicheHomeIn .7s cubic-bezier(.16,1,.3,1) both}
-.dir-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 clamp(36px,5vw,62px);padding-bottom:16px;border-bottom:1px solid #e9e6e2;color:#8d8984;font:500 9px/1.4 "DM Mono",monospace;letter-spacing:.19em}
-.directory-brand,.directory-edition{display:flex;align-items:center;gap:10px}
-.directory-brand{color:#33302f}
-.directory-brand i,.directory-edition i,.landing-foot i{font-style:normal;color:#c28aa0}
-.landing-head{display:block;margin:0 0 clamp(28px,4vw,44px)}
-.landing-copy{min-width:0}
-.landing-kicker{display:flex;align-items:center;gap:10px;margin:0 0 17px;color:#8e8580;font:500 9px/1.5 "DM Mono",monospace;letter-spacing:.2em}
-.landing-kicker i{font-style:normal;color:#c28aa0}
-.landing-kicker-dot{width:7px;height:7px;border-radius:2px;background:#c28aa0;box-shadow:0 0 0 5px #c28aa018}
-#categoryLanding>.landing-head .niche-prompt{display:block;max-width:none;margin:0;color:#11100f;font:800 clamp(66px,10.2vw,122px)/.86 "Syne",sans-serif;letter-spacing:-.105em}
-#categoryLanding>.landing-head .niche-prompt .title-period{color:#c28aa0}
-.landing-description{max-width:560px;margin:18px 0 0;color:#77716d;font:400 11px/1.8 "DM Mono",monospace;letter-spacing:.005em}
-.landing-visual{display:none!important}
-.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0}
-.category-card{position:relative;isolation:isolate;display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:1fr;align-items:center;justify-content:initial;column-gap:17px;min-width:0;min-height:184px;padding:42px 24px 22px;border:1px solid #e7e3df;border-radius:20px;background:linear-gradient(145deg,#fff 0%,var(--card-wash,#fbf9f8) 100%);color:#151413;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 5px 18px #20191b05;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .35s}
-.category-card:before{content:"";position:absolute;z-index:-1;right:-42px;top:-76px;width:156px;height:156px;border:1px solid color-mix(in srgb,var(--card-accent,#c28aa0) 27%,white);border-radius:27px;transform:rotate(28deg);opacity:.75;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .3s}
-.category-card:after{content:"";position:absolute;z-index:-1;left:0;bottom:0;width:3px;height:0;background:var(--card-accent,#c28aa0);transition:height .32s cubic-bezier(.16,1,.3,1)}
-.category-card:nth-child(1){--card-accent:#c28aa0;--card-wash:#fcf8f9}
-.category-card:nth-child(2){--card-accent:#8998a8;--card-wash:#f8f9fa}
-.category-card:nth-child(3){--card-accent:#a996b8;--card-wash:#faf8fc}
-.category-card:nth-child(4){--card-accent:#c69c7c;--card-wash:#fcfaf7}
-.category-card:nth-child(5){--card-accent:#9aa58c;--card-wash:#f9faf7}
-.category-card:nth-child(6){--card-accent:#bd8e9d;--card-wash:#fcf8f9}
-.category-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--card-accent) 48%,#e7e3df);box-shadow:0 18px 38px #1813130d}
-.category-card:hover:before{transform:rotate(38deg) scale(1.12);opacity:1}
-.category-card:hover:after{height:42px}
-.category-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px}
-.category-index{position:absolute;top:17px;left:23px;align-self:auto;padding:0;color:#aaa19c;font:500 8px/1 "DM Mono",monospace;letter-spacing:.12em}
-.category-index i{font-style:normal;color:#c5bfba}
-.category-icon{grid-column:1;grid-row:1;display:grid;place-items:center;width:60px;height:60px;margin:0;border:1px solid #e4dfdc;border-radius:17px;background:#ffffffd9;color:#242220;box-shadow:0 5px 16px #20191b06;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s}
-.category-icon svg{width:34px;height:34px}
-.category-card:hover .category-icon{transform:translateY(-2px) rotate(-3deg);border-color:color-mix(in srgb,var(--card-accent) 45%,#e4dfdc)}
-.category-copy{grid-column:2;grid-row:1;display:grid;align-content:center;gap:8px;min-width:0;padding-right:15px}
-.category-copy strong{display:block;color:#171514;font:800 clamp(19px,2vw,27px)/1.04 "Syne",sans-serif;letter-spacing:-.065em;overflow-wrap:normal;word-break:normal;text-wrap:balance}
-.category-card:nth-child(2) .category-copy strong{white-space:nowrap;font-size:clamp(18px,1.9vw,25px)}
-.category-copy small{display:block;max-width:190px;color:#7d7772;font:400 9px/1.7 "DM Mono",monospace}
-.category-arrow{position:absolute;top:15px;right:17px;display:grid;place-items:center;width:29px;height:29px;border:1px solid #e9e4e0;border-radius:11px;background:#ffffffbd;color:#79736e;transition:transform .25s,border-color .25s,color .25s}
-.category-arrow svg{width:15px;height:15px}
-.category-card:hover .category-arrow{transform:translate(2px,-2px);border-color:var(--card-accent);color:#171514}
-.landing-foot{display:flex;justify-content:space-between;gap:14px;margin-top:24px;padding-top:15px;border-top:1px solid #e9e6e2;color:#a29a94;font:500 8px/1.5 "DM Mono",monospace;letter-spacing:.15em}
-@keyframes nicheHomeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.directory,.directory.active{width:min(760px,100%)}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-card{min-height:170px}}
-@media(max-width:620px){.directory,.directory.active{padding:20px 15px 26px}.dir-top{margin-bottom:36px;font-size:7px;letter-spacing:.12em}.directory-edition{font-size:6px}.landing-head{margin-bottom:25px}.landing-kicker{font-size:7px;margin-bottom:13px}#categoryLanding>.landing-head .niche-prompt{font-size:clamp(58px,13vw,82px)}.landing-description{font-size:9px;margin-top:12px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{grid-template-columns:44px minmax(0,1fr);column-gap:10px;min-height:146px;padding:35px 12px 15px;border-radius:16px}.category-index{top:14px;left:13px;font-size:7px}.category-icon{width:43px;height:43px;border-radius:13px}.category-icon svg{width:27px;height:27px}.category-copy{gap:6px;padding-right:5px}.category-copy strong{font-size:clamp(15px,3.7vw,19px)}.category-card:nth-child(2) .category-copy strong{font-size:clamp(14px,3.4vw,18px)}.category-copy small{font-size:7px;line-height:1.5}.category-arrow{top:10px;right:10px;width:23px;height:23px;border-radius:8px}.category-arrow svg{width:12px;height:12px}.landing-foot{margin-top:18px;font-size:6px;letter-spacing:.09em}}
-@media(max-width:370px){.category-card{grid-template-columns:38px minmax(0,1fr);column-gap:8px;padding-left:10px;padding-right:9px;min-height:136px}.category-icon{width:38px;height:38px;border-radius:11px}.category-copy strong{font-size:14px}.category-card:nth-child(2) .category-copy strong{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.category-card,.category-card:before,.category-card:after,.category-icon,.category-arrow{transition:none!important}.directory,.directory.active{animation:none!important}}
-
-
-/* Niche home refresh — the directory is the actual landing screen. */
-.hero{display:none!important}
-body{padding:0 28px 34px!important;background:#f8f8f5!important}
-body:before{opacity:.32;background-size:20px 20px}
-main{width:min(1180px,100%);padding-top:22px}
-main:before,main:after{width:clamp(62px,8vw,104px);height:clamp(62px,8vw,104px);opacity:.6}
-.directory,.directory.active{display:block!important;width:min(1080px,100%);margin:0 auto;padding:0 0 54px;animation:homeReveal .7s cubic-bezier(.16,1,.3,1) both!important}
-.dir-top{margin:0 0 clamp(42px,7vh,76px);padding:14px 2px 17px;border-bottom:1px solid #deded7;font-size:9px}
-.directory-edition{color:#a09f97}
-#categoryLanding>.landing-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 clamp(30px,5vh,50px);padding:0 0 26px;border-bottom:1px solid #e4e4de}
-.landing-copy{max-width:780px}
-.landing-kicker{margin-bottom:18px;font-size:9px;letter-spacing:.22em}
-#categoryLanding>.landing-head .niche-prompt{font-size:clamp(76px,12vw,138px);line-height:.82;letter-spacing:-.105em}
-.landing-description{max-width:540px;margin-top:21px;font-size:11px;line-height:1.8;color:#77776f}
-.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0}
-.category-card{
- --card-accent:#b78c9f;--card-tint:#f7eef2;
- position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 34px;
- grid-template-rows:auto 1fr;align-items:center;column-gap:17px;
- min-width:0;min-height:190px;padding:22px 21px;
- border:1px solid #e7e7e0;border-radius:23px;
- background:linear-gradient(145deg,#fff 0%,#fdfdfb 100%);
- box-shadow:0 8px 26px #17171306;
- text-align:left;overflow:hidden;isolation:isolate;
- transition:transform .34s cubic-bezier(.16,1,.3,1),border-color .28s,box-shadow .34s;
- animation:cardArrive .65s cubic-bezier(.16,1,.3,1) both;
-}
-.category-card:nth-child(1){--card-accent:#b88ca1;--card-tint:#f8eff3;animation-delay:.08s}
-.category-card:nth-child(2){--card-accent:#7e9aab;--card-tint:#eef4f7;animation-delay:.14s}
-.category-card:nth-child(3){--card-accent:#a68ab8;--card-tint:#f4eff8;animation-delay:.20s}
-.category-card:nth-child(4){--card-accent:#bd927c;--card-tint:#f8f1ed;animation-delay:.26s}
-.category-card:nth-child(5){--card-accent:#9a9a79;--card-tint:#f4f4ed;animation-delay:.32s}
-.category-card:nth-child(6){--card-accent:#8d91b5;--card-tint:#f0f1f8;animation-delay:.38s}
-.category-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 100% 0%,var(--card-tint),transparent 58%);opacity:.82;pointer-events:none}
-.category-card:after{content:"";position:absolute;right:-42px;bottom:-72px;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--card-accent) 22%,transparent);border-radius:25px;transform:rotate(22deg);pointer-events:none;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.category-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--card-accent) 48%,#deded7);box-shadow:0 20px 44px #17171310}
-.category-card:hover:after{transform:translate(-8px,-8px) rotate(32deg)}
-.category-index{position:relative;top:auto;left:auto;grid-column:1/-1;grid-row:1;margin:0 0 16px;color:#96958e;font-size:8px;letter-spacing:.17em}
-.category-index i{color:#c0bfb8;font-style:normal}
-.category-icon{position:relative;top:auto;right:auto;grid-column:1;grid-row:2;width:62px;height:62px;border:1px solid color-mix(in srgb,var(--card-accent) 20%,#e9e8e2);border-radius:19px;background:var(--card-tint);color:var(--card-accent);box-shadow:none}
-.category-icon svg{width:31px;height:31px}
-.category-copy{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:8px;min-width:0;padding:0}
-.category-copy strong{font:800 clamp(18px,2.1vw,25px)/1.08 "Syne",sans-serif;letter-spacing:-.065em;white-space:nowrap;overflow:visible}
-.category-copy small{font:400 9px/1.65 "DM Mono",monospace;color:#85847d}
-.category-card:nth-child(2) .category-copy strong{font-size:clamp(18px,2.1vw,25px)}
-.category-arrow{position:relative;top:auto;right:auto;grid-column:3;grid-row:2;width:32px;height:32px;border:1px solid #e9e8e2;border-radius:11px;background:#fff;color:#6d6c65}
-.category-arrow svg{width:15px;height:15px}
-.category-card:hover .category-arrow{background:#171715;color:#fff;border-color:#171715;transform:translate(2px,-2px)}
-.landing-foot{margin-top:26px;padding-top:17px;border-top:1px solid #e5e5df;color:#92918a;font-size:8px;letter-spacing:.16em}
-.quick-access{position:relative;right:auto;bottom:auto;z-index:2;margin:0 0 0 auto;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
-.quick-access-label{display:none}
-.quick-access-switch{width:58px;height:28px}
-.quick-access-switch.is-on .quick-access-knob{transform:translateX(28px)}
-@keyframes homeReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cardArrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-card{min-height:176px}.dir-top{margin-bottom:44px}}
-@media(max-width:560px){
- body{padding:0 15px 28px!important}main{padding-top:12px}
- main:before,main:after{width:48px;height:48px}
- .dir-top{margin-bottom:36px;padding:10px 0 14px;font-size:7px;letter-spacing:.1em}
- #categoryLanding>.landing-head{margin-bottom:25px;padding-bottom:22px}
- #categoryLanding>.landing-head .niche-prompt{font-size:clamp(65px,16vw,94px)}
- .landing-kicker{font-size:8px;margin-bottom:14px}
- .landing-description{font-size:9px;margin-top:15px}
- .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .category-card{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:9px;min-height:144px;padding:14px 11px;border-radius:17px}
- .category-index{grid-column:1/-1;margin-bottom:12px;font-size:7px}
- .category-icon{width:42px;height:42px;border-radius:13px}
- .category-icon svg{width:24px;height:24px}
- .category-copy{grid-column:2;gap:5px}
- .category-copy strong,.category-card:nth-child(2) .category-copy strong{font-size:clamp(13px,3.5vw,17px);letter-spacing:-.055em}
- .category-copy small{font-size:7px;line-height:1.45}
- .category-arrow{display:none}
- .landing-foot{font-size:6px;letter-spacing:.09em}
-}
-@media(max-width:365px){.category-grid{grid-template-columns:1fr}.category-card{min-height:116px;grid-template-columns:48px minmax(0,1fr);padding:13px 15px}.category-icon{width:46px;height:46px}.category-copy strong,.category-card:nth-child(2) .category-copy strong{font-size:18px}}
-@media(prefers-reduced-motion:reduce){.directory,.category-card{animation:none!important;transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -1080,18 +905,62 @@ main:before,main:after{width:clamp(62px,8vw,104px);height:clamp(62px,8vw,104px);
     <span class="quick-access-knob" aria-hidden="true"></span>
   </button>
 </div>
-
 </section>
-<section class="directory active" id="nicheDirectory" aria-label="Niche categories">
-<div class="dir-top"><span class="directory-brand">LUMIO <i>/</i> CURATED SPACES</span><span class="directory-edition">THE INTEREST DIRECTORY <i>·</i> 06 SPACES</span></div>
+<section class="directory" id="nicheDirectory" aria-label="Niche categories">
+<div class="dir-top"><span></span><button class="back" id="backToNiche" type="button">← Back</button></div>
 <div id="categoryLanding">
 <div class="landing-head">
  <div class="landing-copy">
-  <span class="landing-kicker"><span class="landing-kicker-dot"></span> LUMIO <i>/</i> CURATED SPACES</span>
-  <h2 class="niche-prompt">Niches<span class="title-period">.</span></h2>
-  <p class="landing-description">One home for everything you're into. Explore your world.</p>
+  <span class="landing-kicker"><span class="landing-kicker-dot"></span> 01 / EXPLORE COLLECTIONS</span>
+  <h2 class="niche-prompt">Find your <span>niche.</span></h2>
+  <p class="landing-description">A space for every side of you. Explore the things you use, watch, play, read, and love.</p>
  </div>
-</div>
+ <div class="landing-visual" aria-hidden="true">
+  <svg class="niche-composition" viewBox="0 0 560 390" fill="none" role="presentation">
+   <defs>
+    <linearGradient id="geoRose" x1="80" y1="50" x2="460" y2="340"><stop stop-color="#d9b5c2"/><stop offset="1" stop-color="#a47c90"/></linearGradient>
+    <linearGradient id="geoPaper" x1="110" y1="60" x2="420" y2="320"><stop stop-color="#fff"/><stop offset="1" stop-color="#f5eff1"/></linearGradient>
+    <filter id="geoShadow" x="0" y="0" width="560" height="390" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+   </defs>
+   <!-- technical grid and construction lines -->
+   <path d="M26 70H520M26 126H520M26 182H520M26 238H520M26 294H520M82 22V356M138 22V356M194 22V356M250 22V356M306 22V356M362 22V356M418 22V356M474 22V356" stroke="#d9d2d2" stroke-opacity=".48" stroke-width="1"/>
+   <path d="M26 182H520M306 22V356" stroke="#a98495" stroke-opacity=".62" stroke-dasharray="4 7"/>
+   <path d="M48 320 168 200 254 246 380 98 506 174" stroke="url(#geoRose)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="168" cy="200" r="4" fill="#bd8da0"/><circle cx="254" cy="246" r="4" fill="#8e9aa9"/><circle cx="380" cy="98" r="4" fill="#bd8da0"/>
+   <!-- layered rectangular panels -->
+   <g transform="rotate(-8 270 190)">
+    <rect x="119" y="79" width="294" height="224" rx="5" fill="#d9c7ce" opacity=".35"/>
+    <rect x="108" y="66" width="294" height="224" rx="5" fill="#fff" stroke="#bfb5b6" stroke-width="1.2"/>
+    <rect x="122" y="80" width="266" height="196" rx="2" fill="url(#geoPaper)" stroke="#e4dadd"/>
+    <path d="M139 105H371M139 116H303" stroke="#d5cbd0"/>
+    <rect x="139" y="135" width="108" height="92" rx="2" fill="#f2e5ea" stroke="#d7c0ca"/>
+    <rect x="259" y="135" width="112" height="42" rx="2" fill="#fff" stroke="#ded5d8"/>
+    <rect x="259" y="185" width="112" height="42" rx="2" fill="#f7f4f3" stroke="#ded5d8"/>
+    <path d="M151 210 176 181 197 193 226 153" stroke="#b98298" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M151 241H245M259 241H333M151 252H215M259 252H350" stroke="#bcb2b4" stroke-width="2" stroke-linecap="round"/>
+    <rect x="139" y="261" width="232" height="5" fill="#e8dfe2"/>
+   </g>
+   <g transform="translate(345 208)">
+    <rect x="10" y="10" width="112" height="112" rx="3" fill="#d8c3cb" opacity=".4"/>
+    <rect width="112" height="112" rx="3" fill="#171615"/>
+    <path d="M20 28H92V84H20Z" stroke="#fff" stroke-opacity=".8"/>
+    <path d="M30 72 48 51 62 62 82 39" stroke="#d6a9ba" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M30 94H82" stroke="#fff" stroke-opacity=".55"/>
+   </g>
+   <!-- offset frames and corner marks -->
+   <rect x="34" y="36" width="76" height="58" stroke="#b98b9e" stroke-width="1.2"/>
+   <path d="M34 50V36H50M94 36h16v16M34 80v14h16M94 94h16V80" stroke="#b98b9e" stroke-width="1.4"/>
+   <rect x="428" y="42" width="92" height="64" stroke="#cfc3c6"/>
+   <path d="M444 58h58M444 70h38M444 82h48" stroke="#b7a8ad" stroke-width="2"/>
+   <path d="M50 338H176M50 332v12M176 332v12M450 144h58M450 138v12M508 138v12" stroke="#b9a8ae" stroke-width="1.2"/>
+   <circle cx="478" cy="270" r="31" stroke="#c7a4b2" stroke-dasharray="3 5"/>
+   <circle cx="478" cy="270" r="17" stroke="#9d8290"/>
+   <path d="M478 260v20M468 270h20" stroke="#9d8290" stroke-width="1.5"/>
+   <g fill="#b98b9e"><circle cx="34" cy="182" r="3"/><circle cx="520" cy="182" r="3"/><circle cx="306" cy="22" r="3"/></g>
+  </svg>
+  <div class="visual-caption"><span>EXPLORE / CONNECT / DISCOVER</span><span>01 — 06</span></div>
+ </div>
+ </div>
 <div class="category-grid">
 <button class="category-card" data-category="apps" aria-label="Explore Apps"><span class="category-index">01 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="26" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="27" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M29 33.5h9M33.5 29v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Apps</strong><small>Tools for your digital life</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <button class="category-card" data-category="devices" aria-label="Explore Devices"><span class="category-index">02 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="5.5" y="9" width="24" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 32h30l-2.5 4h-25L2.5 32Z" stroke="currentColor" stroke-width="1.7"/><rect x="34" y="13" width="9" height="22" rx="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="category-copy"><strong>Devices</strong><small>Hardware, gear &amp; setups</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -1100,7 +969,7 @@ main:before,main:after{width:clamp(62px,8vw,104px);height:clamp(62px,8vw,104px);
 <button class="category-card" data-category="music" aria-label="Explore Music and Artists"><span class="category-index">05 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M29 8v23.5a6.5 6.5 0 1 1-3-5.5V14l14-3v17.5a6.5 6.5 0 1 1-3-5.5V8l-8 1.7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 14.5 40 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Music &amp; Artists</strong><small>Sound, artists &amp; inspiration</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <button class="category-card" data-category="books" aria-label="Explore Manga and Books"><span class="category-index">06 <i>/ 06</i></span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M7 10.5c7-2.8 13-1.6 17 2.3v27c-4-3.9-10-5.1-17-2.3v-27Zm34 0c-7-2.8-13-1.6-17 2.3v27c4-3.9 10-5.1 17-2.3v-27Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 17c3-.8 6-.5 9 1m-9 5c3-.8 6-.5 9 1m15-7c-3-.8-6-.5-9 1m9 5c-3-.8-6-.5-9 1" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="category-copy"><strong>Manga &amp; Books</strong><small>Pages, panels &amp; new worlds</small></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 </div>
-<div class="landing-foot"><span>CURATED BY LUMIO</span><span>ONE HOME <i>·</i> MANY INTERESTS</span></div>
+<div class="landing-foot"><span>CURATED BY LUMIO</span><span>ONE HOME · MANY INTERESTS</span></div>
 </div>
 <div class="category-detail" id="categoryDetail" hidden><div class="detail-heading"><button class="back detail-back" id="backToCategories" type="button">← Niches</button></div><h2 id="detailTitle">Apps</h2><div class="dir-rule"></div>
 <div class="category-panel" data-panel="apps" hidden>
