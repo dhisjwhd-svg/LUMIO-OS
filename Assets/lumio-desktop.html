@@ -798,7 +798,7 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
  if(!brand||!gate||!form||!field||!error||!cancel)return;
  const enterButton=form.querySelector('.niche-enter');
  let taps=0,resetTimer=null,opening=false;
- const nicheUrl="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@e408dfe7044e986b9c4b500e6f103db08b12e020/apps/Niche.html?v=20261218-ribbon-local-1";
+ const nicheUrl="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@e408dfe7044e986b9c4b500e6f103db08b12e020/apps/Niche.html?v=20261218-ribbon-offline-2";
  const launchNiche=()=>{
   if(typeof window.openLumioModule==='function')window.openLumioModule(nicheUrl,'Niches');
   else{error.textContent='Lumio is still loading. Please try again.';error.classList.remove('is-opening');}
@@ -852,5 +852,14 @@ html.reduce-motion,html.reduce-motion *,html.reduce-motion *:before,html.reduce-
 </script>
 <!-- Niche proportional layout pass -->
 <!-- Anilaunch app integration build -->
+
+<script>
+// Cache the locally hosted Ribbon Hero poster for repeat offline visits.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/LUMIO-OS/service-worker.js', { scope: '/LUMIO-OS/' }).catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
