@@ -1,4 +1,4 @@
-name: Deploy Lumio to GitHub Pages
+name: Build and deploy Lumio
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,19 +22,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Lumio registry and synchronize entrypoints
+        run: node scripts/build-lumio.mjs
+
+      - name: Commit generated entrypoints and manifests
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add main.html Assets/lumio-desktop.html generated/app-manifest.json generated/asset-manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync Lumio build outputs [skip ci]"
+            git push
+          else
+            echo "Generated outputs are already up to date."
+          fi
+
       - name: Validate Lumio before publishing
         run: node scripts/validate-site.mjs
+
       - name: Configure Pages
-        uses: actions/configure-pages@v6.0.0
+        uses: actions/configure-pages@v5
+
       - name: Upload site
-        uses: actions/upload-pages-artifact@v5.0.1
+        uses: actions/upload-pages-artifact@v3
         with:
           name: lumio-pages-${{ github.run_id }}
           path: .
           include-hidden-files: true
+
       - name: Deploy site
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@v4
         with:
           artifact_name: lumio-pages-${{ github.run_id }}
