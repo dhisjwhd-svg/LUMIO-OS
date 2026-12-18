@@ -521,7 +521,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   });
   filter();
  }
- function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';update.hidden=true;frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
+ function launchCustomApp(app){activeModule=app.url;activeTitle=app.name;startAppSession(activeTitle,activeModule,true);saveRecentApp(activeTitle,activeModule,true);title.textContent=app.name;update.hidden=true;viewer.classList.remove('tff-mode','spotify-mode');document.getElementById('viewerHome').hidden=false;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';status.textContent='Opening custom app…';update.hidden=true;frame.removeAttribute('srcdoc');frame.onload=()=>{status.textContent='Connected to custom app';};frame.src=app.url;}
  document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>openTool(b.dataset.tool)));
  document.getElementById('toolClose').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')});
  overlay.addEventListener('click',e=>{if(e.target===overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true')}});
@@ -632,7 +632,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    frame.onerror=()=>{status.textContent='This app could not be loaded from '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};
    loadAppDocument(url);
  };
- function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';activeProvider='jsdelivr';update.hidden=true;document.body.style.overflow='';}
+ function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.removeAttribute('srcdoc');frame.src='about:blank';activeModule='';activeProvider='jsdelivr';update.hidden=true;document.body.style.overflow='';}
  function refreshApp(){if(activeModule){status.textContent='Reloading app…';loadAppDocument(activeModule);}}
  function isSupportedAssetUrl(url){return typeof url==='string'&&/^https:\/\/(?:raw\.githack\.com|raw\.githubusercontent\.com|cdn\.jsdelivr\.net)\/.*dhisjwhd-svg\/(?:lumio-assets|LUMIO-OS)(?:@|\/)/i.test(url);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
