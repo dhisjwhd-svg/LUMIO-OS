@@ -1776,6 +1776,51 @@ h1{font-size:clamp(68px,15vw,104px)}
  #categoryLanding .category-card,#categoryDetail .apps-library-card,#categoryDetail .app-link-card{transition:none!important}
 }
 
+
+/* FIX: keep category names horizontal and give copy the full card width. */
+.category-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  min-width:0!important;
+}
+.category-index{align-self:flex-start!important;flex:0 0 auto!important}
+.category-icon{flex:0 0 auto!important}
+.category-copy{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  flex:0 0 auto!important;
+  padding:0 38px 0 0!important;
+  margin:0!important;
+  writing-mode:horizontal-tb!important;
+}
+.category-copy strong,.category-copy small{
+  display:block!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+}
+.category-copy strong{
+  font-size:clamp(19px,2vw,25px)!important;
+  line-height:1.08!important;
+  letter-spacing:-.055em!important;
+}
+.category-copy small{font-size:9px!important;line-height:1.65!important}
+@media(max-width:650px){
+  .category-card{min-height:178px!important}
+  .category-copy{padding-right:30px!important}
+  .category-copy strong{font-size:clamp(17px,4vw,21px)!important}
+  .category-copy small{font-size:8px!important}
+}
+
 </style>
 </head>
 <body>
