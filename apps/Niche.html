@@ -172,9 +172,14 @@ h1 span{animation-duration:.95s}
 .dir-steps li{align-items:baseline;padding:3px 0;color:#686860}
 .dir-steps li:before{font-weight:500;letter-spacing:.1em}
 .dir-footer{padding-top:20px;border-color:#e3e3dd;font-size:8px;letter-spacing:.16em}
-.quick-access{border-color:#e2e2dc;background:#ffffffed;box-shadow:0 12px 35px #0000000c}
-.quick-access-switch{outline-offset:4px}
-.quick-access-label{font-size:8px;letter-spacing:.17em}
+/* Quick Access sits quietly beneath the gate controls instead of floating over content. */
+.quick-access{position:relative;right:auto;bottom:auto;z-index:2;width:max-content;max-width:calc(100% - 24px);margin:26px auto 0;gap:11px;padding:7px 9px 7px 12px;border-color:#ecece7;background:#ffffffc9;box-shadow:0 4px 18px #00000006;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.82;transition:opacity .2s,border-color .2s,box-shadow .2s}
+.quick-access:hover,.quick-access:focus-within{opacity:1;border-color:#d9d9d2;box-shadow:0 8px 22px #00000009}
+.quick-access-switch{outline-offset:3px;width:62px;height:28px}
+.quick-access-knob{width:20px;height:20px}
+.quick-access-switch.is-on .quick-access-knob{transform:translateX(34px)}
+.quick-access-label{font-size:7px;letter-spacing:.15em}
+@media(max-width:600px){.quick-access{margin-top:22px;padding:6px 8px 6px 11px}.quick-access-label{font-size:7px}}
 @media(max-width:700px){
  body{padding:22px 18px 74px}
  main{min-height:calc(100svh - 96px)}
@@ -239,15 +244,14 @@ h1 span{animation-duration:.95s}
     </article>
   </div>
   <div class="dir-footer"><span>THE FORGED FLOWERS</span><span>LUMIO / INDEX 01</span></div>
-</section>
-<div class="footer" aria-hidden="true"><span>LUMIO / INDEX 01</span><span>ACCESS BY INVITATION</span></div>
-
 <div class="quick-access" id="quickAccess" aria-label="Niche quick access setting">
   <span class="quick-access-label">QUICK ACCESS</span>
   <button class="quick-access-switch" id="quickAccessSwitch" type="button" aria-pressed="false" aria-label="Remember this device">
     <span class="quick-access-state" id="quickAccessState">OFF</span><span class="quick-access-knob" aria-hidden="true"></span>
   </button>
 </div>
+</section>
+<div class="footer" aria-hidden="true"><span>LUMIO / INDEX 01</span><span>ACCESS BY INVITATION</span></div>
 </main>
 <script>
 (()=> {
