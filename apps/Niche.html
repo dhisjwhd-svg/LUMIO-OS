@@ -1693,6 +1693,89 @@ h1{font-size:clamp(68px,15vw,104px)}
 }
 @media(prefers-reduced-motion:reduce){.hero .quick-access-switch,.hero .quick-access-knob{transition:none!important}}
 
+
+/* Niche layout system — shared proportions across every category and detail view. */
+#nicheDirectory{width:min(1120px,100%);margin:0 auto;padding:clamp(18px,3vw,34px) clamp(16px,3vw,34px) 64px}
+#nicheDirectory .dir-top{min-height:42px;margin:0 0 clamp(18px,2.5vw,28px)}
+#categoryLanding,#categoryDetail{width:100%;max-width:1040px;margin-inline:auto;min-width:0}
+#categoryLanding .landing-head{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important;gap:clamp(22px,3.4vw,40px)!important;min-height:0!important;padding:clamp(24px,3.4vw,40px)!important;margin:0 0 clamp(22px,3vw,32px)!important;border-radius:20px!important}
+#categoryLanding .landing-copy{min-width:0;align-self:center}
+#categoryLanding .niche-prompt{font-size:clamp(38px,5.4vw,64px);line-height:.98;letter-spacing:-.075em}
+#categoryLanding .landing-description{max-width:430px;font-size:clamp(10px,.9vw,12px);line-height:1.8}
+#categoryLanding .landing-visual{width:100%;min-width:0;max-width:500px;align-self:center}
+#categoryLanding .niche-composition{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+#categoryLanding .visual-caption{display:flex;justify-content:space-between;gap:12px;font-size:8px;letter-spacing:.12em}
+#categoryLanding .category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+#categoryLanding .category-card{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 28px;grid-template-rows:auto 1fr;align-items:center;column-gap:14px;row-gap:12px;min-width:0;min-height:148px;padding:clamp(16px,2vw,22px);border-radius:16px}
+#categoryLanding .category-index{grid-column:1/-1;grid-row:1;font-size:8px}
+#categoryLanding .category-icon{grid-column:1;grid-row:2;width:44px;height:44px;display:grid;place-items:center}
+#categoryLanding .category-copy{grid-column:2;grid-row:2;min-width:0}
+#categoryLanding .category-copy strong{font-size:clamp(16px,1.7vw,20px)}
+#categoryLanding .category-copy small{display:block;margin-top:5px;font-size:9px;line-height:1.55}
+#categoryLanding .category-arrow{grid-column:3;grid-row:2;justify-self:end;width:26px;height:26px}
+#categoryDetail{padding-bottom:clamp(28px,5vw,56px)}
+#categoryDetail>.detail-heading{margin:0 0 16px}
+#categoryDetail>h2{font-size:clamp(38px,5.8vw,64px);line-height:1;letter-spacing:-.075em}
+#categoryDetail>.dir-rule{margin:14px 0 clamp(22px,3vw,32px)}
+#categoryDetail .category-panel{width:100%;max-width:960px;margin-inline:auto}
+#categoryDetail .app-shelf,#categoryDetail .synthetiq-page,#categoryDetail .shionami-page{width:100%;max-width:900px;margin-inline:auto}
+#categoryDetail .apps-library-hero{min-height:160px;padding:clamp(22px,3vw,34px);border-radius:18px}
+#categoryDetail .apps-library-copy h3{font-size:clamp(32px,4.2vw,46px)}
+#categoryDetail .apps-library-copy p{max-width:420px;font-size:10px;line-height:1.7}
+#categoryDetail .apps-library-art{width:clamp(84px,11vw,116px);height:clamp(84px,11vw,116px);flex:0 0 auto}
+#categoryDetail .apps-library-toolbar{margin:18px 0 14px}
+#categoryDetail .apps-card-grid{gap:clamp(10px,1.4vw,15px)}
+#categoryDetail .apps-library-card{min-height:116px;border-radius:15px}
+#categoryDetail .synthetiq-page,#categoryDetail .shionami-page{padding-bottom:clamp(28px,4vw,44px)}
+#categoryDetail .synthetiq-top{margin-bottom:clamp(16px,2.2vw,22px);padding-bottom:12px}
+#categoryDetail .synthetiq-hero,#categoryDetail .shionami-hero{grid-template-columns:clamp(76px,9vw,96px) minmax(0,1fr);gap:clamp(16px,2.5vw,24px);padding:clamp(20px,3vw,32px);border-radius:18px}
+#categoryDetail .synthetiq-icon,#categoryDetail .shionami-large-mark{width:clamp(76px,9vw,96px);height:clamp(76px,9vw,96px);border-radius:20px}
+#categoryDetail .synthetiq-hero h3,#categoryDetail .shionami-hero h3{font-size:clamp(25px,3.4vw,36px);line-height:1.05}
+#categoryDetail .synthetiq-hero p,#categoryDetail .shionami-hero p{max-width:650px;font-size:10px;line-height:1.8}
+#categoryDetail .app-link-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 24px}
+#categoryDetail .app-link-card{min-height:68px;padding:12px;border-radius:12px}
+#categoryDetail .app-guide-section,#categoryDetail .tutorials-section{margin:14px 0;padding:clamp(18px,2.6vw,26px);border-radius:15px}
+#categoryDetail .app-section-heading h4{font-size:clamp(20px,2.6vw,27px)}
+#categoryDetail .repo-box{gap:12px;padding:13px;border-radius:11px}
+#categoryDetail .shionami-feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#categoryDetail .shionami-feature-list>*{min-width:0}
+#categoryDetail .shionami-source-list{width:100%}
+@media(max-width:820px){
+ #categoryLanding .landing-head{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)!important}
+ #categoryLanding .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #categoryDetail .app-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ #nicheDirectory{padding:12px 12px 38px}
+ #categoryLanding .landing-head{grid-template-columns:1fr!important;gap:18px!important;padding:22px!important}
+ #categoryLanding .landing-visual{width:min(100%,390px);justify-self:center}
+ #categoryLanding .niche-composition{max-height:250px}
+ #categoryLanding .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #categoryLanding .category-card{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto;min-height:132px;padding:13px;gap:10px}
+ #categoryLanding .category-index{grid-column:1/-1;grid-row:1}
+ #categoryLanding .category-icon{grid-column:1;grid-row:2;width:34px;height:34px}
+ #categoryLanding .category-copy{grid-column:2;grid-row:2}
+ #categoryLanding .category-arrow{display:none}
+ #categoryLanding .category-copy strong{font-size:16px}
+ #categoryLanding .category-copy small{font-size:8px}
+ #categoryDetail>h2{font-size:clamp(34px,9vw,48px)}
+ #categoryDetail .apps-library-hero{min-height:0;padding:20px}
+ #categoryDetail .apps-library-art{width:72px;height:72px}
+ #categoryDetail .apps-card-grid{grid-template-columns:1fr}
+ #categoryDetail .synthetiq-hero,#categoryDetail .shionami-hero{grid-template-columns:1fr;gap:14px;padding:20px}
+ #categoryDetail .synthetiq-icon,#categoryDetail .shionami-large-mark{width:68px;height:68px;border-radius:16px}
+ #categoryDetail .app-link-grid{grid-template-columns:1fr}
+ #categoryDetail .shionami-feature-list{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ #categoryLanding .category-grid{grid-template-columns:1fr}
+ #categoryLanding .category-card{min-height:112px;grid-template-columns:42px minmax(0,1fr)}
+ #categoryLanding .category-icon{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ #categoryLanding .category-card,#categoryDetail .apps-library-card,#categoryDetail .app-link-card{transition:none!important}
+}
+
 </style>
 </head>
 <body>
