@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-studio-1',
+  'Niche.html?v=20261218-niche-opening-2',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-studio-1')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-opening-2')) fail('README live URL must use the current Lumio release cache version');
 
 const viewerMarkupIndex = html.indexOf('<section class="viewer"');
 const mainCloseIndex = html.indexOf('</main>');
@@ -82,7 +82,9 @@ for (const token of ['Enter', 'id="nicheDirectory"', 'editorialRise', 'heroExit'
 
 for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-category=\"music\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","data-panel=\"music\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
 if (!niche.includes('Synthetiq Player') || !niche.includes('Shionami')) fail('Niche Apps page must retain Synthetiq Player and Shionami detail pages');
-if (!niche.includes('landing-index') || !niche.includes('landing-foot') || !niche.includes('EXPLORE COLLECTIONS')) fail('Niche Studio landing design is missing its editorial header or collection index');
+if (niche.includes('class="landing-index"') || niche.includes('>06</strong>')) fail('Niche landing must not show the collection counter');
+if (!niche.includes('hero-art') || !niche.includes('visual-caption')) fail('Niche opening screen must include the refreshed SVG hero artwork');
+if (!niche.includes('landing-foot') || !niche.includes('EXPLORE COLLECTIONS')) fail('Niche Studio landing design is missing its editorial header');
 if ((niche.match(/class="category-card" data-category=/g) || []).length !== 6) fail('Niche Studio must preserve exactly six category cards');
 if (!/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/.test(niche) || !niche.includes('prefers-reduced-motion:reduce')) fail('Niche Studio responsive grid or reduced-motion support is missing');
 if (niche.includes('data-launch=') || niche.includes('<a class="resource-card') || niche.includes('<button class="resource-card')) fail('Niche category sections must remain empty of app buttons and links');
