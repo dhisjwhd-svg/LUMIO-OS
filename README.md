@@ -4,39 +4,46 @@ A browser-based app hub and desktop-style launcher built with HTML, CSS, JavaScr
 
 **Live site:** https://dhisjwhd-svg.github.io/LUMIO-OS/
 
-## Current home screen
+## Source of truth
 
-The GitHub Pages site is served from `index.html`. It includes:
+- `index.html` is the only canonical desktop source.
+- `main.html` and `Assets/lumio-desktop.html` are generated copies; do not edit them independently.
+- GitHub Actions rebuilds both copies whenever `main` changes.
 
-- A responsive Lumio home screen with a floating featured-app display.
-- Searchable app cards for Netflix, Spotify, Steam, Synthetiq Player, Discord, and Directory.
-- A The Forged Flowers page inside the Lumio app viewer.
-- A Synthetiq Player companion page with official mobile-store links and module-import instructions (the native player itself runs on mobile, not inside the browser desktop).
-- A Nest document shortcut that opens the saved Google Docs archive.
-- TikTok and Instagram profile links.
-- Recently opened app shortcut and a live clock/date card.
-- Settings for light/dark appearance, accent color, reduced motion, dashboard clock, and compact cards.
-- An App Store panel for adding up to 30 custom HTTPS web-app links to the local browser library.
-- Activity tracking for Lumio app launches, session duration, and library actions, with JSON export/import and clear-history controls.
+## Automatic build system
 
-## How it works
+Every push to `main` runs `scripts/build-lumio.mjs` before validation and deployment. It recursively discovers HTML modules under `apps/`, including nested folders; reads optional metadata into `generated/app-manifest.json`; indexes files under `assets/` and `Assets/` into `generated/asset-manifest.json`; regenerates the secondary entrypoints from `index.html`; commits generated outputs back to the repository; and deploys only after validation.
 
-Lumio runs in the browser; it does not replace the computer's operating system. Preferences, custom app links, recent-app state, and activity history are stored locally in the browser. They are not synced to a server by this page.
+The build uses Node's built-in modules only. No package install or external service is required.
 
-App modules and artwork are hosted separately in the [lumio-assets repository](https://github.com/dhisjwhd-svg/lumio-assets). Some external sites may refuse to load inside an embedded frame or may require their own sign-in and permissions.
+## Adding an app
 
-## Project files
+Add an HTML page anywhere under `apps/`. It is automatically discovered on the next push. Optional metadata can be placed in `lumio.app.json` in the app folder, or in a same-name `.lumio.json` beside a single HTML file.
 
-- `index.html` — canonical GitHub Pages entry point.
-- `main.html` — kept in sync with the live entry point for direct links.
-- `Assets/lumio-desktop.html` — kept in sync with the live entry point.
-- `.github/workflows/pages.yml` — validates and publishes the repository to GitHub Pages using current official Actions releases.
+Example metadata:
 
-## Updating Lumio
+```json
+{
+  "id": "my-app",
+  "name": "My App",
+  "category": "media",
+  "icon": "assets/apps/my-app.svg",
+  "description": "A short description",
+  "launchable": true,
+  "desktop": false
+}
+```
 
-Edit `index.html` for home-screen changes. When updating the launcher, keep `main.html` and `Assets/lumio-desktop.html` synchronized so direct links do not serve an older interface. App modules and image assets belong in the [lumio-assets repository](https://github.com/dhisjwhd-svg/lumio-assets).
+Use a unique `id`. The `desktop` flag is opt-in so private pages and internal modules do not suddenly appear as desktop cards. Discovery updates the registry; adding a visible desktop card remains an intentional UI change.
 
+## Adding assets
 
-## Source-of-truth note
+Put files in `assets/` or `Assets/`. Nested folders are scanned automatically. The asset manifest records each relative path, file type, and byte size.
 
-The deployed home page is self-contained in `index.html`; `main.html` and `Assets/lumio-desktop.html` are synchronized copies. The older `Assets/lumio-enhancements.css`, `Assets/lumio-enhancements.js`, and `Assets/lumio-pc.css` files are legacy experiments and are intentionally not loaded by the current page because their selectors target a different desktop layout. Do not add them as stylesheets or scripts unless they are first ported and tested against the current markup.
+## Validation and deployment
+
+The build fails safely if the canonical HTML is incomplete, metadata JSON is invalid, or app IDs collide. The existing validator checks the desktop, app viewer, Niche gate, unique IDs, JavaScript syntax, and generated manifest paths. GitHub Pages deploys only after both stages pass.
+
+## Browser behavior
+
+Lumio runs in the browser; it does not replace the computer's operating system. Preferences, custom app links, recent-app state, and activity history are stored locally in the browser. External sites may refuse to load inside embedded frames or require their own sign-in and permissions.
