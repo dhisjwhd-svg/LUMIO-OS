@@ -34,6 +34,7 @@ for (const token of required) {
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
+if (!niche.includes('id="quickAccessSwitch"')) fail('Niche quick-access toggle is missing');
 if (!/font-weight:800/.test(niche) || !/\.line-sweep/.test(niche) || !/editorialDraw/.test(niche)) fail('Niche bold title or drawn animated lines are missing');
 if ((niche.match(/<i style=/g) || []).length !== 12) fail('Niche page must contain 12 varied geometric blocks');
 for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
