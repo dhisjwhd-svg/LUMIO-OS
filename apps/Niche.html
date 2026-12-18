@@ -844,6 +844,44 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 @media(prefers-reduced-motion:reduce){
  .directory.is-entering,.directory.is-leaving,.directory.is-entering *{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
 }
+
+/* HOME SCREEN ONLY — Lumio Niche title landing */
+body:has(.hero:not(.hidden)){background:#101013;color:#f7f5f3;transition:background .55s ease}
+body:has(.hero:not(.hidden)):before{opacity:.16;background-image:radial-gradient(#d8cbd0 .7px,transparent .7px);background-size:22px 22px}
+body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after{border-color:#ffffff36;opacity:.7}
+.hero{position:relative;isolation:isolate;overflow:hidden;width:calc(100% + 56px);min-height:100dvh;margin:-18px -28px;padding:clamp(38px,7vh,78px) 28px clamp(26px,4vh,42px);background:radial-gradient(ellipse at 50% 48%,#252126 0%,#17171b 43%,#101013 78%);color:#f7f5f3}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:49%;width:min(78vw,900px);height:clamp(250px,43vh,430px);border:1px solid #d7c4cc30;border-radius:34px;transform:translate(-50%,-50%) rotate(-4deg);box-shadow:0 0 0 18px #ffffff04,0 0 0 38px #ffffff03;animation:homeFrameDrift 12s ease-in-out infinite alternate}
+.hero:after{width:min(73vw,840px);height:clamp(226px,39vh,390px);border-color:#d6b3c322;border-radius:27px;transform:translate(-50%,-50%) rotate(3deg);animation-delay:-5s}
+.hero .niche-orbit{display:none}
+.hero .eyebrow{position:relative;z-index:1;color:#c9bfc2;letter-spacing:.3em}
+.hero .eyebrow:before,.hero .eyebrow:after{background:linear-gradient(90deg,transparent,#c9a5b5)}
+.hero h1{position:relative;z-index:1;color:#fff;text-shadow:0 12px 55px #0008;font-size:clamp(84px,14vw,184px);letter-spacing:-.12em}
+.hero h1 span{animation:homeLetterIn .95s cubic-bezier(.16,1,.3,1) both}
+.hero .subline{position:relative;z-index:1;color:#c5babe;letter-spacing:.2em}
+.hero .visual{position:relative;z-index:1;width:min(880px,94vw);margin:clamp(12px,2.4vh,25px) auto 0}
+.hero .hero-art{max-height:min(34vh,330px);filter:drop-shadow(0 22px 38px #0007)}
+.hero .visual-caption{border-color:#ffffff25;color:#a99da2}
+.hero .gate-button{position:relative;z-index:2;min-width:214px;min-height:56px;border:1px solid #e4d3da;background:#f5edf0;color:#171317;border-radius:15px;box-shadow:0 15px 42px #0007,inset 0 1px #fff;transition:transform .28s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .25s}
+.hero .gate-button:hover{background:#fff;transform:translateY(-4px);box-shadow:0 22px 52px #0009}
+.hero .gate-button .dot{background:#a8788d;box-shadow:0 0 0 4px #a8788d24}
+.hero .gate-button:focus-visible{outline-color:#d8b8c5}
+.hero .status{color:#e5dce0}
+.hero .quick-access{border-color:#ffffff26;background:#ffffff0c;box-shadow:0 10px 28px #0003;backdrop-filter:blur(16px)}
+.hero .quick-access-label{color:#c9bfc2}
+.hero .quick-access-switch{border-color:#ffffff35;background:#ffffff18;color:#eee}
+.hero .quick-access-switch.is-on{background:#f4eaf0;border-color:#f4eaf0;color:#171317}
+@keyframes homeFrameDrift{from{margin-top:-7px}to{margin-top:8px}}
+@keyframes homeLetterIn{0%{opacity:0;filter:blur(9px);transform:translateY(22px) scale(.97)}72%{opacity:1;filter:blur(0);transform:translateY(-3px) scale(1.015)}100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+ .hero{width:calc(100% + 28px);margin:-12px -14px;min-height:100dvh;padding:clamp(36px,7vh,64px) 14px 28px}
+ .hero:before{width:91vw;height:34vh;border-radius:25px}
+ .hero:after{width:85vw;height:31vh;border-radius:21px}
+ .hero h1{font-size:clamp(68px,15vw,112px)}
+ .hero .hero-art{max-height:29vh}
+ .hero .visual{width:min(104vw,760px)}
+}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero h1 span{animation:none!important}}
+
 </style>
 </head>
 <body>
