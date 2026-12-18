@@ -555,12 +555,15 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
   }
   async function loadAppDocument(url){
     const requestUrl=moduleUrl(url,activeProvider);
-    status.textContent='Fetching app…';
-    frame.onload=()=>{
-      status.textContent='App running';
-      if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
+    const isNiche=/\/Niche\.html(?:$|[?#])/i.test(url);
+    const revealNiche=()=>{
+      if(isNiche&&viewer.classList.contains('niche-transition')){
+        requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
+      }
     };
-    frame.onerror=()=>{status.textContent='The app could not be rendered. Check the connection and reload.';};
+    status.textContent='Fetching app…';
+    frame.onload=null;
+    frame.onerror=null;
     try{
       const response=await fetch(requestUrl,{cache:'no-store',mode:'cors'});
       if(!response.ok)throw new Error('HTTP '+response.status);
@@ -572,11 +575,15 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
       else if(/<head\b[^>]*>/i.test(source))source=source.replace(/<head\b[^>]*>/i,match=>match+baseTag);
       else source=baseTag+source;
       frame.removeAttribute('src');
+      frame.onload=()=>{status.textContent='App running';revealNiche();};
+      frame.onerror=()=>{status.textContent='The app could not be rendered. Check the connection and reload.';};
       frame.srcdoc=source;
     }catch(error){
       status.textContent='Could not load app: '+(error&&error.message?error.message:'network error');
-      frame.removeAttribute('srcdoc');
-      frame.src='about:blank';
+      frame.onload=revealNiche;
+      frame.onerror=()=>{status.textContent='The app could not be rendered. Check the connection and reload.';};
+      frame.removeAttribute('src');
+      frame.srcdoc='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App unavailable</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#fff;color:#171717;font:500 13px/1.7 system-ui,sans-serif;text-align:center}.panel{max-width:420px}.mark{width:34px;height:3px;background:#171717;margin:0 auto 22px}h1{font-size:22px;letter-spacing:-.04em;margin:0 0 8px}p{color:#777;margin:0}</style><main class="panel"><div class="mark"></div><h1>This page could not load</h1><p>Check your connection, then use Reload in Lumio to try again.</p></main></html>';
     }
   }
   let activeSession=null;
@@ -731,7 +738,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    event.preventDefault();
    if(field.value.trim().toLowerCase()==='tffmj'){
      if(typeof window.openLumioModule==='function'){
-       const nicheUrl='https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@9ecdce9b8f634cd9b153d978b8dccc6f9de96045/apps/Niche.html?v=niche-editorial-1218';
+       const nicheUrl='https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@1148ddec7d841c91a4d360baa66ad2e2f4f3e5e0/apps/Niche.html?v=niche-geometry-1218';
        const enterButton=form.querySelector('.niche-enter');
        if(enterButton){enterButton.disabled=true;enterButton.textContent='Opening…';}
        gate.classList.add('closing');
