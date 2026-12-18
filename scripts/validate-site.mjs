@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-pages-4')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-viewport-fix-1')) fail('README live URL must use the current Lumio release cache version');
 
 const viewerMarkupIndex = html.indexOf('<section class="viewer"');
 const mainCloseIndex = html.indexOf('</main>');
