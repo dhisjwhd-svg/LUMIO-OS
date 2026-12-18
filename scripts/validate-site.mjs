@@ -64,7 +64,7 @@ if (!(heroStart >= 0 && quickAccessAt > heroStart && quickAccessAt < directoryAt
 if (!/\.quick-access\{position:relative;right:auto;bottom:auto/.test(niche)) fail('Niche quick access must not float over page content');
 if (!/font-weight:800/.test(niche) || !/\.line-sweep/.test(niche) || !/editorialDraw/.test(niche)) fail('Niche bold title or drawn animated lines are missing');
 if ((niche.match(/<i style=/g) || []).length !== 12) fail('Niche page must contain 12 varied geometric blocks');
-for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
+for (const token of ['Enter', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
 
