@@ -63,7 +63,7 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
   const moduleSuffix = '/apps/' + page + '"';
-  if (!html.split(modulePrefix).some((part) => part.startsWith('c9c6183d7e2a6f9bfcab3c4b842c289ee34ed1c5' + moduleSuffix))) {
+  if (!html.split(modulePrefix).some((part) => part.startsWith('c2f110f0cdee7444218e9ffd98a619a8eb5f1f16' + moduleSuffix))) {
     fail('App must launch from the current hosted HTML module: ' + page);
   }
 }
