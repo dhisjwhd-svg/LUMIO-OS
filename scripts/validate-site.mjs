@@ -71,7 +71,7 @@ if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is m
 if (!niche.includes('id="quickAccessSwitch"')) fail('Niche quick-access toggle is missing');
 const heroStart = niche.indexOf('<section class="hero">');
 const quickAccessAt = niche.indexOf('<div class="quick-access" id="quickAccess"');
-const directoryAt = niche.indexOf('<section class="directory"');
+const directoryAt = niche.indexOf('<section class="directory');
 if (!(heroStart >= 0 && quickAccessAt > heroStart && quickAccessAt < directoryAt)) fail('Niche quick access must sit beneath the gate controls inside the hero');
 if (!/\.quick-access\{position:relative;right:auto;bottom:auto/.test(niche)) fail('Niche quick access must not float over page content');
 if (!/font-weight:800/.test(niche) || !/\.line-sweep/.test(niche) || !/editorialDraw/.test(niche)) fail('Niche bold title or drawn animated lines are missing');
