@@ -24,7 +24,7 @@ const required = [
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
   "const latestAssetsRevision='922d6e6a6ea7edd295f708a2ce2bb426b761f7ae'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
-  'Niche.html?v=niche-editorial-1218',
+  'Niche.html?v=niche-geometry-1218',
   'taps>=5', 'nicheGateForm'
 ];
 for (const token of required) {
