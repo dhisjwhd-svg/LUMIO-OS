@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-18T15:15:55.595Z",
-  "revision": "f299922317c35de04324c67d3bf751a3a359a31b",
+  "generatedAt": "2026-12-18T15:18:06.115Z",
+  "revision": "f92c610ee322743861d1e26fbb24baec1d1fa360",
   "sourceOfTruth": "index.html",
   "count": 4,
   "assets": [
     {
       "path": "Assets/lumio-desktop.html",
       "type": "html",
-      "bytes": 623829
+      "bytes": 623824
     },
     {
       "path": "Assets/lumio-enhancements.css",
