@@ -1,10 +1,11 @@
-const CACHE_NAME = 'lumio-ribbon-poster-v1';
+const CACHE_NAME = 'lumio-ribbon-poster-v2';
 const POSTER_PATH = '/LUMIO-OS/assets/images/ribbon-hero.jpg';
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.add(POSTER_PATH);
+    // A temporary image-host outage must not prevent the service worker from installing.
+    try { await cache.add(POSTER_PATH); } catch (error) { /* The fetch handler retries on demand. */ }
     await self.skipWaiting();
   })());
 });
@@ -25,7 +26,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname !== POSTER_PATH) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(POSTER_PATH);
+    const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) return cached;
     const response = await fetch(request);
     if (response.ok) await cache.put(POSTER_PATH, response.clone());
