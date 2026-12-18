@@ -799,6 +799,51 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
 @media(max-width:980px){.landing-head{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)!important;min-height:360px;padding:24px!important}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.category-card{min-height:145px!important}}
 @media(max-width:680px){.landing-head{grid-template-columns:1fr!important;gap:8px!important;min-height:0;padding:24px 19px 16px!important;border-radius:14px!important}.landing-copy{padding:8px 0 0}#categoryLanding>.landing-head .niche-prompt{font-size:clamp(52px,12vw,76px)}.landing-description{margin-top:18px;font-size:10px}.landing-visual{min-height:0;max-width:460px;width:100%;margin:0 auto;padding:8px 0 0}.landing-visual:before{inset:4% 2% 13%}.niche-composition{width:100%;max-height:260px}.visual-caption{width:94%;font-size:6px}.category-grid{grid-template-columns:1fr!important;gap:10px!important}.category-card{grid-template-columns:22px 50px minmax(0,1fr) 22px!important;min-height:112px!important;padding:15px 14px!important;gap:12px!important}.category-icon{width:49px!important;height:49px!important;border-radius:10px!important}.category-copy strong{font-size:20px!important}}
 @media(prefers-reduced-motion:reduce){.niche-composition{animation:none}.category-card,.category-card:before,.category-card:after,.category-arrow{transition:none!important}}
+
+/* Niche entrance choreography — staged editorial reveal, original SVG geometry untouched. */
+.directory{animation:none!important;will-change:opacity,transform}
+.directory.is-entering{animation:nicheDirectoryReveal .78s cubic-bezier(.2,.82,.2,1) both!important}
+.directory.is-leaving{animation:nicheDirectoryExit .32s cubic-bezier(.4,0,.8,.3) both!important;pointer-events:none}
+.directory.is-entering .dir-top{animation:nicheTopReveal .55s cubic-bezier(.16,1,.3,1) .08s both}
+.directory.is-entering .landing-copy .landing-kicker{animation:nicheTextReveal .58s cubic-bezier(.16,1,.3,1) .18s both}
+.directory.is-entering .landing-copy .niche-prompt{animation:nicheTitleReveal .82s cubic-bezier(.16,1,.3,1) .24s both}
+.directory.is-entering .landing-copy .landing-description{animation:nicheTextReveal .65s cubic-bezier(.16,1,.3,1) .38s both}
+.directory.is-entering .landing-visual{animation:nicheVisualReveal .9s cubic-bezier(.16,1,.3,1) .22s both}
+.directory.is-entering .niche-composition{animation:nicheSvgSettle 1.15s cubic-bezier(.16,1,.3,1) .18s both!important}
+.directory.is-entering .niche-composition>path:first-of-type{animation:nicheGridReveal 1.05s ease .32s both}
+.directory.is-entering .niche-composition>path:nth-of-type(2){animation:nicheGridReveal .9s ease .43s both}
+.directory.is-entering .niche-composition>path:nth-of-type(3){stroke-dasharray:900;stroke-dashoffset:900;animation:nicheLineDraw 1.15s cubic-bezier(.16,1,.3,1) .42s forwards}
+.directory.is-entering .niche-composition>g{animation:nichePanelReveal .8s cubic-bezier(.16,1,.3,1) both}
+.directory.is-entering .niche-composition>g:nth-of-type(1){animation-delay:.36s}
+.directory.is-entering .niche-composition>g:nth-of-type(2){animation-delay:.48s}
+.directory.is-entering .niche-composition>g:nth-of-type(3){animation-delay:.6s}
+.directory.is-entering .visual-caption{animation:nicheTextReveal .55s ease .76s both}
+.directory.is-entering .category-card{animation:nicheCardReveal .72s cubic-bezier(.16,1,.3,1) both}
+.directory.is-entering .category-card:nth-child(1){animation-delay:.36s}
+.directory.is-entering .category-card:nth-child(2){animation-delay:.43s}
+.directory.is-entering .category-card:nth-child(3){animation-delay:.5s}
+.directory.is-entering .category-card:nth-child(4){animation-delay:.57s}
+.directory.is-entering .category-card:nth-child(5){animation-delay:.64s}
+.directory.is-entering .category-card:nth-child(6){animation-delay:.71s}
+.directory.is-entering .category-foot{animation:nicheTextReveal .55s ease .8s both}
+@keyframes nicheDirectoryReveal{from{opacity:0;transform:translateY(22px) scale(.988);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nicheDirectoryExit{to{opacity:0;transform:translateY(-10px) scale(.992);filter:blur(3px)}}
+@keyframes nicheTopReveal{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nicheTextReveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nicheTitleReveal{0%{opacity:0;transform:translateY(22px);filter:blur(7px)}72%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes nicheVisualReveal{from{opacity:0;transform:translateX(18px) scale(.965)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes nicheSvgSettle{0%{opacity:0;transform:translateY(18px) scale(.94)}65%{opacity:1;transform:translateY(-3px) scale(1.012)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nicheGridReveal{from{opacity:0}to{opacity:1}}
+@keyframes nicheLineDraw{to{stroke-dashoffset:0}}
+@keyframes nichePanelReveal{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:blur(0)}}
+@keyframes nicheCardReveal{0%{opacity:0;transform:translateY(20px) scale(.985)}75%{opacity:1;transform:translateY(-2px) scale(1.003)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){
+ .directory.is-entering .landing-visual{animation:nicheVisualReveal .72s cubic-bezier(.16,1,.3,1) .2s both}
+ .directory.is-entering .category-card{animation-duration:.58s}
+}
+@media(prefers-reduced-motion:reduce){
+ .directory.is-entering,.directory.is-leaving,.directory.is-entering *{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
+}
 </style>
 </head>
 <body>
@@ -1046,8 +1091,9 @@ main:before,main:after{width:clamp(44px,7vw,88px);height:clamp(44px,7vw,88px);op
  document.getElementById('backFromShionami')?.addEventListener('click',()=>exitAppPage(shionamiPage));
  document.getElementById('copySynthetiqRepo')?.addEventListener('click',async()=>{const value='https://github.com/kas021/Synthetiq-Modules',copyButton=document.getElementById('copySynthetiqRepo');try{await navigator.clipboard.writeText(value);copyButton.textContent='COPIED';}catch(e){copyButton.textContent='SELECT URL';}setTimeout(()=>{copyButton.textContent='COPY';},1800);});
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
- const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening…';if(status){status.textContent='Opening…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
- const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Enter';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
+ const replayDirectoryEntrance=()=>{directory.classList.remove('is-entering','is-leaving');void directory.offsetWidth;directory.classList.add('is-entering');setTimeout(()=>directory.classList.remove('is-entering'),1500);};
+ const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening…';if(status){status.textContent='Opening…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});if(reduce){directory.classList.remove('is-entering','is-leaving');}else{requestAnimationFrame(()=>requestAnimationFrame(replayDirectoryEntrance));}switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
+ const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.remove('is-entering');directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Enter';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
  button?.addEventListener('click',openDirectory);back?.addEventListener('click',returnToHero);
 })();
 </script>
