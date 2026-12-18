@@ -229,6 +229,55 @@ h1 span{animation-duration:.95s}
 .netflix{background:#171717;color:#fff;font:800 25px Georgia,serif}.spotify{background:#e0f1e5;color:#187b3b}.steam{background:#e4edf6;color:#1b3d5d}.discord{background:#e8eaff;color:#5865f2}.directory-symbol{background:#f2eee8;color:#645b4d}.tff{background:#f2e3e9;color:#9c5573;font-size:10px}.device-symbol,.pc-symbol{background:#e6edf4;color:#34546e}.apple-symbol{background:#f1f1f1;color:#111}.android-symbol{background:#e4f1e5;color:#327a42}.crunchy{background:#fff0df;color:#b66a16}.justwatch{background:#e8f0ff;color:#315caa}.imdb{background:#f5e9b8;color:#6d5914;font-size:10px}.manga{background:#f7e8e8;color:#a23e4c}.viz{background:#e9edf8;color:#314a91;font-size:10px}.openlibrary{background:#e9eee6;color:#52664c}.gutenberg{background:#eee9e2;color:#775d42}
 @media(max-width:650px){.category-grid{grid-template-columns:1fr;gap:10px;margin-top:28px}.category-card,.category-wide{grid-column:auto;min-height:105px;padding:16px;grid-template-columns:22px 48px minmax(0,1fr) 18px;gap:12px}.category-icon{width:46px;height:46px}.category-icon svg{width:31px;height:31px}.category-copy strong{font-size:18px}.category-copy small{font-size:9px}.resource-grid{grid-template-columns:1fr}.detail-heading{margin-bottom:32px}.dir-footer{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.category-card,.resource-card,.category-arrow,.category-card:before{transition:none!important}}
+
+/* Lumio Niche — refined collection navigation and empty section canvases. */
+.directory{width:min(1080px,100%);padding:clamp(18px,4vw,42px);border:1px solid #e9e8e3;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#fdfdfb 72%,#faf8f8 100%);box-shadow:0 30px 90px #1515150a;overflow:hidden;position:relative}
+.directory:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#15151504 1px,transparent 1px),linear-gradient(90deg,#15151504 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(180deg,#000 0%,transparent 72%);opacity:.35}
+.directory>*{position:relative;z-index:1}
+.dir-top{padding-bottom:16px;border-bottom:1px solid #e9e8e3;margin-bottom:clamp(34px,5vw,58px);font-size:9px;letter-spacing:.18em}
+.dir-top>span:first-child{display:flex;align-items:center;gap:10px}
+.dir-top>span:first-child:before{content:"";width:7px;height:7px;border-radius:50%;background:#c28aa0;box-shadow:0 0 0 4px #c28aa018}
+.back{display:inline-flex;align-items:center;gap:8px;border:1px solid #e7e6e1;border-radius:999px;padding:10px 14px;background:#fff;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.back:hover{background:#111;color:#fff;border-color:#111;transform:translateY(-1px)}
+#categoryLanding>.eyebrow{justify-content:flex-start;font-size:9px;letter-spacing:.18em;margin-bottom:18px}
+#categoryLanding>.eyebrow:before{content:"";width:7px;height:7px;flex:none;background:#c28aa0;border-radius:50%;animation:none;transform:none}
+#categoryLanding>.eyebrow:after{display:none}
+#categoryLanding>h2,.category-detail>h2{font-size:clamp(44px,8vw,86px);letter-spacing:-.085em;line-height:.94;max-width:780px}
+.dir-rule{height:1px;width:min(100%,780px);margin:24px 0;background:linear-gradient(90deg,#171715 0%,#d8d7d1 65%,transparent 100%)}
+.dir-intro{max-width:600px;font-size:11px;line-height:1.9;color:#77766f}
+.category-grid{gap:14px;margin-top:36px}
+.category-card{min-height:132px;padding:20px 22px;grid-template-columns:28px 58px minmax(0,1fr) 20px;gap:16px;border-radius:17px;border-color:#e9e7e2;background:linear-gradient(135deg,#fff 0%,#fbfaf9 100%);box-shadow:0 5px 18px #00000004}
+.category-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#c28aa00b 55%,transparent 85%);transform:translateX(-110%);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.category-card:hover:after{transform:translateX(110%)}
+.category-card:hover{border-color:#d7c5cc;box-shadow:0 18px 42px #30202a0d}
+.category-icon{width:56px;height:56px;border-radius:15px;background:linear-gradient(145deg,#f8f6f3,#f1efeb);border-color:#e9e5df;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.category-card:hover .category-icon{transform:rotate(-4deg) scale(1.06);background:#f4eaf0}
+.category-icon svg{width:37px;height:37px;stroke-linecap:round;stroke-linejoin:round}
+.category-copy strong{font-size:clamp(18px,2.2vw,24px);letter-spacing:-.06em}
+.category-copy small{font-size:9px;line-height:1.7;letter-spacing:.015em}
+.category-index{font-size:9px;color:#b0aea7}
+.category-arrow{width:24px;height:24px;display:grid;place-items:center;border:1px solid #e9e7e2;border-radius:50%;font-size:13px;transition:transform .25s,background .25s,color .25s}
+.category-card:hover .category-arrow{background:#111;color:#fff;border-color:#111}
+.category-wide{min-height:118px}
+.category-foot,.dir-footer{font-size:8px;letter-spacing:.17em}
+.category-foot{margin-top:24px;color:#a4a199}
+.category-detail{min-height:430px}
+.detail-heading{margin-bottom:clamp(34px,5vw,56px)}
+.detail-count{padding:8px 11px;border:1px solid #e9e7e2;border-radius:999px;background:#fff}
+.detail-eyebrow{font-size:9px;letter-spacing:.18em}
+.empty-collection{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 20px;border:1px solid #ebe9e4;border-radius:22px;background:radial-gradient(ellipse at 50% 35%,#f6edf1 0%,#faf9f7 42%,#fff 78%);position:relative;overflow:hidden}
+.empty-collection:before,.empty-collection:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #e8dfe2;border-radius:50%;opacity:.55;pointer-events:none}
+.empty-collection:before{left:-95px;top:-90px}.empty-collection:after{right:-95px;bottom:-95px}
+.empty-art{width:180px;height:150px;color:#77716f;display:grid;place-items:center;margin-bottom:18px;position:relative;z-index:1}
+.empty-art svg{width:100%;height:100%;overflow:visible}
+.empty-kicker{font:500 8px "DM Mono",monospace;letter-spacing:.2em;color:#a08a91}
+.empty-collection h3{margin:13px 0 8px;font:800 clamp(25px,4vw,38px)/1 "Syne",sans-serif;letter-spacing:-.065em;color:#171615}
+.empty-collection p{max-width:430px;margin:0;color:#85817c;font:400 10px/1.9 "DM Mono",monospace}
+.empty-foot{width:min(430px,100%);display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:13px;border-top:1px solid #e8e4df;color:#aaa49d;font:500 8px "DM Mono",monospace;letter-spacing:.14em}
+.category-panel[hidden],.category-detail[hidden],#categoryLanding[hidden]{display:none!important}
+.dir-footer{margin-top:40px}
+@media(max-width:700px){.directory{padding:18px;border-radius:20px}.dir-top{margin-bottom:34px}.category-grid{grid-template-columns:1fr;gap:10px}.category-card,.category-wide{min-height:108px;padding:16px;grid-template-columns:22px 48px minmax(0,1fr) 22px;gap:12px}.category-icon{width:46px;height:46px}.category-icon svg{width:31px;height:31px}.category-copy strong{font-size:19px}.category-copy small{font-size:8px}.category-foot{font-size:7px}.empty-collection{min-height:320px;padding:25px 16px}.empty-art{width:150px;height:125px}.empty-collection p{font-size:9px}.detail-heading{margin-bottom:34px}}
+@media(prefers-reduced-motion:reduce){.category-card:after,.category-icon,.category-arrow,.back{transition:none!important}.category-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -262,30 +311,42 @@ h1 span{animation-duration:.95s}
 <button class="category-card category-wide" data-category="books"><span class="category-index">05</span><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M7 10.5c7-2.8 13-1.6 17 2.3v27c-4-3.9-10-5.1-17-2.3v-27Zm34 0c-7-2.8-13-1.6-17 2.3v27c4-3.9 10-5.1 17-2.3v-27Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 17c3-.8 6-.5 9 1m-9 5c3-.8 6-.5 9 1m15-7c-3-.8-6-.5-9 1m9 5c-3-.8-6-.5-9 1" stroke="currentColor" stroke-width="1.3"/></svg></span><span class="category-copy"><strong>Manga &amp; Books</strong><small>Read, browse and discover your next story</small></span><span class="category-arrow">↗</span></button>
 </div><div class="category-foot"><span>FIVE COLLECTIONS</span><span>MADE TO EXPLORE</span></div></div>
 <div class="category-detail" id="categoryDetail" hidden><div class="detail-heading"><button class="back detail-back" id="backToCategories" type="button">← All categories</button><span class="detail-count" id="detailCount">COLLECTION 01</span></div><p class="eyebrow detail-eyebrow" id="detailEyebrow">01 / Collection</p><h2 id="detailTitle">Apps</h2><div class="dir-rule"></div><p class="dir-intro" id="detailIntro"></p>
-<div class="category-panel" data-panel="apps" hidden><div class="dir-section-title"><h3>Your apps</h3><span>OPEN INSIDE LUMIO</span></div><div class="dir-grid resource-grid">
-<button class="resource-card" data-launch="Netflix.html" data-name="Netflix"><span class="resource-symbol netflix">N</span><span><b>Netflix</b><small>Streaming &amp; your media library</small></span><i>↗</i></button>
-<button class="resource-card" data-launch="Spotify.html" data-name="Spotify"><span class="resource-symbol spotify"><svg viewBox="0 0 32 32"><path d="M7 12c7-2 14-1 19 2M8 17c6-1.6 12-.8 17 2M9 22c5-1 10-.4 14 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span><b>Spotify</b><small>Music &amp; listening</small></span><i>↗</i></button>
-<button class="resource-card" data-launch="Steam.html" data-name="Steam"><span class="resource-symbol steam">S</span><span><b>Steam</b><small>Games &amp; library</small></span><i>↗</i></button>
-<button class="resource-card" data-launch="Discord.html" data-name="Discord"><span class="resource-symbol discord">D</span><span><b>Discord</b><small>Community &amp; chat</small></span><i>↗</i></button>
-<button class="resource-card" data-launch="Directory.html" data-name="Directory"><span class="resource-symbol directory-symbol">⌘</span><span><b>Directory</b><small>Saved links &amp; resources</small></span><i>↗</i></button>
-<button class="resource-card" data-launch="TFF.html" data-name="The Forged Flowers"><span class="resource-symbol tff">TFF</span><span><b>The Forged Flowers</b><small>Team space &amp; profiles</small></span><i>↗</i></button></div></div>
-<div class="category-panel" data-panel="devices" hidden><div class="dir-section-title"><h3>Device collections</h3><span>OFFICIAL DESTINATIONS</span></div><div class="dir-grid resource-grid">
-<a class="resource-card" href="https://www.nintendo.com/us/switch/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol device-symbol">NX</span><span><b>Nintendo Switch</b><small>Console, games and support</small></span><i>↗</i></a>
-<a class="resource-card" href="https://support.apple.com/iphone" target="_blank" rel="noopener noreferrer"><span class="resource-symbol apple-symbol">iOS</span><span><b>iPhone &amp; iPad</b><small>Apple devices and support</small></span><i>↗</i></a>
-<a class="resource-card" href="https://www.android.com/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol android-symbol">A</span><span><b>Android</b><small>Phones, tablets and ecosystem</small></span><i>↗</i></a>
-<a class="resource-card" href="https://www.google.com/chromebook/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol pc-symbol">PC</span><span><b>PC &amp; Chromebook</b><small>Desktop and laptop resources</small></span><i>↗</i></a></div></div>
-<div class="category-panel" data-panel="anime" hidden><div class="dir-section-title"><h3>Anime corner</h3><span>WATCH &amp; DISCOVER</span></div><div class="dir-grid resource-grid">
-<button class="resource-card" data-launch="Netflix.html" data-name="Netflix"><span class="resource-symbol netflix">N</span><span><b>Netflix</b><small>Open your Lumio streaming page</small></span><i>↗</i></button>
-<a class="resource-card" href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol crunchy">CR</span><span><b>Crunchyroll</b><small>Anime streaming and discovery</small></span><i>↗</i></a></div></div>
-<div class="category-panel" data-panel="movies" hidden><div class="dir-section-title"><h3>Movies &amp; shows</h3><span>STREAM &amp; DISCOVER</span></div><div class="dir-grid resource-grid">
-<button class="resource-card" data-launch="Netflix.html" data-name="Netflix"><span class="resource-symbol netflix">N</span><span><b>Netflix</b><small>Keep your existing movies page</small></span><i>↗</i></button>
-<a class="resource-card" href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol justwatch">JW</span><span><b>JustWatch</b><small>Find where titles are streaming</small></span><i>↗</i></a>
-<a class="resource-card" href="https://www.imdb.com/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol imdb">IMDb</span><span><b>IMDb</b><small>Movie, series and cast discovery</small></span><i>↗</i></a></div></div>
-<div class="category-panel" data-panel="books" hidden><div class="dir-section-title"><h3>Manga &amp; books</h3><span>READ &amp; EXPLORE</span></div><div class="dir-grid resource-grid">
-<a class="resource-card" href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol manga">M+</span><span><b>MANGA Plus</b><small>Official manga chapters</small></span><i>↗</i></a>
-<a class="resource-card" href="https://www.viz.com/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol viz">VIZ</span><span><b>VIZ</b><small>Manga and graphic novels</small></span><i>↗</i></a>
-<a class="resource-card" href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol openlibrary">OL</span><span><b>Open Library</b><small>Discover books and reading lists</small></span><i>↗</i></a>
-<a class="resource-card" href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer"><span class="resource-symbol gutenberg">PG</span><span><b>Project Gutenberg</b><small>Free public-domain ebooks</small></span><i>↗</i></a></div></div></div>
+<div class="category-panel" data-panel="apps" hidden>
+ <div class="empty-collection">
+  <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><rect x="25" y="22" width="56" height="56" rx="12" stroke="currentColor" stroke-width="1.5"/><rect x="99" y="22" width="56" height="56" rx="12" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="94" width="56" height="34" rx="10" stroke="currentColor" stroke-width="1.5"/><path d="M116 111h22m-11-11v22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M53 40v20m-10-10h20M127 40v20m-10-10h20" stroke="currentColor" stroke-width="1.2" opacity=".55"/></svg></div>
+  <span class="empty-kicker">COLLECTION 01 / SPACE RESERVED</span><h3>Your app space.</h3><p>This collection is ready for its own layout. Nothing has been added here yet.</p>
+  <div class="empty-foot"><span>APPS</span><span>NOT CONFIGURED</span></div>
+ </div>
+</div>
+<div class="category-panel" data-panel="devices" hidden>
+ <div class="empty-collection">
+  <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><rect x="17" y="31" width="92" height="67" rx="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 111h112l-9 10H16l-9-10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="128" y="19" width="34" height="91" rx="8" stroke="currentColor" stroke-width="1.5"/><path d="M140 96h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <span class="empty-kicker">COLLECTION 02 / SPACE RESERVED</span><h3>Your device space.</h3><p>A dedicated place for device-related collections. The layout is waiting for your direction.</p>
+  <div class="empty-foot"><span>DEVICES</span><span>NOT CONFIGURED</span></div>
+ </div>
+</div>
+<div class="category-panel" data-panel="anime" hidden>
+ <div class="empty-collection">
+  <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><path d="M90 14 151 38v53c0 24-24 40-61 53C53 131 29 115 29 91V38l61-24Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m76 54 42 23-42 23V54Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m90 14 0 130" stroke="currentColor" stroke-width="1" opacity=".25"/></svg></div>
+  <span class="empty-kicker">COLLECTION 03 / SPACE RESERVED</span><h3>Your anime space.</h3><p>A clean canvas for anime collections, artwork and the pages you choose later.</p>
+  <div class="empty-foot"><span>ANIME</span><span>NOT CONFIGURED</span></div>
+ </div>
+</div>
+<div class="category-panel" data-panel="movies" hidden>
+ <div class="empty-collection">
+  <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><rect x="20" y="24" width="140" height="100" rx="12" stroke="currentColor" stroke-width="1.5"/><path d="m76 48 42 26-42 26V48Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 50h20m-20 25h20m-20 25h20m100-50h20m-20 25h20m-20 25h20" stroke="currentColor" stroke-width="1.3" opacity=".55"/></svg></div>
+  <span class="empty-kicker">COLLECTION 04 / SPACE RESERVED</span><h3>Movies &amp; shows.</h3><p>Your movies and series collection belongs here. Its existing page stays untouched while this section remains unconfigured.</p>
+  <div class="empty-foot"><span>MOVIES &amp; SHOWS</span><span>NOT CONFIGURED</span></div>
+ </div>
+</div>
+<div class="category-panel" data-panel="books" hidden>
+ <div class="empty-collection">
+  <div class="empty-art" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><path d="M19 29c25-9 48-5 71 9v91c-23-14-46-18-71-9V29Zm142 0c-25-9-48-5-71 9v91c23-14 46-18 71-9V29Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M39 53c12-3 24-1 35 5m-35 16c12-3 24-1 35 5m32-23c12-6 23-8 35-5m-35 26c12-6 23-8 35-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+  <span class="empty-kicker">COLLECTION 05 / SPACE RESERVED</span><h3>Your reading space.</h3><p>A future home for manga, novels and books. No services or reading links have been added.</p>
+  <div class="empty-foot"><span>MANGA &amp; BOOKS</span><span>NOT CONFIGURED</span></div>
+ </div>
+</div>
+</div>
 <div class="dir-footer"><span>THE FORGED FLOWERS</span><span>LUMIO / PRIVATE INDEX</span></div></section>
 <div class="footer" aria-hidden="true"><span>LUMIO / INDEX 01</span><span>ACCESS BY INVITATION</span></div>
 </main>
@@ -307,7 +368,6 @@ h1 span{animation-duration:.95s}
  const openCategory=key=>{const item=collections[key];if(!item)return;document.querySelectorAll('.category-panel').forEach(p=>p.hidden=p.dataset.panel!==key);title.textContent=item[0];intro.textContent=item[1];eyebrow.textContent=item[2];count.textContent=item[3];landing.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
  document.querySelectorAll('[data-category]').forEach(card=>card.addEventListener('click',()=>openCategory(card.dataset.category)));
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
- document.querySelectorAll('[data-launch]').forEach(card=>card.addEventListener('click',()=>{const file=card.dataset.launch,name=card.dataset.name||'App';const url='https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@main/apps/'+encodeURIComponent(file);const host=window.parent;if(host&&typeof host.openLumioModule==='function')host.openLumioModule(url,name);}));
  const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening index…';if(status){status.textContent='Opening index…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
  const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Gatekept';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
  button?.addEventListener('click',openDirectory);back?.addEventListener('click',returnToHero);
