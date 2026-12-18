@@ -1777,48 +1777,57 @@ h1{font-size:clamp(68px,15vw,104px)}
 }
 
 
-/* FIX: keep category names horizontal and give copy the full card width. */
-.category-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  justify-content:space-between!important;
+/* Category-card layout correction: restore the intended three-column grid. */
+#categoryLanding .category-card{
+  display:grid!important;
+  grid-template-columns:48px minmax(0,1fr) 28px!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  column-gap:14px!important;
+  row-gap:12px!important;
   min-width:0!important;
+  overflow:hidden!important;
 }
-.category-index{align-self:flex-start!important;flex:0 0 auto!important}
-.category-icon{flex:0 0 auto!important}
-.category-copy{
-  display:block!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  flex:0 0 auto!important;
-  padding:0 38px 0 0!important;
-  margin:0!important;
+#categoryLanding .category-index{grid-column:1/-1!important;grid-row:1!important;align-self:start!important}
+#categoryLanding .category-icon{grid-column:1!important;grid-row:2!important;align-self:center!important;flex:none!important}
+#categoryLanding .category-copy{
+  grid-column:2!important;grid-row:2!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  padding:0!important;margin:0!important;
   writing-mode:horizontal-tb!important;
 }
-.category-copy strong,.category-copy small{
-  display:block!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:100%!important;
-  white-space:normal!important;
-  word-break:normal!important;
-  overflow-wrap:normal!important;
-  writing-mode:horizontal-tb!important;
+#categoryLanding .category-copy strong,
+#categoryLanding .category-copy small{
+  display:block!important;width:auto!important;max-width:100%!important;
+  white-space:normal!important;word-break:normal!important;
+  overflow-wrap:normal!important;writing-mode:horizontal-tb!important;
   text-orientation:mixed!important;
 }
-.category-copy strong{
-  font-size:clamp(19px,2vw,25px)!important;
-  line-height:1.08!important;
-  letter-spacing:-.055em!important;
+#categoryLanding .category-copy strong{
+  font-size:clamp(16px,1.7vw,20px)!important;
+  line-height:1.12!important;letter-spacing:-.045em!important;
 }
-.category-copy small{font-size:9px!important;line-height:1.65!important}
-@media(max-width:650px){
-  .category-card{min-height:178px!important}
-  .category-copy{padding-right:30px!important}
-  .category-copy strong{font-size:clamp(17px,4vw,21px)!important}
-  .category-copy small{font-size:8px!important}
+#categoryLanding .category-copy small{font-size:9px!important;line-height:1.55!important}
+#categoryLanding .category-arrow{grid-column:3!important;grid-row:2!important;justify-self:end!important}
+@media(max-width:620px){
+ #categoryLanding .category-card{
+  grid-template-columns:40px minmax(0,1fr) 24px!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  min-height:132px!important;padding:13px!important;gap:10px!important;
+ }
+ #categoryLanding .category-index{grid-column:1/-1!important;grid-row:1!important}
+ #categoryLanding .category-icon{grid-column:1!important;grid-row:2!important;width:36px!important;height:36px!important}
+ #categoryLanding .category-copy{grid-column:2!important;grid-row:2!important}
+ #categoryLanding .category-copy strong{font-size:clamp(15px,2vw,18px)!important}
+ #categoryLanding .category-copy small{font-size:8px!important}
+ #categoryLanding .category-arrow{grid-column:3!important;grid-row:2!important;display:grid!important}
+}
+@media(max-width:380px){
+ #categoryLanding .category-grid{grid-template-columns:1fr!important}
+ #categoryLanding .category-card{grid-template-columns:44px minmax(0,1fr) 24px!important;min-height:108px!important}
 }
 
 </style>
