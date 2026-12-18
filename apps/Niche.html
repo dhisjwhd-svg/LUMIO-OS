@@ -463,6 +463,12 @@ h1 span{animation-duration:.95s}
  .category-grid{margin-top:18px!important}
 }
 
+
+/* Category landing title */
+.niche-prompt{margin:0 0 22px;font-family:Inter,"Arial",sans-serif;font-size:clamp(30px,4.5vw,48px);font-weight:850;letter-spacing:-.055em;line-height:1.04;color:#171715}
+.niche-prompt:after{content:"";display:block;width:42px;height:3px;margin-top:15px;border-radius:3px;background:#d7a5b8}
+@media(max-width:700px){.niche-prompt{font-size:clamp(29px,8vw,38px);margin-bottom:18px}}
+
 </style>
 </head>
 <body>
@@ -488,6 +494,7 @@ h1 span{animation-duration:.95s}
 <section class="directory" id="nicheDirectory" aria-label="Niche categories">
 <div class="dir-top"><span></span><button class="back" id="backToNiche" type="button">← Back</button></div>
 <div id="categoryLanding">
+<h2 class="niche-prompt">Find your niche</h2>
 <div class="category-grid">
 <button class="category-card" data-category="apps"><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="26" y="8" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="27" width="15" height="13" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M29 33.5h9M33.5 29v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="category-copy"><strong>Apps</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 <button class="category-card" data-category="devices"><span class="category-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="5.5" y="9" width="24" height="18" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 32h30l-2.5 4h-25L2.5 32Z" stroke="currentColor" stroke-width="1.7"/><rect x="34" y="13" width="9" height="22" rx="2.2" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="category-copy"><strong>Devices</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
