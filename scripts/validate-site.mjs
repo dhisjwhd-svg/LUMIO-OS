@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=shionami-app-card-1218',
+  'Niche.html?v=title-fix-1218b',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
