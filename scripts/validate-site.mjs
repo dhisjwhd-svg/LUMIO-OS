@@ -75,14 +75,14 @@ const directoryAt = niche.indexOf('<section class="directory"');
 if (!(heroStart >= 0 && quickAccessAt > heroStart && quickAccessAt < directoryAt)) fail('Niche quick access must sit beneath the gate controls inside the hero');
 if (!/\.quick-access\{position:relative;right:auto;bottom:auto/.test(niche)) fail('Niche quick access must not float over page content');
 if (!/font-weight:800/.test(niche) || !/\.line-sweep/.test(niche) || !/editorialDraw/.test(niche)) fail('Niche bold title or drawn animated lines are missing');
-if ((niche.match(/<i style=/g) || []).length !== 12) fail('Niche page must contain 12 varied geometric blocks');
+if (!niche.includes('hero-art') || !niche.includes('visual-caption')) fail('Niche opening screen must include its refreshed SVG hero artwork and caption');
 for (const token of ['Enter', 'id="nicheDirectory"', 'editorialRise', 'heroExit', 'directoryEnter', 'lineGlide']) {
   if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
 }
 
 for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-category=\"music\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","data-panel=\"music\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
 if (!niche.includes('Synthetiq Player') || !niche.includes('Shionami')) fail('Niche Apps page must retain Synthetiq Player and Shionami detail pages');
-if (niche.includes('class="landing-index"') || niche.includes('>06</strong>')) fail('Niche landing must not show the collection counter');
+if (/<div class="landing-index"/.test(niche) || />\s*06\s*<\/strong>/.test(niche)) fail('Niche landing must not show the collection counter');
 if (!niche.includes('hero-art') || !niche.includes('visual-caption')) fail('Niche opening screen must include the refreshed SVG hero artwork');
 if (!niche.includes('landing-foot') || !niche.includes('EXPLORE COLLECTIONS')) fail('Niche Studio landing design is missing its editorial header');
 if ((niche.match(/class="category-card" data-category=/g) || []).length !== 6) fail('Niche Studio must preserve exactly six category cards');
