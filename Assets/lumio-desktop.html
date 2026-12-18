@@ -537,7 +537,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
  document.body.classList.toggle('reduce-motion',localStorage.getItem('lumio-motion')==='off');document.body.classList.toggle('compact-ui',localStorage.getItem('lumio-density')==='compact');const clockOnLoad=document.querySelector('.feature-time')?.closest('.feature-card');if(clockOnLoad)clockOnLoad.hidden=localStorage.getItem('lumio-clock')==='off';const accentOnLoad=localStorage.getItem('lumio-accent');if(accentOnLoad)document.documentElement.style.setProperty('--lumio-accent',accentOnLoad);
 
  const assetsOwner='dhisjwhd-svg',assetsRepo='lumio-assets';
- const latestAssetsRevision='8590e75a9eda275493751fb199b9830cf2d1c1cc';
+ const latestAssetsRevision='c6cd75dd4a7f3a8fc95e1bf7fa0f573334722c5d';
  let activeModule='',activeTitle='',activeProvider='jsdelivr';
  function moduleUrl(path,provider=activeProvider){
     if(typeof path!=='string')return path;
