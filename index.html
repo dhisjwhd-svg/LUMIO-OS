@@ -551,6 +551,29 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
       :'https://cdn.jsdelivr.net/gh/dhisjwhd-svg/'+repository+'@'+revision+'/';
     return base+match[3];
   }
+  async function loadAppDocument(url){
+    const requestUrl=moduleUrl(url,activeProvider);
+    status.textContent='Fetching app…';
+    frame.onload=()=>{status.textContent='App running';};
+    frame.onerror=()=>{status.textContent='The app could not be rendered. Check the connection and reload.';};
+    try{
+      const response=await fetch(requestUrl,{cache:'no-store',mode:'cors'});
+      if(!response.ok)throw new Error('HTTP '+response.status);
+      let source=await response.text();
+      if(!/<html[\s>]/i.test(source)&&!/<\!doctype\s+html/i.test(source))throw new Error('The CDN did not return an HTML document.');
+      const baseHref=requestUrl.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+      const baseTag='<base href="'+baseHref+'">';
+      if(/<base\b[^>]*>/i.test(source))source=source.replace(/<base\b[^>]*>/i,baseTag);
+      else if(/<head\b[^>]*>/i.test(source))source=source.replace(/<head\b[^>]*>/i,match=>match+baseTag);
+      else source=baseTag+source;
+      frame.removeAttribute('src');
+      frame.srcdoc=source;
+    }catch(error){
+      status.textContent='Could not load app: '+(error&&error.message?error.message:'network error');
+      frame.removeAttribute('srcdoc');
+      frame.src='about:blank';
+    }
+  }
   let activeSession=null;
   function startAppSession(name,url,custom){if(activeSession)endAppSession();activeSession={name,url,custom,startedAt:Date.now()};recordActivity('app_opened',name,{url,custom:!!custom});}
   function endAppSession(){if(!activeSession)return;const durationMs=Math.max(0,Date.now()-activeSession.startedAt);recordActivity('app_closed',activeSession.name,{url:activeSession.url,custom:!!activeSession.custom,durationMs});activeSession=null;}
@@ -577,7 +600,7 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
    startAppSession(activeTitle,activeModule,false);saveRecentApp(activeTitle,activeModule,false);
    title.textContent=activeTitle;update.hidden=true;
    const isTff=activeModule.includes('/TFF.html'),isSpotify=activeModule.includes('/Spotify.html');viewer.classList.toggle('tff-mode',isTff);viewer.classList.toggle('spotify-mode',isSpotify);document.getElementById('viewerHome').hidden=isTff;document.body.classList.add('app-open');viewer.hidden=false;document.body.style.overflow='hidden';
-   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Opening via jsDelivr…';frame.onload=()=>{status.textContent='Viewer opened · '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.onerror=()=>{status.textContent='Could not open via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.src=moduleUrl(activeModule,activeProvider);
+   activeProvider='jsdelivr';update.hidden=!isSupportedAssetUrl(activeModule);update.textContent='Try GitHub Raw';status.textContent='Opening via jsDelivr…';frame.onload=()=>{status.textContent='Viewer opened · '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};frame.onerror=()=>{status.textContent='Could not open via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};loadAppDocument(activeModule);
  }
  /* Open internal pages in Lumio's existing app viewer without navigating the parent page. */
  window.openLumioModule=(url,name)=>{
@@ -607,10 +630,10 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
      if(viewer.classList.contains('niche-transition'))requestAnimationFrame(()=>requestAnimationFrame(()=>viewer.classList.add('niche-ready')));
    };
    frame.onerror=()=>{status.textContent='This app could not be loaded from '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr');};
-   frame.src=moduleUrl(url,activeProvider);
+   loadAppDocument(url);
  };
  function closeApp(){endAppSession();viewer.classList.remove('tff-mode','spotify-mode','niche-transition','niche-ready','viewer-reveal');document.body.classList.remove('app-open');viewer.hidden=true;frame.src='about:blank';activeModule='';activeProvider='jsdelivr';update.hidden=true;document.body.style.overflow='';}
- function refreshApp(){if(activeModule){status.textContent='Reloading via '+(activeProvider==='raw'?'GitHub Raw':'jsDelivr')+'…';frame.src=moduleUrl(activeModule,activeProvider);}}
+ function refreshApp(){if(activeModule){status.textContent='Reloading app…';loadAppDocument(activeModule);}}
  function isSupportedAssetUrl(url){return typeof url==='string'&&/^https:\/\/(?:raw\.githack\.com|raw\.githubusercontent\.com|cdn\.jsdelivr\.net)\/.*dhisjwhd-svg\/(?:lumio-assets|LUMIO-OS)(?:@|\/)/i.test(url);}
  cards.forEach(card=>card.addEventListener('click',()=>launch(card)));
 
