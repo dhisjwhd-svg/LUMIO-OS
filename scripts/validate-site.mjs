@@ -70,18 +70,6 @@ for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroEx
 
 for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
 
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
-for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-launch=\"Netflix.html\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
 for (const id of ids) {
