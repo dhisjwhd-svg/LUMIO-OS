@@ -2,7 +2,7 @@
 
 A browser-based app hub and desktop-style launcher built with HTML, CSS, JavaScript, and SVG. The production launcher preserves the full Niche experience: its six category pages and dedicated app detail pages.
 
-**Live site:** https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-6
+**Live site:** https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-7
 
 ## Source of truth
 
