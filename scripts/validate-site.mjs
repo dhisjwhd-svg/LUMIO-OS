@@ -24,7 +24,7 @@ const required = [
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
   "const latestAssetsRevision='c6cd75dd4a7f3a8fc95e1bf7fa0f573334722c5d'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
-  'Niche.html?v=niche-restored-main-1218',
+  'Niche.html?v=niche-refined-1218',
   'taps>=5', 'nicheGateForm'
 ];
 for (const token of required) {
@@ -34,9 +34,11 @@ for (const token of required) {
 
 const niche = fs.readFileSync('apps/Niche.html', 'utf8');
 if (!/<title>Niches — Lumio<\/title>/.test(niche)) fail('Niche page title is missing');
-if (!/font-weight:800/.test(niche) || !/\.line-track/.test(niche)) fail('Niche bold title or animated lines are missing');
-if ((niche.match(/<span><\/span>/g) || []).length !== 12) fail('Niche page must contain all 12 animated blocks');
-if (!/blockRise/.test(niche) || !/heroSettle/.test(niche)) fail('Niche entrance and block animations are missing');
+if (!/font-weight:800/.test(niche) || !/\.track:after/.test(niche)) fail('Niche bold title or animated lines are missing');
+if ((niche.match(/<i style=/g) || []).length !== 14) fail('Niche page must contain 14 varied geometric blocks');
+for (const token of ['Gatekept', 'id="nicheDirectory"', 'blockRise', 'heroExit', 'directoryEnter', 'trackPulse']) {
+  if (!niche.includes(token)) fail('Niche page is missing its restored control or animation: ' + token);
+}
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
