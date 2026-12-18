@@ -897,6 +897,79 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
 .synthetiq-page.page-enter .synthetiq-hero,.shionami-page.page-enter .synthetiq-hero{animation:nicheVisualReveal .72s cubic-bezier(.16,1,.3,1) .16s both}
 .synthetiq-page.page-enter .app-link-card,.shionami-page.page-enter .app-link-card{animation:nicheCardReveal .62s cubic-bezier(.16,1,.3,1) .24s both}
 @media(prefers-reduced-motion:reduce){.app-shelf.page-enter,.app-shelf.page-leave,.synthetiq-page.page-enter,.synthetiq-page.page-leave,.shionami-page.page-enter,.shionami-page.page-leave{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}}
+
+/* Apps library — rebuilt as a visual, searchable launcher. */
+.apps-library-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 220px auto;align-items:center;gap:22px;min-height:270px;margin:8px 0 28px;padding:clamp(24px,4vw,42px);overflow:hidden;border:1px solid #e8e6e0;border-radius:24px;background:linear-gradient(118deg,#fff 0%,#faf9f6 58%,#f2f0eb 100%);box-shadow:0 10px 34px #17171406}
+.apps-library-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(115deg,transparent 10%,#ffffffa8 48%,transparent 74%);pointer-events:none}
+.apps-library-copy{position:relative;z-index:1;max-width:540px}
+.apps-overline{display:flex;align-items:center;gap:9px;color:#89877f;font:500 8px "DM Mono",monospace;letter-spacing:.17em}
+.apps-overline i,.apps-card-type i{width:6px;height:6px;display:inline-block;border-radius:50%;background:#a78a91;box-shadow:0 0 0 4px #a78a9118}
+.apps-library-copy h3{margin:22px 0 13px;font:800 clamp(38px,6vw,68px)/.91 "Syne",sans-serif;letter-spacing:-.085em}
+.apps-library-copy h3 em{color:#9a8189;font-style:normal}
+.apps-library-copy p{max-width:420px;margin:0;color:#77756f;font:400 10px/1.9 "DM Mono",monospace}
+.apps-library-art{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:0;color:#a99da0}
+.apps-art-orbit{position:absolute;display:block;border:1px solid #d8d2cd;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:92%;height:55%}.orbit-two{width:66%;height:95%;transform:rotate(36deg);border-color:#e2deda}
+.apps-art-core{position:relative;display:grid;place-items:center;width:116px;height:116px;border:1px solid #e5e0dc;border-radius:32px;background:#ffffffb8;box-shadow:0 18px 40px #33272a10;transform:rotate(-7deg)}
+.apps-art-core svg{width:100%;height:100%;padding:14px}
+.apps-art-caption{position:absolute;bottom:3%;color:#aaa39c;font:500 7px "DM Mono",monospace;letter-spacing:.16em;white-space:nowrap}
+.apps-library-count{align-self:start;display:grid;gap:5px;padding-left:20px;border-left:1px solid #dedbd5;color:#8e8881}
+.apps-library-count strong{font:800 37px/.9 "Syne",sans-serif;letter-spacing:-.08em;color:#282523}
+.apps-library-count span{font:500 7px/1.7 "DM Mono",monospace;letter-spacing:.12em}
+.apps-library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 35px}
+.apps-search{display:flex;align-items:center;gap:11px;width:min(390px,100%);min-height:46px;padding:0 13px;border:1px solid #e7e5df;border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.apps-search:focus-within{border-color:#b9a8ad;box-shadow:0 0 0 4px #a78a9112}
+.apps-search svg{width:18px;height:18px;flex:none;color:#96928b}
+.apps-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#171615;font:400 10px "DM Mono",monospace}
+.apps-search input::placeholder{color:#aaa69e}
+.apps-search kbd{display:grid;place-items:center;width:22px;height:22px;border:1px solid #e8e6e1;border-radius:6px;color:#aaa49d;font:10px "DM Mono",monospace}
+.apps-filter-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:4px;border:1px solid #eceae5;border-radius:12px;background:#f7f6f3}
+.apps-filter{display:flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#858078;font:500 8px "DM Mono",monospace;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.apps-filter:hover{color:#222}
+.apps-filter.is-active{background:#fff;color:#171615;box-shadow:0 2px 8px #1717140c}
+.apps-filter span{color:#a08b91;font-size:7px}
+.apps-library-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid #e9e7e1}
+.apps-library-heading>div>span{color:#a28b91;font:500 7px "DM Mono",monospace;letter-spacing:.18em}
+.apps-library-heading h4{margin:7px 0 0;color:#171615;font:800 clamp(22px,3.5vw,31px)/1 "Syne",sans-serif;letter-spacing:-.06em}
+.apps-library-heading>p{margin:0;color:#aaa49c;font:500 7px "DM Mono",monospace;letter-spacing:.13em}
+.apps-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.apps-library-card{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;border:1px solid #e7e5df;border-radius:19px;background:#fff;color:#171615;text-align:left;cursor:pointer;box-shadow:0 5px 22px #17171405;transition:transform .32s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .32s}
+.apps-library-card:hover{transform:translateY(-5px);border-color:#d1c8c3;box-shadow:0 22px 48px #241d1b12}
+.apps-library-card:focus-visible{outline:3px solid #aa8c96;outline-offset:4px}
+.apps-card-art{position:relative;isolation:isolate;display:grid;place-items:center;min-height:218px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#f1e8e9 0,transparent 47%),linear-gradient(135deg,#f7f4f1,#ece9e4)}
+.apps-card-art:before,.apps-card-art:after{content:"";position:absolute;z-index:-1;border:1px solid #b7a9a51c;border-radius:50%;pointer-events:none}
+.apps-card-art:before{width:250px;height:250px}.apps-card-art:after{width:330px;height:330px}
+.apps-card-art>img{width:100px;height:100px;object-fit:cover;border-radius:24px;box-shadow:0 18px 35px #1a12151f;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.apps-library-card:hover .apps-card-art>img{transform:translateY(-5px) scale(1.06)}
+.apps-card-index{position:absolute;top:16px;left:17px;color:#8e8881;font:500 7px "DM Mono",monospace;letter-spacing:.15em}
+.apps-card-launch{position:absolute;top:13px;right:14px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffffa8;border-radius:50%;background:#ffffffa6;color:#5d5552;backdrop-filter:blur(8px);transition:background .2s,color .2s,transform .25s}
+.apps-card-launch svg{width:16px;height:16px}
+.apps-library-card:hover .apps-card-launch{transform:translate(2px,-2px);background:#171615;color:#fff}
+.apps-card-art-label{position:absolute;bottom:14px;color:#a49b94;font:500 7px "DM Mono",monospace;letter-spacing:.17em}
+.shionami-card-art{background:radial-gradient(circle at 50% 42%,#e8e1fb 0,transparent 48%),linear-gradient(135deg,#f7f4fc,#eeeaf8)}
+.shionami-card-art:before,.shionami-card-art:after{border-color:#a79bdc24}
+.shionami-card-logo{display:grid;place-items:center;width:100px;height:100px;border-radius:26px;box-shadow:0 18px 35px #5d4e9626;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.shionami-card-logo svg{width:100%;height:100%}
+.apps-library-card:hover .shionami-card-logo{transform:translateY(-5px) scale(1.06) rotate(-3deg)}
+.apps-card-content{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:21px 22px 19px}
+.apps-card-type{display:flex;align-items:center;gap:8px;color:#9b8a8c;font:500 7px "DM Mono",monospace;letter-spacing:.13em}
+.apps-card-type i{width:4px;height:4px;box-shadow:none;background:#c2b2b0}
+.apps-card-content>strong{margin-top:13px;font:800 clamp(21px,2.7vw,28px)/1 "Syne",sans-serif;letter-spacing:-.06em}
+.apps-card-content>small{max-width:390px;margin-top:9px;color:#817c75;font:400 9px/1.8 "DM Mono",monospace}
+.apps-card-open{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:23px;padding-top:13px;border-top:1px solid #efede8;color:#625b56;font:500 8px "DM Mono",monospace;letter-spacing:.08em}
+.apps-card-open b{display:grid;place-items:center;width:26px;height:26px;border:1px solid #e9e6e1;border-radius:50%;font:400 12px Arial,sans-serif;transition:background .2s,color .2s,border-color .2s}
+.apps-library-card:hover .apps-card-open b{background:#171615;color:#fff;border-color:#171615}
+.apps-empty-state{display:grid;justify-items:center;gap:8px;min-height:220px;align-content:center;border:1px dashed #dedbd4;border-radius:17px;background:#fbfaf8;text-align:center}
+.apps-empty-state[hidden]{display:none!important}
+.apps-empty-state>span{color:#a28b91;font:500 7px "DM Mono",monospace;letter-spacing:.16em}
+.apps-empty-state strong{font:800 21px "Syne",sans-serif;letter-spacing:-.05em}
+.apps-empty-state p{margin:0;color:#89837c;font:400 9px "DM Mono",monospace}
+.apps-empty-state button{margin-top:7px;padding:9px 14px;border:1px solid #e2ded7;border-radius:9px;background:#fff;color:#34302d;font:500 8px "DM Mono",monospace;cursor:pointer}
+.apps-library-foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:14px;border-top:1px solid #e9e7e1;color:#aaa49c;font:500 7px "DM Mono",monospace;letter-spacing:.14em}
+@media(max-width:760px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 120px;min-height:unset;gap:10px;padding:24px}.apps-library-art{width:120px}.apps-art-core{width:82px;height:82px;border-radius:24px}.apps-art-caption{font-size:5px}.apps-library-count{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:11px 0 0;border-left:0;border-top:1px solid #e2ded8}.apps-library-count strong{font-size:23px}.apps-library-count span br{display:none}.apps-library-toolbar{align-items:stretch;flex-direction:column}.apps-search{width:100%}.apps-filter-group{align-self:flex-start}.apps-card-grid{gap:12px}.apps-card-art{min-height:178px}.apps-card-art>img,.shionami-card-logo{width:82px;height:82px}.apps-card-content{padding:17px}.apps-card-content>strong{font-size:21px}}
+@media(max-width:540px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 84px;padding:20px;border-radius:19px}.apps-library-copy h3{font-size:clamp(34px,10vw,48px)}.apps-library-copy p{font-size:9px}.apps-library-art{width:84px}.apps-art-core{width:66px;height:66px;border-radius:19px}.apps-art-caption{display:none}.apps-card-grid{grid-template-columns:1fr}.apps-card-art{min-height:190px}.apps-library-foot{font-size:6px;letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){.apps-library-card,.apps-card-art>img,.shionami-card-logo,.apps-card-launch,.apps-card-open b{transition:none!important}.apps-library-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -1027,18 +1100,54 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
 <div class="category-detail" id="categoryDetail" hidden><div class="detail-heading"><button class="back detail-back" id="backToCategories" type="button">← Niches</button></div><h2 id="detailTitle">Apps</h2><div class="dir-rule"></div>
 <div class="category-panel" data-panel="apps" hidden>
  <div class="app-shelf" id="appShelf">
-  <button class="app-feature" id="openSynthetiq" type="button" aria-label="Open Synthetiq Player details">
-   <span class="app-feature-icon"><img class="synthetiq-store-art" alt="Synthetiq Player official App Store icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/d2/56/5bd256c6-4248-209e-d691-7c61a716c8ac/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg" loading="lazy"></span>
-   <span class="app-feature-copy"><strong>Synthetiq Player</strong></span>
-   <span class="app-open-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </button>
-
-  <button class="app-feature shionami-feature" id="openShionami" type="button" aria-label="Open Shionami details">
-   <span class="app-feature-icon shionami-mark" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><defs><linearGradient id="shionamiGradient" x1="12" y1="8" x2="82" y2="90"><stop stop-color="#DCCBFF"/><stop offset="1" stop-color="#A9A0F2"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="25" fill="url(#shionamiGradient)"/><path d="M48 18c-5 9-12 14-21 16 9 3 16 9 21 19 5-10 12-16 21-19-9-2-16-7-21-16Z" fill="#fff" fill-opacity=".92"/><path d="M48 44c-8 12-15 18-25 21 11 3 19 8 25 20 6-12 14-17 25-20-10-3-17-9-25-21Z" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#8878D8"/></svg></span>
-   <span class="app-feature-copy"><strong>Shionami</strong><small>ANIME TRACKER · WEB APP</small></span>
-   <span class="app-open-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  </button>
-  
+  <section class="apps-library-hero" aria-labelledby="appsLibraryTitle">
+   <div class="apps-library-copy">
+    <span class="apps-overline"><i></i> LUMIO / APPLICATION LIBRARY</span>
+    <h3 id="appsLibraryTitle">Your apps.<br><em>Your space.</em></h3>
+    <p>A considered collection of tools for the things you watch, follow and enjoy. Choose an app to explore what it offers.</p>
+   </div>
+   <div class="apps-library-art" aria-hidden="true">
+    <span class="apps-art-orbit orbit-one"></span><span class="apps-art-orbit orbit-two"></span>
+    <span class="apps-art-core"><svg viewBox="0 0 100 100" fill="none"><rect x="12" y="12" width="76" height="76" rx="23" stroke="currentColor" stroke-width="1.2"/><rect x="25" y="25" width="50" height="50" rx="15" stroke="currentColor" stroke-opacity=".55"/><path d="M39 61V39l22 22V39" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="2 5"/></svg></span>
+    <span class="apps-art-caption">DISCOVER / OPEN / EXPLORE</span>
+   </div>
+   <div class="apps-library-count"><strong>02</strong><span>CURATED<br>APPLICATIONS</span></div>
+  </section>
+  <div class="apps-library-toolbar">
+   <label class="apps-search" for="appsSearch">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <input id="appsSearch" type="search" placeholder="Search your apps…" autocomplete="off" aria-label="Search apps">
+    <kbd>/</kbd>
+   </label>
+   <div class="apps-filter-group" role="group" aria-label="Filter apps">
+    <button class="apps-filter is-active" type="button" data-app-filter="all" aria-pressed="true">All apps <span>02</span></button>
+    <button class="apps-filter" type="button" data-app-filter="media" aria-pressed="false">Media</button>
+    <button class="apps-filter" type="button" data-app-filter="anime" aria-pressed="false">Anime</button>
+   </div>
+  </div>
+  <div class="apps-library-heading"><div><span>THE COLLECTION</span><h4>Explore apps</h4></div><p id="appsResultCount" aria-live="polite">02 APPLICATIONS</p></div>
+  <div class="apps-card-grid" id="appsCardGrid">
+   <button class="apps-library-card synthetiq-library-card" id="openSynthetiq" type="button" data-app-name="Synthetiq Player" data-app-category="media" data-app-search="synthetiq player video photo media library modules server" aria-label="Open Synthetiq Player details">
+    <span class="apps-card-art">
+     <img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/d2/56/5bd256c6-4248-209e-d691-7c61a716c8ac/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg" alt="" loading="lazy">
+     <span class="apps-card-index">01 / MEDIA</span>
+     <span class="apps-card-launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+     <span class="apps-card-art-label">YOUR MEDIA, ORGANIZED.</span>
+    </span>
+    <span class="apps-card-content"><span class="apps-card-type">MEDIA LIBRARY <i></i> IPHONE · ANDROID · TV</span><strong>Synthetiq Player</strong><small>A focused home for your videos, photos and connected media modules.</small><span class="apps-card-open">Explore app <b>↗</b></span></span>
+   </button>
+   <button class="apps-library-card shionami-library-card" id="openShionami" type="button" data-app-name="Shionami" data-app-category="anime" data-app-search="shionami anime tracker watchlist episodes profile anilist" aria-label="Open Shionami details">
+    <span class="apps-card-art shionami-card-art">
+     <span class="shionami-card-logo" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><defs><linearGradient id="shionamiCardGradient" x1="12" y1="8" x2="82" y2="90"><stop stop-color="#DCCBFF"/><stop offset="1" stop-color="#A9A0F2"/></linearGradient></defs><rect x="2" y="2" width="92" height="92" rx="25" fill="url(#shionamiCardGradient)"/><path d="M48 18c-5 9-12 14-21 16 9 3 16 9 21 19 5-10 12-16 21-19-9-2-16-7-21-16Z" fill="#fff" fill-opacity=".92"/><path d="M48 44c-8 12-15 18-25 21 11 3 19 8 25 20 6-12 14-17 25-20-10-3-17-9-25-21Z" fill="#fff"/><circle cx="48" cy="48" r="4" fill="#8878D8"/></svg></span>
+     <span class="apps-card-index">02 / ANIME</span>
+     <span class="apps-card-launch" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+     <span class="apps-card-art-label">KEEP YOUR STORY GOING.</span>
+    </span>
+    <span class="apps-card-content"><span class="apps-card-type">ANIME TRACKER <i></i> WEB APP</span><strong>Shionami</strong><small>Track episodes, rate the shows you watch and build your anime profile.</small><span class="apps-card-open">Explore app <b>↗</b></span></span>
+   </button>
+  </div>
+  <div class="apps-empty-state" id="appsEmptyState" hidden><span>NO MATCHES FOUND</span><strong>Nothing in this view.</strong><p>Try another search or switch the category filter.</p><button type="button" id="clearAppsSearch">Clear search</button></div>
+  <div class="apps-library-foot"><span>CURATED BY LUMIO</span><span>MORE OF YOUR WORLD, IN ONE PLACE</span></div>
  </div>
  <div class="synthetiq-page" id="synthetiqPage" hidden>
   <div class="synthetiq-top"><button class="back detail-back" id="backToApps" type="button">← Apps</button></div>
@@ -1154,6 +1263,15 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
   window.scrollTo({top:0,behavior:'auto'});
   window.setTimeout(()=>document.getElementById('openSynthetiq')?.focus({preventScroll:true}),reduce?0:850);
  };
+ const appsSearch=document.getElementById('appsSearch'),appsCards=[...document.querySelectorAll('.apps-library-card')],appsEmpty=document.getElementById('appsEmptyState'),appsResultCount=document.getElementById('appsResultCount');
+ let activeAppFilter='all';
+ const filterApps=()=>{const query=(appsSearch?.value||'').trim().toLowerCase();let visible=0;appsCards.forEach(card=>{const matchesFilter=activeAppFilter==='all'||card.dataset.appCategory===activeAppFilter;const haystack=(card.dataset.appName+' '+card.dataset.appSearch).toLowerCase();const matchesQuery=!query||haystack.includes(query);const show=matchesFilter&&matchesQuery;card.hidden=!show;if(show)visible++;});if(appsEmpty)appsEmpty.hidden=visible!==0;if(appsResultCount)appsResultCount.textContent=String(visible).padStart(2,'0')+' APPLICATION'+(visible===1?'':'S');};
+ appsSearch?.addEventListener('input',filterApps);
+ document.querySelectorAll('[data-app-filter]').forEach(filter=>filter.addEventListener('click',()=>{activeAppFilter=filter.dataset.appFilter;document.querySelectorAll('[data-app-filter]').forEach(item=>{const active=item===filter;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});filterApps();}));
+ document.getElementById('clearAppsSearch')?.addEventListener('click',()=>{if(appsSearch)appsSearch.value='';activeAppFilter='all';document.querySelectorAll('[data-app-filter]').forEach(item=>{const active=item.dataset.appFilter==='all';item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});filterApps();appsSearch?.focus();});
+ appsSearch?.addEventListener('keydown',event=>{if(event.key==='Escape'){appsSearch.value='';filterApps();}});
+ document.addEventListener('keydown',event=>{if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){const appsPanel=document.querySelector('.category-panel[data-panel="apps"]');if(appsPanel&&!appsPanel.hidden&&!appShelf.hidden){event.preventDefault();appsSearch?.focus();}}});
+ filterApps();
  document.getElementById('openSynthetiq')?.addEventListener('click',()=>enterAppPage(synPage));
  document.getElementById('backToApps')?.addEventListener('click',()=>exitAppPage(synPage));
  document.getElementById('openShionami')?.addEventListener('click',()=>enterAppPage(shionamiPage));
