@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=20261218-niche-home-screen-8',
+  'Niche.html?v=20261218-niche-home-screen-9',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
@@ -55,7 +55,7 @@ for (const token of required) {
 
 
 const readme = fs.readFileSync('README.md', 'utf8');
-if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-8')) fail('README live URL must use the current Lumio release cache version');
+if (!readme.includes('https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-9')) fail('README live URL must use the current Lumio release cache version');
 
 const viewerMarkupIndex = html.indexOf('<section class="viewer"');
 const mainCloseIndex = html.indexOf('</main>');
