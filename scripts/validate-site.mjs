@@ -22,7 +22,11 @@ const required = [
   'data-name="synthetiq-player"', 'data-title="Synthetiq Player"',
   'apps/Synthetiq-Player.html',
   'async function loadAppDocument(url)', 'frame.srcdoc=source',
-  "const latestAssetsRevision='922d6e6a6ea7edd295f708a2ce2bb426b761f7ae'",
+  "const latestAssetsRevision='main'",
+  'LUMIO_LIVE_BOOTSTRAPPED',
+  'raw.githubusercontent.com/dhisjwhd-svg/LUMIO-OS/main/index.html',
+  "const repository=match[1],revision='main';",
+  "activeProvider='raw'",
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'Niche.html?v=niche-quick-access-placement-1217',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
@@ -78,8 +82,8 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
   const moduleSuffix = '/apps/' + page + '"';
-  if (!html.split(modulePrefix).some((part) => part.startsWith('c2f110f0cdee7444218e9ffd98a619a8eb5f1f16' + moduleSuffix))) {
-    fail('App must launch from the current hosted HTML module: ' + page);
+  if (!html.split(modulePrefix).some((part) => part.startsWith('main' + moduleSuffix))) {
+    fail('App must launch from the latest main-branch HTML module: ' + page);
   }
 }
 
@@ -88,4 +92,4 @@ if (!/<meta name="viewport"/i.test(html) || !/<\/html>\s*$/i.test(html)) {
 }
 
 if (process.exitCode) process.exit(process.exitCode);
-console.log('Lumio validation passed: synchronized entrypoints, current app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
+console.log('Lumio validation passed: synchronized entrypoints, live auto-update bootstrap, latest app modules, Niche gate and pinned animation, app viewer, unique IDs, valid inline JavaScript, and Nest layout.');
