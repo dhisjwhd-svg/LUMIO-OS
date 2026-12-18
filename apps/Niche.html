@@ -1035,6 +1035,46 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  .apps-library-foot{font-size:6px;letter-spacing:.08em}
 }
 
+
+/* Final app-page stability and compact-spacing pass. */
+.app-shelf[hidden],.synthetiq-page[hidden],.shionami-page[hidden]{display:none!important}
+.synthetiq-page,.shionami-page{min-height:0!important;padding:0 0 12px!important}
+.synthetiq-top{margin:0 0 12px!important}
+.synthetiq-hero{gap:18px!important;padding:clamp(16px,2.2vw,24px)!important;border-radius:18px!important}
+.app-link-grid{gap:8px!important;margin-top:10px!important}
+.app-guide-section{margin-top:18px!important;padding-top:16px!important}
+.app-section-heading h4{margin:7px 0 5px!important}
+.app-section-heading p{line-height:1.65!important}
+.repo-box{gap:10px!important;margin-top:12px!important;padding:12px!important}
+.setup-steps{margin-top:12px!important}
+.setup-steps li{padding:10px 0!important}
+.guide-cta{margin-top:12px!important;padding:12px 14px!important}
+.tutorial-list{margin-top:12px!important}
+.tutorial-list a{padding:12px 2px!important}
+.shionami-feature-list{gap:8px!important;margin-top:12px!important}
+.shionami-feature-list>div{padding:12px!important}
+.shionami-source-list{gap:7px!important;margin-top:10px!important}
+.shionami-source-list a{padding:12px 14px!important}
+.shionami-disclaimer{margin-top:12px!important;padding:10px 12px!important}
+.category-detail>.detail-heading{margin-bottom:14px!important}
+.category-detail>.dir-rule{margin:10px 0 14px!important}
+.apps-library-hero{margin-bottom:14px!important}
+.apps-library-toolbar{gap:9px!important;margin-bottom:15px!important}
+.apps-library-heading{margin-bottom:8px!important;padding-bottom:9px!important}
+.apps-card-grid{gap:10px!important}
+.apps-library-foot{margin-top:14px!important;padding-top:9px!important}
+@media(max-width:760px){
+ .synthetiq-hero{gap:13px!important;padding:15px!important}
+ .app-link-grid{gap:7px!important}
+ .app-guide-section{margin-top:15px!important;padding-top:13px!important}
+ .apps-library-hero{margin-bottom:12px!important}
+ .apps-library-toolbar{margin-bottom:13px!important}
+ .apps-card-grid{gap:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-shelf.page-enter,.app-shelf.page-leave,.synthetiq-page.page-enter,.synthetiq-page.page-leave,.shionami-page.page-enter,.shionami-page.page-leave{animation:none!important;filter:none!important;transform:none!important;opacity:1!important}
+}
+
 </style>
 </head>
 <body>
@@ -1310,23 +1350,78 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
  const openCategory=key=>{const item=collections[key];if(!item)return;document.querySelectorAll('.category-panel').forEach(p=>p.hidden=p.dataset.panel!==key);title.textContent=item;landing.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});};
  document.querySelectorAll('[data-category]').forEach(card=>card.addEventListener('click',()=>openCategory(card.dataset.category)));
  const appShelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage');
- let appPageTimer=0;
- const resetAppPageMotion=()=>{[appShelf,synPage,shionamiPage].forEach(el=>el?.classList.remove('page-enter','page-leave'));};
+ const appPages=[synPage,shionamiPage].filter(Boolean);
+ const appTriggers=new Map([[synPage,document.getElementById('openSynthetiq')],[shionamiPage,document.getElementById('openShionami')]]);
+ let appTransitionTimer=0,appFocusTimer=0,appTransitionId=0;
+ const resetAppPageMotion=()=>[appShelf,...appPages].forEach(el=>el?.classList.remove('page-enter','page-leave'));
+ const clearAppTimers=()=>{window.clearTimeout(appTransitionTimer);window.clearTimeout(appFocusTimer);};
+ const waitForAppAnimation=(element,duration,token,callback)=>{
+  let finished=false;
+  const finish=()=>{
+   if(finished||token!==appTransitionId)return;
+   finished=true;
+   window.clearTimeout(appTransitionTimer);
+   element?.removeEventListener('animationend',onAnimationEnd);
+   callback();
+  };
+  const onAnimationEnd=event=>{if(event.target===element)finish();};
+  element?.addEventListener('animationend',onAnimationEnd);
+  appTransitionTimer=window.setTimeout(finish,duration+140);
+ };
+ const focusAfterAppTransition=(target,delay,token)=>{
+  window.clearTimeout(appFocusTimer);
+  appFocusTimer=window.setTimeout(()=>{
+   if(token===appTransitionId&&target&&!target.hidden)target.focus({preventScroll:true});
+  },delay);
+ };
  const enterAppPage=page=>{
   if(!appShelf||!page||!page.hidden)return;
-  window.clearTimeout(appPageTimer);resetAppPageMotion();
-  const reveal=()=>{appShelf.hidden=true;appShelf.setAttribute('aria-hidden','true');page.hidden=false;page.setAttribute('aria-hidden','false');page.classList.remove('page-leave');page.classList.add('page-enter');};
-  if(reduce){reveal();}else{appShelf.classList.add('page-leave');appPageTimer=window.setTimeout(reveal,320);}
-  window.scrollTo({top:0,behavior:'auto'});
-  window.setTimeout(()=>page.querySelector('.detail-back')?.focus({preventScroll:true}),reduce?0:850);
+  const token=++appTransitionId;
+  clearAppTimers();
+  resetAppPageMotion();
+  const reveal=()=>{
+   if(token!==appTransitionId)return;
+   appShelf.hidden=true;
+   appShelf.setAttribute('aria-hidden','true');
+   appShelf.inert=true;
+   page.hidden=false;
+   page.setAttribute('aria-hidden','false');
+   page.inert=false;
+   page.classList.remove('page-leave');
+   page.classList.add('page-enter');
+   window.scrollTo({top:0,behavior:'auto'});
+   focusAfterAppTransition(page.querySelector('.detail-back'),reduce?0:820,token);
+  };
+  if(reduce){reveal();return;}
+  appShelf.hidden=false;
+  appShelf.inert=false;
+  appShelf.classList.add('page-leave');
+  waitForAppAnimation(appShelf,320,token,reveal);
  };
  const exitAppPage=page=>{
   if(!appShelf||!page||page.hidden)return;
-  window.clearTimeout(appPageTimer);resetAppPageMotion();
-  const reveal=()=>{page.hidden=true;page.setAttribute('aria-hidden','true');appShelf.hidden=false;appShelf.setAttribute('aria-hidden','false');appShelf.classList.remove('page-leave');appShelf.classList.add('page-enter');};
-  if(reduce){reveal();}else{page.classList.add('page-leave');appPageTimer=window.setTimeout(reveal,320);}
-  window.scrollTo({top:0,behavior:'auto'});
-  window.setTimeout(()=>document.getElementById('openSynthetiq')?.focus({preventScroll:true}),reduce?0:850);
+  const token=++appTransitionId;
+  clearAppTimers();
+  resetAppPageMotion();
+  const trigger=appTriggers.get(page);
+  const reveal=()=>{
+   if(token!==appTransitionId)return;
+   page.hidden=true;
+   page.setAttribute('aria-hidden','true');
+   page.inert=true;
+   page.classList.remove('page-leave','page-enter');
+   appShelf.hidden=false;
+   appShelf.setAttribute('aria-hidden','false');
+   appShelf.inert=false;
+   appShelf.classList.remove('page-leave');
+   appShelf.classList.add('page-enter');
+   window.scrollTo({top:0,behavior:'auto'});
+   focusAfterAppTransition(trigger,reduce?0:820,token);
+  };
+  if(reduce){reveal();return;}
+  page.inert=true;
+  page.classList.add('page-leave');
+  waitForAppAnimation(page,320,token,reveal);
  };
  const appsSearch=document.getElementById('appsSearch'),appsCards=[...document.querySelectorAll('.apps-library-card')],appsEmpty=document.getElementById('appsEmptyState'),appsResultCount=document.getElementById('appsResultCount');
  let activeAppFilter='all';
