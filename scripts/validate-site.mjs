@@ -99,7 +99,7 @@ const expectedAppPages = ['TFF.html', 'Netflix.html', 'Spotify.html', 'Steam.htm
   'Discord.html', 'Directory.html'];
 for (const page of expectedAppPages) {
   const modulePrefix = 'data-module="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@';
-  const moduleSuffix = '/apps/' + page + '?v=20261218-niche-pages-4"';
+  const moduleSuffix = '/apps/' + page + '?v=20261218-clean-home-1"';
   if (!html.split(modulePrefix).some((part) => part.startsWith('main' + moduleSuffix))) {
     fail('App must launch from the versioned main-branch HTML module: ' + page);
   }
