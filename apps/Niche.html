@@ -1830,6 +1830,42 @@ h1{font-size:clamp(68px,15vw,104px)}
  #categoryLanding .category-card{grid-template-columns:44px minmax(0,1fr) 24px!important;min-height:108px!important}
 }
 
+
+/* Full-page Niche canvas — remove the enclosing card/shell entirely. */
+html,body{
+  width:100%!important;min-width:0!important;min-height:100%!important;
+  margin:0!important;padding:0!important;overflow-x:hidden!important;
+  background:#fff!important;
+}
+body{min-height:100svh!important;min-height:100dvh!important}
+main{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:100svh!important;min-height:100dvh!important;
+  margin:0!important;padding:0!important;
+}
+main:before,main:after{display:none!important}
+.directory{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:100svh!important;min-height:100dvh!important;
+  margin:0!important;padding:clamp(24px,4vw,52px) clamp(18px,5vw,76px) 48px!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(145deg,#fff 0%,#fdfcfb 68%,#faf8f8 100%)!important;
+  overflow:visible!important;
+}
+#nicheDirectory{
+  width:100%!important;max-width:none!important;min-height:100svh!important;
+  margin:0!important;padding:0!important;
+}
+#nicheDirectory>.dir-top,
+#nicheDirectory>#categoryLanding,
+#nicheDirectory>#categoryDetail{
+  width:min(1240px,100%)!important;max-width:1240px!important;margin-left:auto!important;margin-right:auto!important;
+}
+#categoryLanding .category-grid{width:100%!important}
+@media(max-width:620px){
+ .directory{padding:20px 14px 34px!important}
+}
+
 </style>
 </head>
 <body>
