@@ -257,6 +257,11 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 .niche-actions button{height:39px;padding:0 16px;border:1px solid #e5e5e2;border-radius:11px;background:#fff;color:#333;font-size:12px;font-weight:750}
 .niche-actions .niche-enter{border-color:#111;background:#111;color:#fff}
 .niche-error{min-height:16px;margin:10px 0 0!important;color:#b42318!important;font-size:11px!important}
+
+.niche-error.is-opening{color:#555!important;letter-spacing:.13em;text-transform:uppercase;font:500 9px/1.5 "DM Mono",monospace!important}
+.niche-gate.remembered-opening .niche-bubble{padding-top:34px;padding-bottom:30px}
+.niche-gate.remembered-opening .niche-error{min-height:20px;margin:18px 0 0!important}
+
 @media(prefers-reduced-motion:reduce){.niche-gate,.niche-bubble,.viewer.viewer-reveal{transition:none!important;animation:none!important}}
 
 
@@ -681,83 +686,67 @@ body[data-theme="dark"] .doc-archive-open{background:#30304e;color:#b9baff}
 })();
 </script>
 <script>
-/* Our niche: delegated click handling survives header/UI re-renders and counts the whole Lumio brand. */
+/* Three-tap Niche entry with optional remembered access on this device. */
 (()=>{
  const brand=document.querySelector('.brand');
- const title=document.querySelector('.brand-name');
  const gate=document.getElementById('nicheGate');
  const form=document.getElementById('nicheGateForm');
  const field=document.getElementById('nichePassword');
  const error=document.getElementById('nicheError');
  const cancel=document.getElementById('nicheCancel');
  if(!brand||!gate||!form||!field||!error||!cancel)return;
- let taps=0,resetTimer=null;
+ const enterButton=form.querySelector('.niche-enter');
+ let taps=0,resetTimer=null,opening=false;
+ const nicheUrl="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@96eca5eaa22a316caa861eba97846f20ec825b19/apps/Niche.html?v=niche-gate-3tap-1217";
+ const launchNiche=()=>{
+  if(typeof window.openLumioModule==='function')window.openLumioModule(nicheUrl,'Niches');
+  else{error.textContent='Lumio is still loading. Please try again.';error.classList.remove('is-opening');}
+ };
+ const resetGateUi=()=>{
+  field.hidden=false;cancel.hidden=false;if(enterButton){enterButton.hidden=false;enterButton.disabled=false;enterButton.textContent='Enter';}
+  error.classList.remove('is-opening');gate.classList.remove('remembered-opening');
+ };
  const close=()=>{
-   gate.classList.remove('open','closing');
-   gate.setAttribute('aria-hidden','true');
-   field.value='';
-   error.textContent='';
-   taps=0;
-   window.clearTimeout(resetTimer);
+  gate.classList.remove('open','closing','remembered-opening');gate.setAttribute('aria-hidden','true');
+  field.value='';error.textContent='';error.classList.remove('is-opening');resetGateUi();taps=0;opening=false;
+  window.clearTimeout(resetTimer);
  };
  const open=()=>{
-   taps=0;
-   window.clearTimeout(resetTimer);
-   gate.classList.add('open');
-   gate.setAttribute('aria-hidden','false');
-   error.textContent='';
-   field.value='';
-   window.setTimeout(()=>field.focus(),50);
+  taps=0;window.clearTimeout(resetTimer);resetGateUi();gate.classList.add('open');gate.setAttribute('aria-hidden','false');
+  error.textContent='';field.value='';window.setTimeout(()=>field.focus(),70);
+ };
+ const openRemembered=()=>{
+  if(opening)return;opening=true;window.clearTimeout(resetTimer);resetGateUi();
+  gate.classList.add('open','remembered-opening');gate.setAttribute('aria-hidden','false');
+  field.hidden=true;cancel.hidden=true;if(enterButton)enterButton.hidden=true;
+  error.classList.add('is-opening');error.textContent='Opening gate…';
+  window.setTimeout(()=>{gate.classList.add('closing');window.setTimeout(()=>{close();launchNiche();},300);},420);
  };
  const countTap=()=>{
-   taps+=1;
-   window.clearTimeout(resetTimer);
-   if(taps>=5){open();return;}
-   resetTimer=window.setTimeout(()=>{taps=0;},5000);
+  let remembered=false;try{remembered=localStorage.getItem('lumio-niche-remember')==='true'}catch(error){}
+  if(remembered){openRemembered();return;}
+  taps++;window.clearTimeout(resetTimer);
+  if(taps>=3){open();return;}
+  resetTimer=window.setTimeout(()=>{taps=0;},5000);
  };
- brand.style.cursor='pointer';
- brand.setAttribute('role','button');
- brand.setAttribute('tabindex','0');
- brand.setAttribute('aria-label','Lumio. Click five times to open Our niche.');
- /* Capture the click on the full brand area, not just the tiny text span. */
+ brand.style.cursor='pointer';brand.setAttribute('role','button');brand.setAttribute('tabindex','0');
+ brand.setAttribute('aria-label','Lumio. Click three times to open Our niche.');
  document.addEventListener('click',event=>{
-   if(event.target instanceof Element && event.target.closest('.brand')===brand){
-     event.preventDefault();
-     countTap();
-   }
+  if(event.target instanceof Element&&event.target.closest('.brand')===brand){event.preventDefault();countTap();}
  },true);
- brand.addEventListener('keydown',event=>{
-   if(event.key==='Enter'||event.key===' '){
-     event.preventDefault();
-     countTap();
-   }
- });
- cancel.addEventListener('click',close);
- gate.addEventListener('click',event=>{if(event.target===gate)close();});
+ brand.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();countTap();}});
+ cancel.addEventListener('click',close);gate.addEventListener('click',event=>{if(event.target===gate)close();});
  form.addEventListener('submit',event=>{
-   event.preventDefault();
-   if(field.value.trim().toLowerCase()==='tffmj'){
-     if(typeof window.openLumioModule==='function'){
-       const nicheUrl='https://cdn.jsdelivr.net/gh/dhisjwhd-svg/LUMIO-OS@1148ddec7d841c91a4d360baa66ad2e2f4f3e5e0/apps/Niche.html?v=niche-geometry-1218';
-       const enterButton=form.querySelector('.niche-enter');
-       if(enterButton){enterButton.disabled=true;enterButton.textContent='Opening…';}
-       gate.classList.add('closing');
-       window.setTimeout(()=>{
-         close();
-         window.openLumioModule(nicheUrl,'Niches');
-         if(enterButton){enterButton.disabled=false;enterButton.textContent='Enter';}
-       },300);
-     }else{
-       error.textContent='Lumio is still loading. Please try again.';
-     }
-   }else{
-     error.textContent='That password is not correct. Try again.';
-     field.select();
-   }
+  event.preventDefault();if(opening)return;
+  if(field.value.trim().toLowerCase()==='tffmj'){
+   let remember=false;try{remember=localStorage.getItem('lumio-niche-remember')==='true'}catch(error){}
+   if(remember){} /* The switch is controlled from the Niche page after first entry. */
+   if(enterButton){enterButton.disabled=true;enterButton.textContent='Opening gate…';}
+   error.classList.add('is-opening');error.textContent='Opening gate…';gate.classList.add('closing');opening=true;
+   window.setTimeout(()=>{close();launchNiche();},420);
+  }else{error.classList.remove('is-opening');error.textContent='That password is not correct. Try again.';field.select();}
  });
- document.addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&gate.classList.contains('open'))close();
- });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&gate.classList.contains('open'))close();});
 })();
 </script>
 </body>
