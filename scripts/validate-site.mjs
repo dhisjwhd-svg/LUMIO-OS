@@ -46,7 +46,7 @@ const required = [
   'raw.githubusercontent.com/dhisjwhd-svg/',
   'source=source',
   'lumio-assets|LUMIO-OS',
-  'Niche.html?v=restored-layout-1218g',
+  'Niche.html?v=centered-composition-1218i',
   'taps>=3', 'nicheGateForm', 'lumio-niche-remember'
 ];
 for (const token of required) {
