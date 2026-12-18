@@ -970,6 +970,71 @@ body:has(.hero:not(.hidden)) main:before,body:has(.hero:not(.hidden)) main:after
 @media(max-width:540px){.apps-library-hero{grid-template-columns:minmax(0,1fr) 84px;padding:20px;border-radius:19px}.apps-library-copy h3{font-size:clamp(34px,10vw,48px)}.apps-library-copy p{font-size:9px}.apps-library-art{width:84px}.apps-art-core{width:66px;height:66px;border-radius:19px}.apps-art-caption{display:none}.apps-card-grid{grid-template-columns:1fr}.apps-card-art{min-height:190px}.apps-library-foot{font-size:6px;letter-spacing:.09em}}
 @media(prefers-reduced-motion:reduce){.apps-library-card,.apps-card-art>img,.shionami-card-logo,.apps-card-launch,.apps-card-open b{transition:none!important}.apps-library-card:hover{transform:none}}
 
+
+/* Apps page spacing and proportion pass */
+.category-detail{min-height:0!important}
+.category-detail .detail-heading{margin-bottom:clamp(18px,2.4vw,26px)!important}
+.category-detail>h2{margin:0!important;font-size:clamp(38px,5.4vw,64px)!important;line-height:.96!important}
+.category-detail>.dir-rule{width:min(100%,560px)!important;margin:15px 0 22px!important}
+.category-panel[data-panel="apps"]{padding:0!important}
+.category-panel[data-panel="apps"] .app-shelf{display:flex;flex-direction:column;gap:0;width:100%;min-width:0}
+.apps-library-hero{grid-template-columns:minmax(0,1fr) minmax(150px,190px);gap:clamp(16px,3vw,30px);min-height:unset;margin:0 0 22px;padding:clamp(22px,3.2vw,34px);border-radius:20px}
+.apps-library-copy{max-width:500px}
+.apps-library-copy h3{margin:17px 0 11px;font-size:clamp(38px,5.3vw,60px);line-height:.94}
+.apps-library-copy p{max-width:390px;font-size:9px;line-height:1.75}
+.apps-library-art{width:100%;max-width:190px;justify-self:end}
+.apps-library-count{position:absolute;right:18px;top:17px;display:flex;align-items:center;gap:8px;padding:0;border:0}
+.apps-library-count strong{font-size:20px}
+.apps-library-count span{font-size:6px;line-height:1.4}
+.apps-library-count span br{display:none}
+.apps-library-toolbar{align-items:center;gap:12px;margin:0 0 25px}
+.apps-search{width:min(360px,52%);min-height:42px}
+.apps-filter-group{flex-wrap:nowrap}
+.apps-filter{white-space:nowrap;padding-inline:11px}
+.apps-library-heading{margin:0 0 13px;padding-bottom:11px}
+.apps-library-heading h4{font-size:clamp(22px,3vw,28px)}
+.apps-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
+.apps-library-card{height:100%;border-radius:16px}
+.apps-card-art{min-height:0;aspect-ratio:1.9/1}
+.apps-card-art>img,.shionami-card-logo{width:88px;height:88px}
+.apps-card-content{padding:17px 19px 16px}
+.apps-card-content>strong{margin-top:10px;font-size:clamp(20px,2.3vw,25px)}
+.apps-card-content>small{min-height:34px;margin-top:7px;line-height:1.65}
+.apps-card-open{margin-top:15px;padding-top:10px}
+.apps-library-foot{margin-top:22px;padding-top:11px}
+.apps-empty-state{min-height:180px}
+.synthetiq-page,.shionami-page{min-height:0;padding:0 0 30px}
+@media(max-width:760px){
+ .category-detail{min-height:0!important}
+ .category-detail .detail-heading{margin-bottom:18px!important}
+ .category-detail>h2{font-size:clamp(36px,8vw,52px)!important}
+ .category-detail>.dir-rule{margin:13px 0 19px!important}
+ .apps-library-hero{grid-template-columns:minmax(0,1fr) 125px;gap:10px;margin-bottom:18px;padding:22px}
+ .apps-library-art{max-width:125px}
+ .apps-library-count{right:12px;top:12px}
+ .apps-library-toolbar{flex-direction:column;align-items:stretch;gap:9px;margin-bottom:21px}
+ .apps-search{width:100%;min-height:42px}
+ .apps-filter-group{align-self:flex-start;max-width:100%;overflow-x:auto}
+ .apps-card-grid{gap:11px}
+ .apps-card-art{aspect-ratio:1.55/1}
+ .apps-card-content{padding:15px}
+ .apps-card-content>small{min-height:48px}
+}
+@media(max-width:520px){
+ .apps-library-hero{grid-template-columns:minmax(0,1fr) 82px;padding:18px;border-radius:16px}
+ .apps-library-copy h3{font-size:clamp(34px,9.5vw,44px)}
+ .apps-library-copy p{font-size:8px;line-height:1.7}
+ .apps-library-art{max-width:82px}
+ .apps-art-core{width:62px;height:62px;border-radius:17px}
+ .apps-library-count{right:9px;top:9px}
+ .apps-library-count strong{font-size:16px}
+ .apps-library-count span{font-size:5px}
+ .apps-card-grid{grid-template-columns:1fr;gap:12px}
+ .apps-card-art{aspect-ratio:2.05/1}
+ .apps-card-content>small{min-height:0}
+ .apps-library-foot{font-size:6px;letter-spacing:.08em}
+}
+
 </style>
 </head>
 <body>
