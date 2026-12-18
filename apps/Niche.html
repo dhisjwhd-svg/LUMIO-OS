@@ -511,6 +511,19 @@ main{width:min(1160px,100%);min-height:calc(100svh - clamp(36px,6vw,88px));heigh
 .directory{flex:0 0 auto;margin-top:28px}
 @media(max-height:700px){.hero{margin-top:clamp(32px,7vh,64px)}.visual{margin-top:20px}.gate-button{margin-top:20px}}
 @media(max-width:600px){body{padding:16px 16px 34px}.hero{margin-top:clamp(48px,10vh,92px)}main{min-height:calc(100svh - 50px)}}
+
+/* Final viewport correction: remove all vertical centering and viewport-based top offsets. */
+html,body{height:auto!important;min-height:100%!important}
+body{display:block!important;min-height:100svh!important;padding:14px clamp(16px,4vw,48px) 36px!important;overflow-x:hidden!important;overflow-y:auto!important}
+main{display:block!important;width:min(1160px,100%)!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:0!important}
+.hero{display:block!important;width:100%!important;margin:0 auto!important;padding:18px 0 0!important}
+h1{font-size:clamp(58px,9vw,118px)!important;line-height:.9!important;letter-spacing:-.095em!important}
+.visual{width:min(760px,88%)!important;margin:clamp(20px,3vw,30px) auto 0!important}
+.bars{height:clamp(72px,9vw,108px)!important}
+.gate-button{margin:24px auto 0!important}
+.directory{margin:24px auto 0!important}
+@media(max-height:700px){body{padding-top:10px!important}.hero{padding-top:8px!important}.visual{margin-top:16px!important}.gate-button{margin-top:18px!important}}
+@media(max-width:600px){body{padding:12px 14px 28px!important}.hero{padding-top:14px!important}h1{font-size:clamp(54px,15vw,86px)!important}.visual{width:96%!important;margin-top:22px!important}.bars{height:clamp(72px,18vw,96px)!important}}
 </style>
 </head>
 <body>
