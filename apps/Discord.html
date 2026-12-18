@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Discord · Lumio</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f2f3f5;background:#232428;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#232428}button,input{font:inherit}button{cursor:pointer}
+.app{height:100vh;min-height:520px;display:grid;grid-template-columns:70px 230px minmax(280px,1fr) 220px;background:#313338;overflow:hidden}
+.rail{background:#1e1f22;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:10px}.server{width:48px;height:48px;border:0;border-radius:17px;background:#313338;color:#dbdee1;display:grid;place-items:center;font-weight:800;font-size:17px;transition:.18s}.server:hover,.server.active{border-radius:14px;background:#5865f2;color:white}.rail-logo{width:48px;height:48px;border-radius:16px;background:#5865f2;display:grid;place-items:center;margin-bottom:6px}
+.side{background:#2b2d31;display:flex;flex-direction:column;min-width:0;border-right:1px solid #242529}.side-head{height:58px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242529;font-size:14px;font-weight:750}.side-scroll{padding:17px 9px;overflow:auto}.group-label{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 9px;color:#949ba4;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.channel{width:100%;border:0;background:transparent;color:#949ba4;border-radius:6px;text-align:left;padding:8px 10px;display:flex;align-items:center;gap:9px;font-size:13px}.channel:hover,.channel.active{background:#3f4148;color:#fff}.channel b{font-size:16px;color:#949ba4}.user-panel{margin-top:auto;padding:11px;background:#232428;display:flex;align-items:center;gap:9px}.avatar{width:34px;height:34px;border-radius:50%;background:#5865f2;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}.user-name{font-size:12px;font-weight:750;overflow:hidden;text-overflow:ellipsis}.user-state{font-size:10px;color:#949ba4;margin-top:2px}
+.main{min-width:0;display:flex;flex-direction:column;background:#313338}.main-head{height:58px;padding:0 20px;border-bottom:1px solid #242529;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:750}.main-head .hash{font-size:22px;color:#949ba4}.head-spacer{flex:1}.icon-btn{width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#b5bac1;display:grid;place-items:center}.icon-btn:hover{background:#404249;color:white}.content{flex:1;overflow:auto;padding:28px;display:flex;align-items:center;justify-content:center}.welcome{max-width:500px;text-align:center}.welcome-mark{width:76px;height:76px;margin:0 auto 22px;border-radius:25px;background:#5865f2;display:grid;place-items:center;box-shadow:0 12px 34px #0003}.welcome h1{font-size:25px;letter-spacing:-.04em;margin:0 0 9px}.welcome p{color:#b5bac1;font-size:13px;line-height:1.7;margin:0 auto 22px;max-width:410px}.primary{border:0;border-radius:8px;padding:12px 18px;background:#5865f2;color:#fff;font-size:13px;font-weight:750;box-shadow:0 4px 14px #5865f233}.primary:hover{background:#4752c4}.secondary{border:1px solid #4b4d55;border-radius:8px;padding:10px 14px;background:#383a40;color:#e3e5e8;font-size:12px;font-weight:700}.secondary:hover{background:#42444b}.status{min-height:18px;margin-top:14px;color:#f0b66c;font-size:11px}
+.right{background:#2b2d31;border-left:1px solid #242529;padding:20px 14px;overflow:auto}.right h3{margin:2px 8px 15px;color:#b5bac1;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.server-item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;color:#dbdee1;font-size:12px}.server-item:hover{background:#383a40}.server-icon{width:32px;height:32px;border-radius:11px;background:#41434b;display:grid;place-items:center;font-weight:800;flex:none}.empty-side{font-size:11px;color:#949ba4;line-height:1.6;padding:5px 8px}
+.signin{position:absolute;inset:0;background:#101116b8;backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:20}.signin-card{width:min(440px,100%);padding:28px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#292b34,#202127);box-shadow:0 24px 80px #0009}.discord-word{display:flex;align-items:center;gap:12px;font-weight:850;font-size:18px;letter-spacing:.02em}.discord-mark{width:42px;height:42px;border-radius:14px;background:#5865f2;display:grid;place-items:center}.signin h1{font-size:25px;letter-spacing:-.04em;margin:26px 0 8px}.signin p{color:#b5bac1;font-size:13px;line-height:1.65;margin:0 0 22px}.field-label{display:block;color:#b5bac1;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}.client-input{width:100%;padding:12px 13px;border:1px solid #4b4d55;border-radius:8px;background:#1e1f22;color:#fff;outline:none;font-size:13px}.client-input:focus{border-color:#7983f5}.signin-actions{display:flex;gap:9px;margin-top:13px}.signin-actions button{flex:1}.fine{font-size:10px!important;color:#949ba4!important;margin:16px 0 0!important}.hidden{display:none!important}
+@media(max-width:850px){.app{grid-template-columns:62px 190px minmax(250px,1fr)}.right{display:none}}@media(max-width:580px){.app{grid-template-columns:56px minmax(0,1fr)}.side{display:none}.content{padding:20px}.main-head{padding:0 14px}}
+
+/* Lumio Discord refresh */
+:root{--discord:#5865f2;--panel:#202127;--line:#ffffff12}
+body{background:#17181d;background-image:radial-gradient(ellipse at 18% 0%,#5865f21b,transparent 38%),radial-gradient(ellipse at 95% 100%,#5865f20d,transparent 34%)}
+.app{height:100dvh;min-height:520px;max-width:1600px;margin:auto;border-inline:1px solid #ffffff08;box-shadow:0 0 90px #0005}
+.rail{background:#17181d;padding-top:18px}.rail-logo{background:linear-gradient(145deg,#7984ff,#4752c4);box-shadow:0 8px 24px #5865f244;border-radius:17px}.server{background:#272930;border:1px solid #ffffff08}.server:hover,.server.active{background:linear-gradient(145deg,#7984ff,#5865f2);box-shadow:0 7px 20px #5865f244}
+.side{background:#23252b}.side-head{height:64px;font-size:13px}.side-scroll{padding:20px 11px}.group-label{font-size:9px;letter-spacing:.14em}.channel{padding:10px 11px;font-size:12px;transition:background .16s,color .16s}.channel:hover,.channel.active{background:#5865f21c;color:#fff}.user-panel{background:#1b1c22;border-top:1px solid var(--line);padding:13px}.avatar{background:linear-gradient(145deg,#7984ff,#4752c4)}
+.main{background:linear-gradient(160deg,#32343c,#2d2f36 55%,#292b32)}.main-head{height:64px;padding-inline:24px;background:#30323a;border-bottom:1px solid var(--line)}.main-head .hash{color:#858bff}.content{padding:clamp(20px,5vw,64px)}.welcome{width:min(560px,100%);padding:clamp(26px,4vw,48px);border:1px solid #ffffff12;border-radius:26px;background:linear-gradient(145deg,#383a45ef,#292b32f2);box-shadow:0 28px 90px #0004;text-align:left;position:relative;overflow:hidden}.welcome:before{content:"";position:absolute;width:260px;height:260px;right:-110px;top:-145px;border-radius:50%;background:#5865f226;filter:blur(12px)}.welcome-mark{width:64px;height:64px;margin:0 0 28px;border-radius:21px;background:linear-gradient(145deg,#7984ff,#4752c4);box-shadow:0 12px 32px #5865f244;position:relative}.welcome h1{font-size:clamp(24px,3vw,32px);line-height:1.12;margin-bottom:12px;position:relative}.welcome p{font-size:13px;line-height:1.8;max-width:440px;margin:0 0 24px;position:relative}.primary{padding:13px 20px;border-radius:10px;background:linear-gradient(135deg,#6975ff,#5865f2);box-shadow:0 8px 22px #5865f233;transition:transform .16s,filter .16s}.primary:hover{background:linear-gradient(135deg,#818aff,#5865f2);transform:translateY(-1px);filter:brightness(1.05)}.secondary{border-radius:10px}.status{margin-top:16px;position:relative}.right{background:#23252b;padding:22px 16px}.right h3{font-size:9px;letter-spacing:.14em}.server-item{padding:10px;border:1px solid transparent;transition:.16s}.server-item:hover{background:#353741;border-color:#ffffff0c}
+.signin{background:#101116ed;backdrop-filter:blur(18px);padding:22px}.signin-card{width:min(460px,100%);padding:clamp(25px,5vw,38px);border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(145deg,#292b34,#202127);box-shadow:0 30px 100px #0009;position:relative;overflow:hidden}.signin-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#7984ff,#5865f2,transparent)}.discord-word{font-size:16px}.discord-mark{background:linear-gradient(145deg,#7984ff,#4752c4);box-shadow:0 8px 24px #5865f244}.signin h1{font-size:27px;margin-top:30px}.signin p{line-height:1.75}.client-input{padding:14px;border-radius:10px;background:#191a20}.signin-actions{margin-top:16px}.signin-actions button{min-height:44px}.fine{border-top:1px solid var(--line);padding-top:14px!important;line-height:1.6!important}
+@media(max-width:580px){.app{grid-template-columns:54px minmax(0,1fr)}.rail{padding-inline:6px}.server{width:40px;height:40px}.main-head{height:58px}.welcome{border-radius:20px}.content{align-items:center}}
+
+.qr-card{text-align:center}.qr-card .discord-word{justify-content:center}.qr-card h1{margin-top:22px}.qr-code{width:232px;height:232px;margin:22px auto 14px;padding:12px;background:#fff;border-radius:16px;display:grid;place-items:center}.qr-code img,.qr-code canvas{max-width:208px;max-height:208px}.qr-link{font-size:11px;color:#b5bac1;min-height:18px}.qr-card .signin-actions{margin-top:18px}
+</style><script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script></head><body>
+<div class="app" id="client">
+<aside class="rail"><div class="rail-logo"><svg width="29" height="29" viewBox="0 0 48 48" fill="none"><path d="M35.7 12.8a29 29 0 0 0-7.1-2.2l-.9 1.8a26 26 0 0 0-7.4 0l-.9-1.8a29 29 0 0 0-7.1 2.2C7.8 19.4 6.6 25.8 7.2 32.1a29 29 0 0 0 8.7 4.4l1.9-3.1-2.9-1.4.7-.5c5.6 2.6 11.7 2.6 17.2 0l.8.5-2.9 1.4 1.9 3.1a29 29 0 0 0 8.7-4.4c.7-7.3-1.2-13.7-5.6-19.3Z" fill="white"/></svg></div><button class="server active" title="Home">⌂</button><button class="server" title="Add server">＋</button></aside>
+<aside class="side"><div class="side-head"><span>Direct Messages</span><button class="icon-btn" id="settingsBtn" title="Pairing settings">⚙</button></div><div class="side-scroll"><div class="group-label">Your spaces</div><div id="sideGuilds"><div class="empty-side">Sign in to load your Discord servers.</div></div><div class="group-label" style="margin-top:20px">Direct messages</div><div class="empty-side">Your private messages aren't loaded by this web client.</div></div><div class="user-panel"><div class="avatar" id="userAvatar">?</div><div style="min-width:0"><div class="user-name" id="userName">Not signed in</div><div class="user-state" id="userState">Connect Discord</div></div><button class="icon-btn" id="signout" title="Sign out">↪</button></div></aside>
+<main class="main"><header class="main-head"><span class="hash">#</span><span id="channelTitle">welcome</span><span class="head-spacer"></span><span style="font-size:10px;color:#949ba4;font-weight:600">LUMIO CLIENT</span></header><section class="content"><div class="welcome"><div class="welcome-mark"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M35.7 12.8a29 29 0 0 0-7.1-2.2l-.9 1.8a26 26 0 0 0-7.4 0l-.9-1.8a29 29 0 0 0-7.1 2.2C7.8 19.4 6.6 25.8 7.2 32.1a29 29 0 0 0 8.7 4.4l1.9-3.1-2.9-1.4.7-.5c5.6 2.6 11.7 2.6 17.2 0l.8.5-2.9 1.4 1.9 3.1a29 29 0 0 0 8.7-4.4c.7-7.3-1.2-13.7-5.6-19.3Z" fill="white"/></svg></div><h1 id="welcomeTitle">Your Discord, inside Lumio.</h1><p id="welcomeText">Connect your account to load your profile and the servers you belong to. Your Discord password is entered only on Discord's own sign-in page.</p><button class="primary" id="connect">Sign in with QR code</button><div class="status" id="status"></div></div></section></main>
+<aside class="right"><h3>Your servers</h3><div id="rightGuilds" class="empty-side">Sign in to see your server list.</div></aside>
+</div>
+<div class="signin hidden" id="settings"><div class="signin-card"><div class="discord-word"><span class="discord-mark">D</span> Lumio · Discord pairing</div><h1>One-time connection setup</h1><p>Lumio needs its secure pairing service connected before it can create a real QR sign-in. This is a one-time setup — after it's connected, opening Discord will take you straight to the QR code.</p><label class="field-label" for="workerUrl">Cloudflare Worker URL</label><input class="client-input" id="workerUrl" placeholder="https://your-worker.workers.dev" inputmode="url"><div class="signin-actions"><button class="primary" id="saveWorker">Save Worker</button><button class="secondary" id="cancelSettings">Cancel</button></div><p class="fine">Deploy the included discord-pair-worker.js, bind a KV namespace named PAIRS, and set DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, and APP_ORIGIN. Add the Worker's /callback URL to your Discord application's OAuth2 Redirects.</p></div></div>
+<div class="signin hidden" id="qrPanel"><div class="signin-card qr-card"><div class="discord-word"><span class="discord-mark">D</span> Sign in with Discord</div><h1>Scan to connect</h1><p>Open your phone camera and scan this code. Discord will ask you to approve Lumio in its official authorization page.</p><div id="qrCode" class="qr-code"></div><div class="qr-link" id="qrHint">Waiting for scan approval…</div><div class="signin-actions"><button class="secondary" id="refreshQr">New QR code</button><button class="secondary" id="cancelQr">Cancel</button></div><p class="fine">QR codes expire after 10 minutes. Only approve a sign-in you started yourself.</p></div></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let profile=null,guilds=[],pollTimer=null,pairing=null;
+const savedWorker=()=>localStorage.getItem('lumioDiscordWorker')||'';
+const workerUrl=()=>savedWorker().replace(/\/$/,'');
+function status(msg){$('status').textContent=msg}
+function setBusy(button,busy,label){button.disabled=busy;if(label)button.textContent=label}
+function avatarUrl(user){return user.avatar?'https://cdn.discordapp.com/avatars/'+user.id+'/'+user.avatar+'.png?size=96':null}
+function showAccount(){
+ $('userName').textContent=profile.global_name||profile.username;
+ $('userState').textContent='Discord account connected';
+ $('userAvatar').innerHTML='';
+ const src=avatarUrl(profile);
+ if(src){const img=document.createElement('img');img.src=src;img.alt='';$('userAvatar').appendChild(img)}
+ else $('userAvatar').textContent=(profile.username||'?').slice(0,1).toUpperCase();
+ $('welcomeTitle').textContent='You’re connected.';
+ $('welcomeText').textContent='Your Discord profile and server list are ready. Choose a server to view its details.';
+ $('connect').textContent='Connect another account';
+}
+function renderGuilds(){
+ const left=$('sideGuilds'),right=$('rightGuilds');left.innerHTML='';right.innerHTML='';
+ if(!guilds.length){left.textContent='No servers were returned for this account.';right.textContent='No servers found.';return}
+ guilds.forEach(g=>{
+  const row=document.createElement('button');row.className='channel';row.innerHTML='<b>▦</b><span></span>';row.querySelector('span').textContent=g.name;
+  row.addEventListener('click',()=>{$('channelTitle').textContent=g.name;$('welcomeTitle').textContent=g.name;$('welcomeText').textContent='You are a member of this server. This client currently displays authorized account and server information; it does not load private messages or channel content.';status('Selected '+g.name)});
+  left.appendChild(row);
+  const item=document.createElement('div');item.className='server-item';const icon=document.createElement('div');icon.className='server-icon';
+  if(g.icon){const img=document.createElement('img');img.src='https://cdn.discordapp.com/icons/'+g.id+'/'+g.icon+'.png?size=64';img.alt='';img.style='width:100%;height:100%;object-fit:cover;border-radius:11px';icon.appendChild(img)}else icon.textContent=g.name.slice(0,1).toUpperCase();
+  const name=document.createElement('span');name.textContent=g.name;item.append(icon,name);right.appendChild(item);
+ });
+}
+function closeQr(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}pairing=null;$('qrPanel').classList.add('hidden')}
+async function pollPair(){
+ if(!pairing)return;
+ try{
+  const u=workerUrl()+'/pair/poll?id='+encodeURIComponent(pairing.id)+'&key='+encodeURIComponent(pairing.key);
+  const res=await fetch(u,{cache:'no-store'}),data=await res.json();
+  if(!res.ok)throw new Error(data.error||'Could not check the pairing status.');
+  if(data.status==='approved'){
+   clearInterval(pollTimer);pollTimer=null;pairing=null;$('qrPanel').classList.add('hidden');
+   profile=data.profile;guilds=data.guilds||[];showAccount();renderGuilds();status('Connected · '+guilds.length+' servers');return;
+  }
+  if(data.status==='expired'||data.status==='error')throw new Error(data.error||'This QR code expired. Generate a new one.');
+ }catch(e){clearInterval(pollTimer);pollTimer=null;$('qrHint').textContent=e.message;$('qrHint').style.color='#ff9b9b'}
+}
+async function startQr(){
+ if(!workerUrl()){ status('QR sign-in is not connected yet. Open the gear menu to connect the pairing service.'); $('welcomeTitle').textContent='Discord is ready to connect.'; $('welcomeText').textContent='The secure QR pairing service has not been connected yet. You can browse this screen, and connect the service once from the gear menu when it is ready.'; $('connect').textContent='QR sign-in not connected'; $('connect').disabled=true; return; }
+ const button=$('connect');setBusy(button,true,'Preparing QR…');status('Creating a secure pairing session…');
+ try{
+  const res=await fetch(workerUrl()+'/pair/start',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'Could not start QR sign-in.');
+  pairing={id:data.id,key:data.key};$('qrCode').innerHTML='';
+  if(typeof QRCode==='undefined')throw new Error('QR display library did not load. Check your connection and reload.');
+  new QRCode($('qrCode'),{text:data.authorizeUrl,width:208,height:208,colorDark:'#111318',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  $('qrHint').textContent='Waiting for phone approval · expires in 10 minutes';$('qrHint').style.color='';
+  $('qrPanel').classList.remove('hidden');
+  if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(pollPair,2500);
+ }catch(e){status(e.message)}
+ finally{setBusy(button,false,'Sign in with QR code')}
+}
+function signout(){
+ profile=null;guilds=[];closeQr();
+ $('userName').textContent='Not signed in';$('userState').textContent='Connect Discord';$('userAvatar').textContent='?';
+ $('sideGuilds').textContent='Sign in to load your Discord servers.';$('rightGuilds').textContent='Sign in to see your server list.';
+ $('welcomeTitle').textContent='Your Discord, inside Lumio.';$('welcomeText').textContent='Scan a QR code with your phone to securely connect your Discord account.';$('connect').textContent='Sign in with QR code';status('Signed out.');
+}
+$('connect').addEventListener('click',()=>{if(profile){signout();return}if(!workerUrl()){status('Open the gear menu to finish the one-time pairing setup.');return}startQr()});
+$('settingsBtn').addEventListener('click',()=>{$('workerUrl').value=savedWorker();$('settings').classList.remove('hidden')});
+$('saveWorker').addEventListener('click',async()=>{
+ const value=$('workerUrl').value.trim().replace(/\/$/,'');
+ try{const u=new URL(value);if(u.protocol!=='https:')throw new Error();}catch{$('workerUrl').focus();alert('Enter your HTTPS Cloudflare Worker URL.');return}
+ try{const r=await fetch(value+'/health');const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Worker health check failed.');
+  localStorage.setItem('lumioDiscordWorker',value);$('settings').classList.add('hidden');$('connect').disabled=false;$('connect').textContent='Sign in with QR code';status('Secure pairing Worker connected.');}
+ catch(e){alert('Could not reach the Worker. Check its URL, deployment, and APP_ORIGIN setting.');}
+});
+$('cancelSettings').addEventListener('click',()=>$('settings').classList.add('hidden'));
+$('refreshQr').addEventListener('click',()=>{closeQr();startQr()});
+$('cancelQr').addEventListener('click',closeQr);
+$('signout').addEventListener('click',signout);
+if(savedWorker()){fetch(savedWorker()+'/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.ok){status('Secure QR sign-in ready.');startQr()}else status('Discord pairing service needs attention. Open settings to check it.');}).catch(()=>status('Could not reach the pairing service. Open settings to check the Worker URL.'));}
+})();
+</script></body></html>
