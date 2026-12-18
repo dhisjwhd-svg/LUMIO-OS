@@ -1648,9 +1648,6 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
  #categoryLanding .category-card{grid-template-columns:40px minmax(0,1fr) 22px!important;min-height:112px!important}
 }
 
-
-/* Anilaunch card and detail treatment */
-.anilaunch-card-art{background:linear-gradient(145deg,#efedff,#f7f6fb)!important;display:grid!important;place-items:center!important}.anilaunch-card-mark{width:72%;height:72%;display:block}.anilaunch-card-mark svg{width:100%;height:100%;display:block}.anilaunch-hero{background:radial-gradient(circle at 12% 10%,#eeeaff 0,transparent 46%),linear-gradient(125deg,#fff,#faf9ff)}.anilaunch-large-mark{overflow:hidden;border-radius:24%;}.anilaunch-large-mark svg{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -1783,10 +1780,6 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
     </span>
     <span class="apps-card-content"><strong>Shionami</strong><small>Track anime episodes, rate series and keep a personal watchlist.</small><span class="apps-card-open">View details <b>↗</b></span></span>
    </button>
-   <button class="apps-library-card anilaunch-library-card" id="openAnilaunch" type="button" data-app-name="Anilaunch" data-app-category="anime" data-app-search="anilaunch anime local library video player episodes watchlist" aria-label="Open Anilaunch details">
-    <span class="apps-card-art anilaunch-card-art"><span class="anilaunch-card-mark"><svg viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="3" y="3" width="90" height="90" rx="25" fill="#24212F"/><circle cx="48" cy="48" r="31" stroke="#BDB2F1" stroke-opacity=".45"/><path d="m39 29 29 19-29 19V29Z" fill="#BDB2F1"/><path d="M23 48h8m34 0h8" stroke="#BDB2F1" stroke-linecap="round"/></svg></span></span>
-    <span class="apps-card-content"><strong>Anilaunch</strong><small>A personal anime library for local video files, with playback progress and a simple watchlist.</small><span class="apps-card-open">View details <b>↗</b></span></span>
-   </button>
   </div>
   <div class="apps-empty-state" id="appsEmptyState" hidden><strong>No apps found</strong><p>Try a different search.</p><button type="button" id="clearAppsSearch">Clear search</button></div>
  </div>
@@ -1868,27 +1861,6 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
 </section>
 
 </main>
-<div class="synthetiq-page anilaunch-page" id="anilaunchPage" hidden>
- <div class="synthetiq-top"><button class="back detail-back" id="backFromAnilaunch" type="button">← Apps</button></div>
- <section class="synthetiq-hero anilaunch-hero">
-  <div class="synthetiq-icon anilaunch-large-mark" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none"><rect x="3" y="3" width="90" height="90" rx="25" fill="#24212F"/><circle cx="48" cy="48" r="31" stroke="#BDB2F1" stroke-opacity=".45"/><path d="m39 29 29 19-29 19V29Z" fill="#BDB2F1"/><path d="M23 48h8m34 0h8" stroke="#BDB2F1" stroke-linecap="round"/></svg></div>
-  <div><span class="app-kicker">LOCAL ANIME LIBRARY</span><h3>Anilaunch</h3><p>A Lumio-friendly anime library inspired by the multi-source player concept behind AnikkuNX. Add your own video files, keep track of playback progress and watch from one clean interface.</p></div>
- </section>
- <div class="app-link-grid">
-  <a class="app-link-card" href="https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@7953b72263f92fde2fcf6c4e255437babda114b3/assets/apps/Anilaunch.html" target="_blank" rel="noopener"><span class="app-link-symbol">▶</span><span><b>Launch Anilaunch</b><small>Open the app in a new tab</small></span><span class="app-link-arrow">↗</span></a>
- </div>
- <section class="app-guide-section">
-  <div class="app-section-heading"><span>01 / FEATURES</span><h4>Your library, kept simple.</h4><p>Anilaunch runs locally in your browser. Select video files from your device and build a personal library without uploading them to a server.</p></div>
-  <div class="shionami-feature-list">
-   <div><b>01</b><span><strong>Local video playback</strong><small>Play video files you choose from your device.</small></span></div>
-   <div><b>02</b><span><strong>Playback progress</strong><small>Save your episode position in this browser.</small></span></div>
-   <div><b>03</b><span><strong>Library filters</strong><small>Find titles and separate in-progress from unwatched videos.</small></span></div>
-  </div>
- </section>
- <section class="app-guide-section">
-  <div class="app-section-heading"><span>02 / SOURCE</span><h4>Inspired by AnikkuNX.</h4><p>AnikkuNX is a Nintendo Switch homebrew anime player. Anilaunch is a separate Lumio web app: it does not reuse AnikkuNX code, connect to third-party streaming sites or download online content.</p></div>
- </section>
-</div>
 <script>
 (()=> {
  const button=document.getElementById('gateButton'),hero=document.querySelector('.hero');
@@ -1930,9 +1902,9 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
   if(detail)detail.hidden=true;
   if(landing)landing.hidden=false;
   setAppDetailMode(false);
-  const shelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage'),anilaunchPage=document.getElementById('anilaunchPage');
+  const shelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage');
   if(shelf){shelf.hidden=false;shelf.setAttribute('aria-hidden','false');shelf.inert=false;}
-  [synPage,shionamiPage,anilaunchPage].forEach(page=>{if(page){page.hidden=true;page.setAttribute('aria-hidden','true');page.inert=true;page.classList.remove('page-enter','page-leave');}});
+  [synPage,shionamiPage].forEach(page=>{if(page){page.hidden=true;page.setAttribute('aria-hidden','true');page.inert=true;page.classList.remove('page-enter','page-leave');}});
  };
  const openCategory=key=>{
   const item=collections[key];if(!item)return;
@@ -1944,9 +1916,9 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
   if(!reduce)setTimeout(()=>detail.classList.remove('page-enter'),520);
  };
  document.querySelectorAll('[data-category]').forEach(card=>card.addEventListener('click',()=>openCategory(card.dataset.category)));
- const appShelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage'),anilaunchPage=document.getElementById('anilaunchPage');
- const appPages=[synPage,shionamiPage,anilaunchPage].filter(Boolean);
- const appTriggers=new Map([[synPage,document.getElementById('openSynthetiq')],[shionamiPage,document.getElementById('openShionami')],[anilaunchPage,document.getElementById('openAnilaunch')]]);
+ const appShelf=document.getElementById('appShelf'),synPage=document.getElementById('synthetiqPage'),shionamiPage=document.getElementById('shionamiPage');
+ const appPages=[synPage,shionamiPage].filter(Boolean);
+ const appTriggers=new Map([[synPage,document.getElementById('openSynthetiq')],[shionamiPage,document.getElementById('openShionami')]]);
  let appTransitionTimer=0,appFocusTimer=0,appTransitionId=0;
  const resetAppPageMotion=()=>[appShelf,...appPages].forEach(el=>el?.classList.remove('page-enter','page-leave'));
  const clearAppTimers=()=>{window.clearTimeout(appTransitionTimer);window.clearTimeout(appFocusTimer);};
@@ -2031,9 +2003,7 @@ main:after{right:clamp(18px,3.2vw,38px);bottom:clamp(18px,3.2vw,38px);border-rig
  document.getElementById('backToApps')?.addEventListener('click',()=>exitAppPage(synPage));
  document.getElementById('openShionami')?.addEventListener('click',()=>enterAppPage(shionamiPage));
  document.getElementById('backFromShionami')?.addEventListener('click',()=>exitAppPage(shionamiPage));
- document.getElementById('openAnilaunch')?.addEventListener('click',()=>enterAppPage(anilaunchPage));
- document.getElementById('backFromAnilaunch')?.addEventListener('click',()=>exitAppPage(anilaunchPage));
- [synPage,shionamiPage,anilaunchPage].forEach(page=>{if(page){page.hidden=true;page.setAttribute('aria-hidden','true');}});
+ [synPage,shionamiPage].forEach(page=>{if(page){page.hidden=true;page.setAttribute('aria-hidden','true');}});
  document.getElementById('copySynthetiqRepo')?.addEventListener('click',async()=>{const value='https://github.com/kas021/Synthetiq-Modules',copyButton=document.getElementById('copySynthetiqRepo');try{await navigator.clipboard.writeText(value);copyButton.textContent='COPIED';}catch(e){copyButton.textContent='SELECT URL';}setTimeout(()=>{copyButton.textContent='COPY';},1800);});
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
  const replayDirectoryEntrance=()=>{directory.classList.remove('is-entering','is-leaving');void directory.offsetWidth;directory.classList.add('is-entering');setTimeout(()=>directory.classList.remove('is-entering'),1500);};
