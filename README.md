@@ -2,7 +2,7 @@
 
 A browser-based desktop and app hub built with HTML, CSS, JavaScript, and SVG.
 
-**Live site:** https://dhisjwhd-svg.github.io/LUMIO-OS/
+**Live site:** https://dhisjwhd-svg.github.io/LUMIO-OS/?v=20261218-niche-home-screen-9
 
 ## Repository map
 
