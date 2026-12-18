@@ -69,7 +69,7 @@ for (const token of ['Gatekept', 'id="nicheDirectory"', 'editorialRise', 'heroEx
 }
 
 for (const token of ["data-category=\"apps\"","data-category=\"devices\"","data-category=\"anime\"","data-category=\"movies\"","data-category=\"books\"","data-panel=\"movies\"","data-panel=\"apps\"","data-panel=\"devices\"","data-panel=\"anime\"","data-panel=\"books\"","empty-collection","id=\"categoryDetail\""]) { if (!niche.includes(token)) fail('Niche category hub is missing: ' + token); }
-if (/data-launch=|<a\\b[^>]*class=[\"'][^\"]*resource-card|<button\\b[^>]*class=[\"'][^\"]*resource-card/.test(niche)) fail('Niche category sections must remain empty of app buttons and links');
+if (niche.includes('data-launch=') || niche.includes('<a class="resource-card') || niche.includes('<button class="resource-card')) fail('Niche category sections must remain empty of app buttons and links');
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const seen = new Set();
