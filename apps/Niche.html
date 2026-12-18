@@ -1866,11 +1866,26 @@ main:before,main:after{display:none!important}
  .directory{padding:20px 14px 34px!important}
 }
 
+
+/* Niche full-screen state and layout guardrails. */
+html,body{width:100%;min-width:0;min-height:100%;margin:0!important;padding:0!important;overflow-x:hidden!important}
+body{min-height:100dvh!important;background:#fff!important}
+main{display:block!important;width:100%!important;max-width:none!important;min-height:100dvh!important;margin:0!important;padding:0!important}
+main:before,main:after{display:none!important}
+#nicheHero[hidden],#nicheDirectory[hidden],.hero.hidden{display:none!important}
+#nicheDirectory{display:none;width:100%!important;max-width:none!important;min-height:100dvh!important;height:auto!important;margin:0!important;padding:clamp(24px,4vw,56px) clamp(18px,5vw,72px) 38px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}
+#nicheDirectory.active{display:block!important}
+#nicheDirectory>.dir-top,#nicheDirectory>#categoryLanding,#nicheDirectory>#categoryDetail{width:min(1240px,100%)!important;max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}
+#categoryLanding .category-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(12px,1.4vw,18px)!important;width:100%!important}
+#categoryLanding .category-card{min-width:0!important;min-height:clamp(145px,18vw,210px)!important}
+@media(max-width:760px){#nicheDirectory{padding:22px 16px 34px!important}#categoryLanding .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){#categoryLanding .category-grid{grid-template-columns:1fr!important}#categoryLanding .category-card{min-height:112px!important}}
+
 </style>
 </head>
 <body>
 <main aria-label="Lumio niches">
-<section class="hero"><svg class="niche-orbit" viewBox="0 0 900 420" fill="none" aria-hidden="true"><defs><linearGradient id="orbitStroke" x1="0" y1="0" x2="900" y2="420"><stop stop-color="#111" stop-opacity=".28"/><stop offset="1" stop-color="#888" stop-opacity=".05"/></linearGradient><radialGradient id="orbitGlow"><stop stop-color="#d9d9d3" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="450" cy="210" rx="410" ry="150" stroke="url(#orbitStroke)" stroke-dasharray="2 8"/><ellipse cx="450" cy="210" rx="330" ry="116" stroke="#111" stroke-opacity=".08"/><ellipse cx="450" cy="210" rx="240" ry="82" stroke="#111" stroke-opacity=".06"/><circle cx="450" cy="210" r="175" fill="url(#orbitGlow)"/><path d="M42 210h816M450 24v372" stroke="#111" stroke-opacity=".055" stroke-dasharray="2 10"/><circle cx="122" cy="155" r="3" fill="#111"/><circle cx="779" cy="270" r="4" fill="#777"/><circle cx="692" cy="94" r="2" fill="#111"/></svg>
+<section class="hero" id="nicheHero"><svg class="niche-orbit" viewBox="0 0 900 420" fill="none" aria-hidden="true"><defs><linearGradient id="orbitStroke" x1="0" y1="0" x2="900" y2="420"><stop stop-color="#111" stop-opacity=".28"/><stop offset="1" stop-color="#888" stop-opacity=".05"/></linearGradient><radialGradient id="orbitGlow"><stop stop-color="#d9d9d3" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="450" cy="210" rx="410" ry="150" stroke="url(#orbitStroke)" stroke-dasharray="2 8"/><ellipse cx="450" cy="210" rx="330" ry="116" stroke="#111" stroke-opacity=".08"/><ellipse cx="450" cy="210" rx="240" ry="82" stroke="#111" stroke-opacity=".06"/><circle cx="450" cy="210" r="175" fill="url(#orbitGlow)"/><path d="M42 210h816M450 24v372" stroke="#111" stroke-opacity=".055" stroke-dasharray="2 10"/><circle cx="122" cy="155" r="3" fill="#111"/><circle cx="779" cy="270" r="4" fill="#777"/><circle cx="692" cy="94" r="2" fill="#111"/></svg>
 
 <p class="eyebrow">LUMIO / CURATED SPACES</p>
 <h1 aria-label="Niches"><span style="--i:0">N</span><span style="--i:1">i</span><span style="--i:2">c</span><span style="--i:3">h</span><span style="--i:4">e</span><span style="--i:5">s</span></h1>
@@ -2081,7 +2096,7 @@ main:before,main:after{display:none!important}
 </main>
 <script>
 (()=> {
- const button=document.getElementById('gateButton'),hero=document.querySelector('.hero');
+ const button=document.getElementById('gateButton'),hero=document.getElementById('nicheHero');
  const label=document.getElementById('gateLabel'),status=document.getElementById('gateStatus');
  const directory=document.getElementById('nicheDirectory'),back=document.getElementById('backToNiche');
  const landing=document.getElementById('categoryLanding'),detail=document.getElementById('categoryDetail');
@@ -2225,8 +2240,8 @@ main:before,main:after{display:none!important}
  document.getElementById('copySynthetiqRepo')?.addEventListener('click',async()=>{const value='https://github.com/kas021/Synthetiq-Modules',copyButton=document.getElementById('copySynthetiqRepo');try{await navigator.clipboard.writeText(value);copyButton.textContent='COPIED';}catch(e){copyButton.textContent='SELECT URL';}setTimeout(()=>{copyButton.textContent='COPY';},1800);});
  backCategories?.addEventListener('click',()=>{showCategories();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
  const replayDirectoryEntrance=()=>{directory.classList.remove('is-entering','is-leaving');void directory.offsetWidth;directory.classList.add('is-entering');setTimeout(()=>directory.classList.remove('is-entering'),1500);};
- const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening…';if(status){status.textContent='Opening…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});if(reduce){directory.classList.remove('is-entering','is-leaving');}else{requestAnimationFrame(()=>requestAnimationFrame(replayDirectoryEntrance));}switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
- const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.remove('is-entering');directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');showCategories();hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Enter';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
+ const openDirectory=()=>{if(switching||!hero||!directory)return;switching=true;button?.setAttribute('aria-busy','true');if(label)label.textContent='Opening…';if(status){status.textContent='Opening…';status.classList.add('show');}hero.classList.add('is-leaving');const reveal=()=>{hero.hidden=true;hero.classList.add('hidden');hero.classList.remove('is-leaving');showCategories();directory.hidden=false;directory.classList.add('active');window.scrollTo({top:0,behavior:'auto'});if(reduce){directory.classList.remove('is-entering','is-leaving');}else{requestAnimationFrame(()=>requestAnimationFrame(replayDirectoryEntrance));}switching=false;button?.removeAttribute('aria-busy');};if(reduce){reveal();return;}setTimeout(reveal,380);};
+ const returnToHero=()=>{if(switching||!hero||!directory)return;switching=true;directory.classList.remove('is-entering');directory.classList.add('is-leaving');const reveal=()=>{directory.classList.remove('active','is-leaving');directory.hidden=true;showCategories();hero.hidden=false;hero.classList.remove('hidden');hero.classList.add('is-returning');if(label)label.textContent='Enter';if(status){status.textContent='';status.classList.remove('show');}requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.remove('is-returning')));window.scrollTo({top:0,behavior:'auto'});switching=false;};if(reduce){reveal();return;}setTimeout(reveal,280);};
  button?.addEventListener('click',openDirectory);back?.addEventListener('click',returnToHero);
 })();
 </script>
