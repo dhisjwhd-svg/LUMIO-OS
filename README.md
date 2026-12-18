@@ -13,12 +13,11 @@ Lumio brings a desktop-style interface, standalone app experiences, and a collec
 </p>
 
 <p align="center">
-  <img alt="HTML" src="https://img.shields.io/badge/HTML5- E34F26?logo=html5&logoColor=white" />
+  <img alt="HTML" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" />
   <img alt="CSS" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" />
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript- F7DF1E?logo=javascript&logoColor=111111" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=111111" />
   <img alt="SVG" src="https://img.shields.io/badge/Graphics-SVG-FFB13B?logo=svg&logoColor=111111" />
   <a href="https://github.com/dhisjwhd-svg/LUMIO-OS/actions/workflows/pages.yml"><img alt="Build and deploy" src="https://github.com/dhisjwhd-svg/LUMIO-OS/actions/workflows/pages.yml/badge.svg" /></a>
-  <a href="https://github.com/dhisjwhd-svg/LUMIO-OS/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Not%20specified-lightgrey" /></a>
 </p>
 
 ---
