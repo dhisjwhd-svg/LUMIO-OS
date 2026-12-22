@@ -5911,7 +5911,7 @@ var _mbEl = document.getElementById('musicBtn'); if (_mbEl) _mbEl.style.opacity 
 ['click','keydown'].forEach(e => document.addEventListener(e, () => { ensureAudio(); if (musicOn && audioOn && steamMusicActive) startMenuMusic(); }, { once: true }));
 
 const COVER = 'https://cdn.jsdelivr.net/gh/gn-math/covers@652b8287ba3e66ffb33d22f7ea7ae8c84e71417a';
-const HTML  = 'https://cdn.jsdelivr.net/gh/gn-math/html@96655b53fe826fa184889245741dcad59ceaf693';
+const HTML  = 'https://cdn.jsdelivr.net/gh/gn-math/html@1579b81d7c63a3239ada66a61d34100f63c1334a';
 const ZONES = 'https://cdn.jsdelivr.net/gh/gn-math/assets@d9e7e13a8d2ed196cc784af2ea8b9c77b5d57179/zones.json';
 let zones = [];
 let favorites = JSON.parse(localStorage.getItem('steam_gn_favs') || '[]');
@@ -6430,171 +6430,64 @@ function minimizeSteam() {
   if (typeof sfx === 'function') sfx('nav');
 }
 
-// Game launch — ad-blocked, reliable for all catalog games
-var _steamGameHtmlCache = new Map(); // url -> { html, ts }
-var _steamGameCacheTTL = 30 * 60 * 1000;
+// Game launch — navigate to the original hosted game document.
+// Do not fetch + rewrite game HTML: that breaks CORS-restricted games, CSP,
+// relative asset paths, service workers, and game scripts that expect their own origin.
 var _steamLaunchBusy = false;
 
-function steamAdBlockInject(){
-  var close = '<' + '/script>';
-  // Compact runtime blocker injected into each game document
-  return (
-    '<script id="ff-steam-adblock">(function(){' +
-    "'use strict';" +
-    "var B=new Set(['doubleclick.net','googlesyndication','googleadservices','adservice.google','pagead2.googlesyndication','adsystem','amazon-adsystem','adnxs.com','adsrvr.org','advertising.com','adform.net','admob','ads.yahoo','scorecardresearch','quantserve','outbrain','taboola','criteo','moatads','pubmatic','openx','rubiconproject','casalemedia','facebook.net/tr','hotjar','clarity.ms','popads','popcash','propellerads','exoclick','adsterra','mgid','revcontent','juicyads','exosrv','trafficjunky']);" +
-    "function blocked(url){if(!url)return false;var u=String(url).toLowerCase();for(var x of B){if(u.indexOf(x)!==-1)return true;}return false;}" +
-    "try{var c=document.createElement('style');c.textContent='iframe[src*=\"doubleclick\"],iframe[src*=\"googlesyndication\"],iframe[src*=\"adservice\"],iframe[id*=\"google_ads\"],iframe[class*=\"adsbox\"],div[id*=\"google_ads\"],div[class*=\"adsbygoogle\"],ins.adsbygoogle,.ad-container,.ad-banner,.adsbox,[data-ad],[data-ad-client],#ads,#ad,#banner-ad,.advertisement,[class*=\"AdWidget\"]{display:none!important;visibility:hidden!important;pointer-events:none!important;width:0!important;height:0!important;overflow:hidden!important}';(document.head||document.documentElement).appendChild(c);}catch(e){}" +
-    "try{var o=window.open;window.open=function(u,n,s){if(blocked(u))return null;try{return o.call(window,u,n,s);}catch(e){return null;}};}catch(e){}" +
-    "try{if(window.fetch){var f=window.fetch;window.fetch=function(i,n){var u=typeof i==='string'?i:(i&&i.url);if(blocked(u))return Promise.reject(new Error('blocked'));return f.apply(this,arguments);};}}catch(e){}" +
-    "function scrub(n){if(!n||n.nodeType!==1)return;try{var t=(n.tagName||'').toUpperCase();if(t==='SCRIPT'){var s=n.src||n.getAttribute('src')||'';if(blocked(s)||/adsbygoogle|google_ad|popunder|ad-provider/i.test(s+(n.textContent||'').slice(0,160))){n.remove();return;}}if(t==='IFRAME'||t==='INS'){var u=n.src||n.getAttribute('src')||n.getAttribute('data-ad-client')||'';if(blocked(u)||(t==='INS'&&n.classList&&n.classList.contains('adsbygoogle'))){n.remove();return;}}if(n.id&&/^(ad|ads|google_ads|banner)/i.test(n.id))n.style.setProperty('display','none','important');}catch(e){}}" +
-    "function scan(r){try{(r||document).querySelectorAll('script,iframe,ins').forEach(scrub);}catch(e){}}scan(document);" +
-    "try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;if(!a)continue;for(var j=0;j<a.length;j++){scrub(a[j]);if(a[j].querySelectorAll)scan(a[j]);}}}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}" +
-    "try{Object.defineProperty(window,'adsbygoogle',{configurable:true,get:function(){return[];},set:function(){}});}catch(e){}" +
-    "})();" + close
-  );
-}
-
-function steamStripAdsFromHtml(ghtml, baseHref){
-  if(!ghtml) return ghtml;
-  var h = ghtml;
-  // Fast path: strip known ad hosts from script/iframe/ins tags
-  h = h.replace(/<script\b[^>]*(?:googlesyndication|doubleclick|adsbygoogle|amazon-adsystem|pagead2|popads|propeller)[^>]*>[\s\S]*?<\/script>/gi, '');
-  h = h.replace(/<script\b[^>]*>\s*\(?\s*adsbygoogle[\s\S]*?<\/script>/gi, '');
-  h = h.replace(/<ins\b[^>]*adsbygoogle[^>]*>[\s\S]*?<\/ins>/gi, '');
-  h = h.replace(/<iframe\b[^>]*(?:doubleclick|googlesyndication|adservice|amazon-adsystem)[^>]*>[\s\S]*?<\/iframe>/gi, '');
-
-  var inject = steamAdBlockInject();
-  var baseTag = baseHref ? ('<base href="' + baseHref.replace(/"/g, '&quot;') + '">') : '';
-
-  // The game catalogue is hosted as individual HTML files. Always anchor relative
-  // scripts, images, audio, and asset paths to that game's actual folder, even when
-  // its source HTML already contains a stale or root-relative <base> tag.
-  if(baseHref && /<base\b[^>]*>/i.test(h)){
-    h = h.replace(/<base\b[^>]*>/i, baseTag);
-  }
-
-  if(/<head[^>]*>/i.test(h)){
-    if(baseHref && !/<base\b/i.test(h)){
-      h = h.replace(/<head([^>]*)>/i, '<head$1>' + baseTag + inject);
-    } else {
-      h = h.replace(/<head([^>]*)>/i, '<head$1>' + inject);
-    }
-  } else if(/<html[^>]*>/i.test(h)){
-    h = h.replace(/<html([^>]*)>/i, '<html$1><head>' + baseTag + inject + '</head>');
-  } else {
-    h = baseTag + inject + h;
-  }
-  return h;
-}
-
-function steamReadGameCache(url){
-  try {
-    var hit = _steamGameHtmlCache.get(url);
-    if(hit && (Date.now() - hit.ts) < _steamGameCacheTTL) return hit.html;
-  } catch(e){}
-  return null;
-}
-function steamWriteGameCache(url, html){
-  try {
-    if(_steamGameHtmlCache.size > 24){
-      // drop oldest
-      var first = _steamGameHtmlCache.keys().next().value;
-      _steamGameHtmlCache.delete(first);
-    }
-    _steamGameHtmlCache.set(url, { html: html, ts: Date.now() });
-  } catch(e){}
-}
-
-async function steamFetchGameHtml(url){
-  var cached = steamReadGameCache(url);
-  if(cached) return cached;
-
-  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 12000) : null;
-  try {
-    var res = await fetch(url, {
-      cache: 'force-cache',
-      mode: 'cors',
-      signal: ctrl ? ctrl.signal : undefined
-    });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    var text = await res.text();
-    if(!text || text.length < 20) throw new Error('empty game');
-    steamWriteGameCache(url, text);
-    return text;
-  } finally {
-    if(timer) clearTimeout(timer);
-  }
-}
-
-function steamFillWindow(w, ghtml, title){
-  if(!w || w.closed) return false;
-  try {
-    w.document.open();
-    w.document.write(ghtml);
-    w.document.close();
-    try { w.document.title = title || 'Steam'; } catch(_){}
-    try { w.focus(); } catch(_){}
-    return true;
-  } catch(e){
-    console.warn('[Steam] write failed', e);
-    return false;
-  }
-}
-
-function steamSetLaunchProgress(p, msg){
-  var bar = document.getElementById('launchBar');
-  var pct = document.getElementById('launchPct');
-  var st = document.getElementById('launchStatus');
-  if(bar) bar.style.width = p + '%';
-  if(pct) pct.textContent = p + '%';
-  if(st && msg) st.textContent = msg;
-}
-
-async function launchGame() {
-  // Open about:blank synchronously in the Play-button gesture so popup blockers allow it.
+function launchGame() {
   if (!current || _steamLaunchBusy) return;
-  _steamLaunchBusy = true;
-  var game = current, url = gameUrl(current), popup = null;
-  var overlay = document.getElementById('launch-overlay');
-  var finished = false;
-  function finish(){ if(finished)return; finished=true; _steamLaunchBusy=false; if(overlay)overlay.classList.remove('show'); }
-  function popupStatus(message){
-    if(!popup || popup.closed)return;
-    try { popup.document.open(); popup.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(game.name||'Game')+'</title><style>html,body{margin:0;min-height:100%;background:#101820;color:#dbe5ed;font:14px system-ui;display:grid;place-items:center}main{text-align:center;padding:28px}p{color:#9aa9b7}</style></head><body><main><h2>'+esc(game.name||'Launching game')+'</h2><p>'+esc(message)+'</p></main></body></html>'); popup.document.close(); } catch(e){}
+
+  var game = current;
+  var url = gameUrl(game);
+
+  if (!url) { toast('This game has no playable URL'); return; }
+  if (/discord\\.(gg|com)/i.test(url) || (game.id != null && Number(game.id) < 0)) {
+    toast('Skipped promo link');
+    return;
   }
+
   try {
-    if(!url){toast('This game has no playable URL');return;}
-    if(/discord\.(gg|com)/i.test(url)||(game.id!=null&&Number(game.id)<0)){toast('Skipped promo link');return;}
-    url=new URL(url,document.baseURI).href;
-    if(!/^https?:\/\//i.test(url)){toast('This game has an invalid URL');return;}
-    // No await before window.open: delayed opens are commonly blocked on mobile.
-    try{popup=window.open('about:blank','_blank');}catch(e){}
-    if(!popup){toast('Popup blocked — allow pop-ups for Lumio and try again');return;}
-    popupStatus('Preparing game…');
-    try{if(typeof sfx==='function')sfx('launch');}catch(e){}
-    try{if(typeof stopMenuMusic==='function')stopMenuMusic();}catch(e){}
-    try{addRecent(game.id);render();}catch(e){}
-    if(overlay)overlay.classList.add('show');
-    var titleEl=document.getElementById('launchTitle'); if(titleEl)titleEl.textContent=game.name||'Game';
-    steamSetLaunchProgress(12,'Loading game files…');
-    // Uses the bounded network fetch + in-memory cache; direct URL fallback handles CORS-restricted hosts.
-    var html=await steamFetchGameHtml(url);
-    if(!html||html.length<20)throw new Error('Game HTML was empty');
-    var baseHref=url.substring(0,url.lastIndexOf('/')+1);
-    html=steamStripAdsFromHtml(html,baseHref);
-    steamSetLaunchProgress(82,'Starting game…');
-    if(!popup||popup.closed)throw new Error('The game tab was closed');
-    popup.document.open(); popup.document.write(html); popup.document.close();
-    try{popup.document.title=game.name||'Game';popup.focus();}catch(e){}
-    steamSetLaunchProgress(100,'Running');
-  } catch(error) {
-    console.warn('[Steam] HTML launch unavailable; opening original game URL:',error);
-    if(popup&&!popup.closed&&url){
-      try{popup.location.replace(url);}catch(e){try{popup.location.href=url;}catch(e2){}}
-      toast('This game needs direct hosting — opening its original game page');
-    } else { toast('Could not launch this game. Try again or check the game link.'); }
-  } finally { setTimeout(finish,500); }
+    url = new URL(url, document.baseURI).href;
+  } catch (error) {
+    toast('This game has an invalid URL');
+    return;
+  }
+
+  if (!/^https?:\\/\\//i.test(url)) {
+    toast('This game has an invalid URL');
+    return;
+  }
+
+  // Open the actual game URL directly inside the original click gesture.
+  // This avoids popup blockers while letting the browser resolve every asset
+  // from the game's own origin and preserving its CSP, scripts, and storage.
+  _steamLaunchBusy = true;
+  var gameWindow = null;
+  try {
+    gameWindow = window.open(url, '_blank');
+  } catch (error) {
+    console.warn('[Steam] game window could not open:', error);
+  }
+
+  if (!gameWindow) {
+    _steamLaunchBusy = false;
+    toast('Popup blocked — allow pop-ups for Lumio and try again');
+    return;
+  }
+
+  try { gameWindow.opener = null; } catch (error) {}
+  try {
+    if (typeof sfx === 'function') sfx('launch');
+    if (typeof stopMenuMusic === 'function') stopMenuMusic();
+    addRecent(game.id);
+    render();
+  } catch (error) {
+    console.warn('[Steam] launch bookkeeping failed:', error);
+  }
+
+  toast('Launching ' + (game.name || 'game') + '…');
+  window.setTimeout(function () { _steamLaunchBusy = false; }, 900);
 }
 
 // Wire minimize on window close buttons in top chrome
