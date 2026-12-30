@@ -6488,7 +6488,7 @@ function launchGame() {
   var url = gameUrl(game);
 
   if (!url) { toast('This game has no playable URL'); return; }
-  if (/discord\\.(gg|com)/i.test(url) || (game.id != null && Number(game.id) < 0)) {
+  if (/discord\.(gg|com)/i.test(url) || (game.id != null && Number(game.id) < 0)) {
     toast('Skipped promo link');
     return;
   }
@@ -6500,18 +6500,17 @@ function launchGame() {
     return;
   }
 
-  if (!/^https?:\\/\\//i.test(url)) {
+  if (!/^https?:\/\//i.test(url)) {
     toast('This game has an invalid URL');
     return;
   }
 
-  // Open the actual game URL directly inside the original click gesture.
-  // This avoids popup blockers while letting the browser resolve every asset
-  // from the game's own origin and preserving its CSP, scripts, and storage.
+  // Open the game's original hosted page in a normal browser tab.
+  // Its own origin remains responsible for loading its scripts and assets.
   _steamLaunchBusy = true;
   var gameWindow = null;
   try {
-    gameWindow = window.open(url, '_blank');
+    gameWindow = window.open(url, '_blank', 'noopener,noreferrer');
   } catch (error) {
     console.warn('[Steam] game window could not open:', error);
   }
@@ -6522,7 +6521,6 @@ function launchGame() {
     return;
   }
 
-  try { gameWindow.opener = null; } catch (error) {}
   try {
     if (typeof sfx === 'function') sfx('launch');
     if (typeof stopMenuMusic === 'function') stopMenuMusic();
